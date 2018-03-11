@@ -9,12 +9,12 @@ defmodule Mudverse.Application do
     # Define workers and child supervisors to be supervised
     children = [
       # Start the Ecto repository
-      #supervisor(Mudverse.Repo, []),
+      supervisor(Mudverse.Repo, []),
       # Start the endpoint when the application starts
       supervisor(MudverseWeb.Endpoint, []),
       # Start your own worker by calling: Mudverse.Worker.start_link(arg1, arg2, arg3)
       # worker(Mudverse.Worker, [arg1, arg2, arg3]),
-      supervisor(MudverseWeb.Presence, []),
+      supervisor(MudverseWeb.Presence, [])
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

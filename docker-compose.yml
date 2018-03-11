@@ -1,0 +1,26 @@
+version: '2'
+
+services:
+  postgres:
+    image: postgres:10
+    environment:
+      POSTGRES_USER: mudverse
+      POSTGRES_PASSWORD: mudverse
+    expose:
+      - 5432
+    ports:
+      - 5432:5432
+    volumes_from:
+      - data
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+  data:
+    image: busybox:latest
+    volumes:
+      #- .:/code
+      - /var/lib/postgresql/data:/var/lib/postgresql/data

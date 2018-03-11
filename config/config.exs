@@ -6,16 +6,16 @@
 use Mix.Config
 
 # General application configuration
-config :mudverse,
-  ecto_repos: [Mudverse.Repo]
+config :mudverse, ecto_repos: [Mudverse.Repo]
+
+config :triplex, repo: Mudverse.Repo
 
 # Configures the endpoint
 config :mudverse, MudverseWeb.Endpoint,
   url: [host: "localhost"],
   secret_key_base: "9xgywOXvK4DVEwUCP5VynolRQlK61/OrwGlewWDrSeTYSyg2nVqtM0g/seE9wVAY",
   render_errors: [view: MudverseWeb.ErrorView, accepts: ~w(html json)],
-  pubsub: [name: Mudverse.PubSub,
-           adapter: Phoenix.PubSub.PG2]
+  pubsub: [name: Mudverse.PubSub, adapter: Phoenix.PubSub.PG2]
 
 # Configures Elixir's Logger
 config :logger, :console,
@@ -24,4 +24,4 @@ config :logger, :console,
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
-import_config "#{Mix.env}.exs"
+import_config "#{Mix.env()}.exs"

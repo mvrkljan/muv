@@ -50,8 +50,8 @@ config :phoenix, :stacktrace_depth, 20
 # Configure your database
 config :mudverse, Mudverse.Repo,
   adapter: Ecto.Adapters.Postgres,
-  username: "postgres",
-  password: "postgres",
-  database: "mudverse_dev",
+  username: "mudverse",
+  password: "mudverse",
+  database: "mudverse",
   hostname: "localhost",
   pool_size: 10

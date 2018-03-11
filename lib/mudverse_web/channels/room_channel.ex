@@ -9,7 +9,7 @@ defmodule MudverseWeb.RoomChannel do
     end
   end
 
-  def join("room:1", payload, socket) do
+  def join("room:" <> tenant_and_id, payload, socket) do
     {:ok, socket}
   end
 
@@ -22,17 +22,12 @@ defmodule MudverseWeb.RoomChannel do
   # It is also common to receive messages from the client and
   # broadcast to everyone in the current topic (room:lobby).
   def handle_in("shout", payload, socket) do
-    broadcast socket, "shout", payload
+    broadcast(socket, "shout", payload)
     {:noreply, socket}
   end
 
-  def handle_in("command", %{"command" => "look"}, socket) do
-    response = Mudverse.cmd(:look)
-    {:reply, {:ok, %{response: response}}, socket}
-  end
-
-  def handle_in("command", %{"command" => "go " <> exit}, socket) do
-    response = Mudverse.cmd(:go, exit)
+  def handle_in("command", %{"command" => command}, socket) do
+    response = Mudverse.cmd(command)
     {:reply, {:ok, %{response: response}}, socket}
   end
 

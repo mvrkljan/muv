@@ -3,10 +3,10 @@ defmodule MudverseWeb.UserSocket do
 
   ## Channels
   # channel "room:*", MudverseWeb.RoomChannel
-  channel "room:*", MudverseWeb.RoomChannel
+  channel("room:*", MudverseWeb.RoomChannel)
 
   ## Transports
-  transport :websocket, Phoenix.Transports.WebSocket
+  transport(:websocket, Phoenix.Transports.WebSocket)
   # transport :longpoll, Phoenix.Transports.LongPoll
 
   # Socket params are passed from the client and can
@@ -21,6 +21,8 @@ defmodule MudverseWeb.UserSocket do
   # See `Phoenix.Token` documentation for examples in
   # performing token verification on connect.
   def connect(params, socket) do
+    IO.inspect("params")
+    IO.inspect(params)
     Mudverse.start_game()
     {:ok, assign(socket, :user_id, params["user_id"])}
   end
