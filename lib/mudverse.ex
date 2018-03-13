@@ -3,7 +3,9 @@ defmodule Mudverse do
   Documentation for Mudverse.
   """
 
-  alias Mudverse.{Character, Room, Rooms}
+  alias Mudverse.Character
+  alias Mudverse.Room.RoomServer
+  alias Mudverse.Rooms.DB
 
   @commands [
     {:look, ["look", "l"]},
@@ -15,7 +17,7 @@ defmodule Mudverse do
 
   def start_game() do
     Character.start_link(1)
-    Room.start_link(Rooms.room(1))
+    RoomServer.start_link(DB.room(1))
   end
 
   def cmd(command) when is_binary(command) do
@@ -47,9 +49,9 @@ defmodule Mudverse do
 
   def cmd(:look) do
     room = current_room()
-    description = Room.get(room, :description)
-    title = Room.get(room, :title)
-    exits = Room.get(room, :exits)
+    description = RoomServer.get(room, :description)
+    title = RoomServer.get(room, :title)
+    exits = RoomServer.get(room, :exits)
 
     %{
       title: title,
@@ -59,7 +61,7 @@ defmodule Mudverse do
   end
 
   def cmd(:look, name) do
-    case Room.get(current_room(), :points_of_interest)
+    case RoomServer.get(current_room(), :points_of_interest)
          |> Enum.find(fn poi -> poi.name == name end) do
       nil ->
         %{
@@ -77,7 +79,7 @@ defmodule Mudverse do
 
   def cmd(:touch, name) do
     with poi <-
-           Room.get(current_room(), :points_of_interest)
+           RoomServer.get(current_room(), :points_of_interest)
            |> Enum.find(fn poi -> poi.name == name end),
          {:touch, message} <- List.keyfind(poi.commands, :touch, 0) do
       %{
@@ -94,7 +96,7 @@ defmodule Mudverse do
   end
 
   def cmd(:go, name) do
-    case Room.get(current_room(), :exits)
+    case RoomServer.get(current_room(), :exits)
          |> Enum.find(fn exit -> exit.ref == name end) do
       nil ->
         IO.puts("There is no #{name} to go to.")
@@ -102,7 +104,7 @@ defmodule Mudverse do
       exit ->
         case String.to_atom("room_#{exit.room}")
              |> Process.whereis() do
-          nil -> Room.start_link(Rooms.room(exit.room))
+          nil -> RoomServer.start_link(DB.room(exit.room))
           pid -> pid
         end
 

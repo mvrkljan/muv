@@ -1,4 +1,4 @@
-defmodule Mudverse.Rooms do
+defmodule Mudverse.Rooms.DB do
   def room(1) do
     %{
       id: 1,

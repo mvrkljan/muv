@@ -1,4 +1,4 @@
-defmodule Mudverse.Room do
+defmodule Mudverse.Room.RoomServer do
   use GenServer
 
   def start_link(room) do
