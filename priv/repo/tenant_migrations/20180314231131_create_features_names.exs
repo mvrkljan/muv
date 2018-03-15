@@ -1,0 +1,15 @@
+defmodule Mudverse.Repo.Migrations.CreateFeaturesNames do
+  use Ecto.Migration
+
+  def change do
+    create table(:features_names) do
+      add :feature_id, references(:features, on_delete: :nothing)
+      add :name_id, references(:names, on_delete: :nothing)
+
+      timestamps(updated_at: false)
+    end
+
+    create index(:features_names, [:feature_id])
+    create index(:features_names, [:name_id])
+  end
+end

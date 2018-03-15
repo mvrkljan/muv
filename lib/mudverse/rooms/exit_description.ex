@@ -1,0 +1,21 @@
+defmodule Mudverse.Rooms.ExitDescription do
+  use Ecto.Schema
+  import Ecto.Changeset
+
+  alias Mudverse.Rooms.{Content, Exit}
+
+  schema "exits_descriptions" do
+    belongs_to :exit, Exit
+    belongs_to :description, Content
+
+    timestamps(updated_at: false)
+  end
+
+  @doc false
+  def changeset(exit_description, attrs) do
+    exit_description
+    |> cast(attrs, [])
+    |> put_assoc(:exit, attrs[:exit], required: true)
+    |> put_assoc(:description, attrs[:description], required: true)
+  end
+end

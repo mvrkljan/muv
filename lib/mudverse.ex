@@ -17,7 +17,7 @@ defmodule Mudverse do
 
   def start_game() do
     Character.start_link(1)
-    RoomServer.start_link(DB.room(1))
+    RoomServer.start_link(Mudverse.Rooms.get_room!(1, "tp"))
   end
 
   def cmd(command) when is_binary(command) do
@@ -49,15 +49,7 @@ defmodule Mudverse do
 
   def cmd(:look) do
     room = current_room()
-    description = RoomServer.get(room, :description)
-    title = RoomServer.get(room, :title)
-    exits = RoomServer.get(room, :exits)
-
-    %{
-      title: title,
-      description: description,
-      exits: exits
-    }
+    RoomServer.get(room)
   end
 
   def cmd(:look, name) do
@@ -104,7 +96,7 @@ defmodule Mudverse do
       exit ->
         case String.to_atom("room_#{exit.room}")
              |> Process.whereis() do
-          nil -> RoomServer.start_link(DB.room(exit.room))
+          #nil -> RoomServer.start_link(DB.room(exit.room))
           pid -> pid
         end
 

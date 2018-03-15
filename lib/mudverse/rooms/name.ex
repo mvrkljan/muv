@@ -2,10 +2,8 @@ defmodule Mudverse.Rooms.Name do
   use Ecto.Schema
   import Ecto.Changeset
 
-
-  schema "room_names" do
-    field :body, :string
-    field :room_id, :id
+  schema "names" do
+    field :text, :string
 
     timestamps()
   end
@@ -13,7 +11,7 @@ defmodule Mudverse.Rooms.Name do
   @doc false
   def changeset(name, attrs) do
     name
-    |> cast(attrs, [:body])
-    |> validate_required([:body])
+    |> cast(attrs, [:text])
+    |> validate_required([:text])
   end
 end

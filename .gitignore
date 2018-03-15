@@ -1,6 +1,7 @@
 # IDE
 .idea
 *.sublime-workspace
+.elixir_ls
 
 # App artifacts
 /_build
