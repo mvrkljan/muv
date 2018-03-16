@@ -10,6 +10,6 @@ defmodule Mudverse.Repo.Migrations.CreateRoomsTitles do
     end
 
     create index(:rooms_titles, [:room_id])
-    create index(:rooms_titles, [:title_id])
+    create index(:rooms_titles, [:title_id], unique: true)
   end
 end

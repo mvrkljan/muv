@@ -10,6 +10,6 @@ defmodule Mudverse.Repo.Migrations.CreateExitsNames do
     end
 
     create index(:exits_names, [:exit_id])
-    create index(:exits_names, [:name_id])
+    create index(:exits_names, [:name_id], unique: true)
   end
 end

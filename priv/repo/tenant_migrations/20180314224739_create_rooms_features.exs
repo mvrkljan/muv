@@ -10,6 +10,6 @@ defmodule Mudverse.Repo.Migrations.CreateRoomsFeatures do
     end
 
     create index(:rooms_features, [:room_id])
-    create index(:rooms_features, [:feature_id])
+    create index(:rooms_features, [:feature_id], unique: true)
   end
 end

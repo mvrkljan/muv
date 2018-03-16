@@ -10,6 +10,6 @@ defmodule Mudverse.Repo.Migrations.CreateExitsDescriptions do
     end
 
     create index(:exits_descriptions, [:exit_id])
-    create index(:exits_descriptions, [:description_id])
+    create index(:exits_descriptions, [:description_id], unique: true)
   end
 end
