@@ -2,7 +2,7 @@ defmodule Mudverse.Rooms.Exit do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Exit, ExitDescription, ExitName, Room}
+  alias Mudverse.Rooms.{Exit, ExitDescription, ExitFeature, ExitName, Room}
 
   schema "exits" do
     field :reference, :string
@@ -11,6 +11,8 @@ defmodule Mudverse.Rooms.Exit do
     belongs_to :exit, Exit
     has_many :exits_descriptions, ExitDescription
     has_many :descriptions, through: [:exits_descriptions, :description]
+    has_many :exits_features, ExitFeature
+    has_many :features, through: [:exits_features, :feature]
     has_many :exits_names, ExitName
     has_many :names, through: [:exits_names, :name]
 

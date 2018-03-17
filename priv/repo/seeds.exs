@@ -18,7 +18,7 @@ alias Mudverse.Rooms.{Room, Description, Name, Feature, Exit}
 tenant = "tp"
 
 {:ok, room} = Rooms.create_room(%{
-  reference: "cave entrance tunnel"
+  reference: "trap room"
 }, tenant);
 
 {:ok, title} = Rooms.create_content(%{
@@ -36,7 +36,7 @@ tenant = "tp"
             0,
             [],
             0,
-            "A long, dark tunnel"
+            "An oval-shaped room with high walls"
           ]
         ]
       ]
@@ -49,7 +49,7 @@ Rooms.create_room_title(%{
   title: title
 }, tenant)
 
-{:ok, description} = Rooms.create_content(%{
+{:ok, default_description} = Rooms.create_content(%{
   body: %{
     "version": "0.3.1",
     "atoms": [],
@@ -64,7 +64,30 @@ Rooms.create_room_title(%{
             0,
             [],
             0,
-            "Moist, rugged, stone walls form a narrow tunnel winding down into the dark."
+            "Large, engraved symbols adorn the high walls of this room, stretching from floor to ceiling. In the middle of the room sits a pedesetal with what looks like a golden button on top of it."
+          ]
+        ]
+      ]
+    ]
+  }
+}, tenant)
+
+{:ok, room_button_pressed_description} = Rooms.create_content(%{
+  body: %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "A strange hum resonates throughout the room, originating from the pedestal. Waves of what seems to be hot air eminate from it in irregular intervals."
           ]
         ]
       ]
@@ -74,20 +97,25 @@ Rooms.create_room_title(%{
 
 Rooms.create_room_description(%{
   room: room,
-  description: description
+  description: default_description
+}, tenant)
+
+Rooms.create_room_description(%{
+  room: room,
+  description: room_button_pressed_description
 }, tenant)
 
 {:ok, exit_1} = Rooms.create_exit(%{
   room: room,
-  reference: "cave",
+  reference: "door back out",
   index: 0,
 }, tenant)
 
 {:ok, name} = Rooms.create_name(%{
-  text: "cave"
+  text: "a large, wooden door"
 }, tenant)
 
-{:ok, description} = Rooms.create_content(%{
+{:ok, exit_default_description} = Rooms.create_content(%{
   body: %{
     "version": "0.3.1",
     "atoms": [],
@@ -102,7 +130,30 @@ Rooms.create_room_description(%{
             0,
             [],
             0,
-            "Darkness completely engulfs the passageway, you cannot see what lies beyond."
+            "Theese wooden doors are fortified with a plain, iron frame. There doesn't seem to be a key hole in them, only a simple, round door knob."
+          ]
+        ]
+      ]
+    ]
+  }
+}, tenant)
+
+{:ok, exit_additional_description} = Rooms.create_content(%{
+  body: %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "The wood seems to be very old oak of specific tone and color. Wood of this type is usually found only in certain areas of King's Forrest in Cormyr."
           ]
         ]
       ]
@@ -117,5 +168,53 @@ Rooms.create_exit_name(%{
 
 Rooms.create_exit_description(%{
   exit: exit_1,
-  description: description
+  description: exit_default_description
+}, tenant)
+
+Rooms.create_exit_description(%{
+  exit: exit_1,
+  description: exit_additional_description
+}, tenant)
+
+# Feature
+
+{:ok, feature} = Rooms.create_feature(%{
+  reference: "door knob"
+}, tenant)
+
+{:ok, feature_name} = Rooms.create_name(%{
+  text: "a door knob"
+}, tenant)
+
+{:ok, feature_description} = Rooms.create_content(%{
+  body: %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "The door knob looks heavily scratches, as if a claw was used to grip it."
+          ]
+        ]
+      ]
+    ]
+  }
+}, tenant)
+
+Rooms.create_feature_description(%{
+  feature: feature,
+  description: feature_description
+}, tenant)
+
+Rooms.create_exit_feature(%{
+  exit: exit_1,
+  feature: feature
 }, tenant)

@@ -892,4 +892,414 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_feature_name(feature_name)
     end
   end
+
+  describe "states" do
+    alias Mudverse.Rooms.State
+
+    @valid_attrs %{name: "some name"}
+    @update_attrs %{name: "some updated name"}
+    @invalid_attrs %{name: nil}
+
+    def state_fixture(attrs \\ %{}) do
+      {:ok, state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state()
+
+      state
+    end
+
+    test "list_states/0 returns all states" do
+      state = state_fixture()
+      assert Rooms.list_states() == [state]
+    end
+
+    test "get_state!/1 returns the state with given id" do
+      state = state_fixture()
+      assert Rooms.get_state!(state.id) == state
+    end
+
+    test "create_state/1 with valid data creates a state" do
+      assert {:ok, %State{} = state} = Rooms.create_state(@valid_attrs)
+      assert state.name == "some name"
+    end
+
+    test "create_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state(@invalid_attrs)
+    end
+
+    test "update_state/2 with valid data updates the state" do
+      state = state_fixture()
+      assert {:ok, state} = Rooms.update_state(state, @update_attrs)
+      assert %State{} = state
+      assert state.name == "some updated name"
+    end
+
+    test "update_state/2 with invalid data returns error changeset" do
+      state = state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state(state, @invalid_attrs)
+      assert state == Rooms.get_state!(state.id)
+    end
+
+    test "delete_state/1 deletes the state" do
+      state = state_fixture()
+      assert {:ok, %State{}} = Rooms.delete_state(state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state!(state.id) end
+    end
+
+    test "change_state/1 returns a state changeset" do
+      state = state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state(state)
+    end
+  end
+
+  describe "rooms_states" do
+    alias Mudverse.Rooms.RoomState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def room_state_fixture(attrs \\ %{}) do
+      {:ok, room_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_room_state()
+
+      room_state
+    end
+
+    test "list_rooms_states/0 returns all rooms_states" do
+      room_state = room_state_fixture()
+      assert Rooms.list_rooms_states() == [room_state]
+    end
+
+    test "get_room_state!/1 returns the room_state with given id" do
+      room_state = room_state_fixture()
+      assert Rooms.get_room_state!(room_state.id) == room_state
+    end
+
+    test "create_room_state/1 with valid data creates a room_state" do
+      assert {:ok, %RoomState{} = room_state} = Rooms.create_room_state(@valid_attrs)
+    end
+
+    test "create_room_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_room_state(@invalid_attrs)
+    end
+
+    test "update_room_state/2 with valid data updates the room_state" do
+      room_state = room_state_fixture()
+      assert {:ok, room_state} = Rooms.update_room_state(room_state, @update_attrs)
+      assert %RoomState{} = room_state
+    end
+
+    test "update_room_state/2 with invalid data returns error changeset" do
+      room_state = room_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_room_state(room_state, @invalid_attrs)
+      assert room_state == Rooms.get_room_state!(room_state.id)
+    end
+
+    test "delete_room_state/1 deletes the room_state" do
+      room_state = room_state_fixture()
+      assert {:ok, %RoomState{}} = Rooms.delete_room_state(room_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_room_state!(room_state.id) end
+    end
+
+    test "change_room_state/1 returns a room_state changeset" do
+      room_state = room_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_room_state(room_state)
+    end
+  end
+
+  describe "features_states" do
+    alias Mudverse.Rooms.FeatureState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def feature_state_fixture(attrs \\ %{}) do
+      {:ok, feature_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_feature_state()
+
+      feature_state
+    end
+
+    test "list_features_states/0 returns all features_states" do
+      feature_state = feature_state_fixture()
+      assert Rooms.list_features_states() == [feature_state]
+    end
+
+    test "get_feature_state!/1 returns the feature_state with given id" do
+      feature_state = feature_state_fixture()
+      assert Rooms.get_feature_state!(feature_state.id) == feature_state
+    end
+
+    test "create_feature_state/1 with valid data creates a feature_state" do
+      assert {:ok, %FeatureState{} = feature_state} = Rooms.create_feature_state(@valid_attrs)
+    end
+
+    test "create_feature_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_feature_state(@invalid_attrs)
+    end
+
+    test "update_feature_state/2 with valid data updates the feature_state" do
+      feature_state = feature_state_fixture()
+      assert {:ok, feature_state} = Rooms.update_feature_state(feature_state, @update_attrs)
+      assert %FeatureState{} = feature_state
+    end
+
+    test "update_feature_state/2 with invalid data returns error changeset" do
+      feature_state = feature_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_feature_state(feature_state, @invalid_attrs)
+      assert feature_state == Rooms.get_feature_state!(feature_state.id)
+    end
+
+    test "delete_feature_state/1 deletes the feature_state" do
+      feature_state = feature_state_fixture()
+      assert {:ok, %FeatureState{}} = Rooms.delete_feature_state(feature_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_feature_state!(feature_state.id) end
+    end
+
+    test "change_feature_state/1 returns a feature_state changeset" do
+      feature_state = feature_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_feature_state(feature_state)
+    end
+  end
+
+  describe "conditions" do
+    alias Mudverse.Rooms.Condition
+
+    @valid_attrs %{reference: "some reference"}
+    @update_attrs %{reference: "some updated reference"}
+    @invalid_attrs %{reference: nil}
+
+    def condition_fixture(attrs \\ %{}) do
+      {:ok, condition} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_condition()
+
+      condition
+    end
+
+    test "list_conditions/0 returns all conditions" do
+      condition = condition_fixture()
+      assert Rooms.list_conditions() == [condition]
+    end
+
+    test "get_condition!/1 returns the condition with given id" do
+      condition = condition_fixture()
+      assert Rooms.get_condition!(condition.id) == condition
+    end
+
+    test "create_condition/1 with valid data creates a condition" do
+      assert {:ok, %Condition{} = condition} = Rooms.create_condition(@valid_attrs)
+      assert condition.reference == "some reference"
+    end
+
+    test "create_condition/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_condition(@invalid_attrs)
+    end
+
+    test "update_condition/2 with valid data updates the condition" do
+      condition = condition_fixture()
+      assert {:ok, condition} = Rooms.update_condition(condition, @update_attrs)
+      assert %Condition{} = condition
+      assert condition.reference == "some updated reference"
+    end
+
+    test "update_condition/2 with invalid data returns error changeset" do
+      condition = condition_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_condition(condition, @invalid_attrs)
+      assert condition == Rooms.get_condition!(condition.id)
+    end
+
+    test "delete_condition/1 deletes the condition" do
+      condition = condition_fixture()
+      assert {:ok, %Condition{}} = Rooms.delete_condition(condition)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_condition!(condition.id) end
+    end
+
+    test "change_condition/1 returns a condition changeset" do
+      condition = condition_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_condition(condition)
+    end
+  end
+
+  describe "descriptions_conditions" do
+    alias Mudverse.Rooms.DescriptionCondition
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def description_condition_fixture(attrs \\ %{}) do
+      {:ok, description_condition} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_description_condition()
+
+      description_condition
+    end
+
+    test "list_descriptions_conditions/0 returns all descriptions_conditions" do
+      description_condition = description_condition_fixture()
+      assert Rooms.list_descriptions_conditions() == [description_condition]
+    end
+
+    test "get_description_condition!/1 returns the description_condition with given id" do
+      description_condition = description_condition_fixture()
+      assert Rooms.get_description_condition!(description_condition.id) == description_condition
+    end
+
+    test "create_description_condition/1 with valid data creates a description_condition" do
+      assert {:ok, %DescriptionCondition{} = description_condition} = Rooms.create_description_condition(@valid_attrs)
+    end
+
+    test "create_description_condition/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_description_condition(@invalid_attrs)
+    end
+
+    test "update_description_condition/2 with valid data updates the description_condition" do
+      description_condition = description_condition_fixture()
+      assert {:ok, description_condition} = Rooms.update_description_condition(description_condition, @update_attrs)
+      assert %DescriptionCondition{} = description_condition
+    end
+
+    test "update_description_condition/2 with invalid data returns error changeset" do
+      description_condition = description_condition_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_description_condition(description_condition, @invalid_attrs)
+      assert description_condition == Rooms.get_description_condition!(description_condition.id)
+    end
+
+    test "delete_description_condition/1 deletes the description_condition" do
+      description_condition = description_condition_fixture()
+      assert {:ok, %DescriptionCondition{}} = Rooms.delete_description_condition(description_condition)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_description_condition!(description_condition.id) end
+    end
+
+    test "change_description_condition/1 returns a description_condition changeset" do
+      description_condition = description_condition_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_description_condition(description_condition)
+    end
+  end
+
+  describe "names_conditions" do
+    alias Mudverse.Rooms.NameCondition
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def name_condition_fixture(attrs \\ %{}) do
+      {:ok, name_condition} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_name_condition()
+
+      name_condition
+    end
+
+    test "list_names_conditions/0 returns all names_conditions" do
+      name_condition = name_condition_fixture()
+      assert Rooms.list_names_conditions() == [name_condition]
+    end
+
+    test "get_name_condition!/1 returns the name_condition with given id" do
+      name_condition = name_condition_fixture()
+      assert Rooms.get_name_condition!(name_condition.id) == name_condition
+    end
+
+    test "create_name_condition/1 with valid data creates a name_condition" do
+      assert {:ok, %NameCondition{} = name_condition} = Rooms.create_name_condition(@valid_attrs)
+    end
+
+    test "create_name_condition/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_name_condition(@invalid_attrs)
+    end
+
+    test "update_name_condition/2 with valid data updates the name_condition" do
+      name_condition = name_condition_fixture()
+      assert {:ok, name_condition} = Rooms.update_name_condition(name_condition, @update_attrs)
+      assert %NameCondition{} = name_condition
+    end
+
+    test "update_name_condition/2 with invalid data returns error changeset" do
+      name_condition = name_condition_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_name_condition(name_condition, @invalid_attrs)
+      assert name_condition == Rooms.get_name_condition!(name_condition.id)
+    end
+
+    test "delete_name_condition/1 deletes the name_condition" do
+      name_condition = name_condition_fixture()
+      assert {:ok, %NameCondition{}} = Rooms.delete_name_condition(name_condition)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_name_condition!(name_condition.id) end
+    end
+
+    test "change_name_condition/1 returns a name_condition changeset" do
+      name_condition = name_condition_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_name_condition(name_condition)
+    end
+  end
+
+  describe "exits_features" do
+    alias Mudverse.Rooms.ExitFeature
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def exit_feature_fixture(attrs \\ %{}) do
+      {:ok, exit_feature} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_exit_feature()
+
+      exit_feature
+    end
+
+    test "list_exits_features/0 returns all exits_features" do
+      exit_feature = exit_feature_fixture()
+      assert Rooms.list_exits_features() == [exit_feature]
+    end
+
+    test "get_exit_feature!/1 returns the exit_feature with given id" do
+      exit_feature = exit_feature_fixture()
+      assert Rooms.get_exit_feature!(exit_feature.id) == exit_feature
+    end
+
+    test "create_exit_feature/1 with valid data creates a exit_feature" do
+      assert {:ok, %ExitFeature{} = exit_feature} = Rooms.create_exit_feature(@valid_attrs)
+    end
+
+    test "create_exit_feature/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_exit_feature(@invalid_attrs)
+    end
+
+    test "update_exit_feature/2 with valid data updates the exit_feature" do
+      exit_feature = exit_feature_fixture()
+      assert {:ok, exit_feature} = Rooms.update_exit_feature(exit_feature, @update_attrs)
+      assert %ExitFeature{} = exit_feature
+    end
+
+    test "update_exit_feature/2 with invalid data returns error changeset" do
+      exit_feature = exit_feature_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_exit_feature(exit_feature, @invalid_attrs)
+      assert exit_feature == Rooms.get_exit_feature!(exit_feature.id)
+    end
+
+    test "delete_exit_feature/1 deletes the exit_feature" do
+      exit_feature = exit_feature_fixture()
+      assert {:ok, %ExitFeature{}} = Rooms.delete_exit_feature(exit_feature)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_exit_feature!(exit_feature.id) end
+    end
+
+    test "change_exit_feature/1 returns a exit_feature changeset" do
+      exit_feature = exit_feature_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_exit_feature(exit_feature)
+    end
+  end
 end
