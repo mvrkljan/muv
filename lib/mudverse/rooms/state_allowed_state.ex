@@ -1,0 +1,21 @@
+defmodule Mudverse.Rooms.StateAllowedState do
+  use Ecto.Schema
+  import Ecto.Changeset
+
+  alias Mudverse.Rooms.State
+
+  schema "states_allowed_states" do
+    belongs_to :parent, State
+    belongs_to :state, State
+
+    timestamps(updated_at: false)
+  end
+
+  @doc false
+  def changeset(state_allowed_state, attrs) do
+    state_allowed_state
+    |> cast(attrs, [])
+    |> put_assoc(:parent, attrs[:parent], required: true)
+    |> put_assoc(:state, attrs[:state], required: true)
+  end
+end

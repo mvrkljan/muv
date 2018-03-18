@@ -8,7 +8,7 @@ defmodule Mudverse.Rooms.NameCondition do
     belongs_to :name, Name
     belongs_to :condition, Condition
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

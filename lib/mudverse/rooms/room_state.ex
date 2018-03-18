@@ -8,7 +8,7 @@ defmodule Mudverse.Rooms.RoomState do
     belongs_to :room, Room
     belongs_to :state, State
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

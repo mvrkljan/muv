@@ -3,7 +3,8 @@ defmodule Mudverse.Commands.CommandProcessor do
   alias Mudverse.Rooms.{Exit, Feature, Room}
 
   @command_modules [
-    Mudverse.Commands.Look
+    Mudverse.Commands.Look,
+    Mudverse.Commands.Say
   ]
 
   def process(command, states) do
@@ -31,7 +32,10 @@ defmodule Mudverse.Commands.CommandProcessor do
         "titles" => Enum.map(room.titles, &(%{"body" => &1.body})),
         "descriptions" => Enum.map(room.descriptions, &(%{"body" => &1.body})),
         "exits" => Enum.map(room.exits, &(%{"name" => List.first(&1.names).text})),
-        "features" => Enum.map(room.features, &(%{"name" => List.first(&1.names).text}))
+        "features" => Enum.map(room.features, &(%{
+          "id" => &1.id,
+          "name" => List.first(&1.names).text
+        }))
       }
     }
   end
@@ -42,7 +46,10 @@ defmodule Mudverse.Commands.CommandProcessor do
       "data" => %{
         "names" => Enum.map(feature.names, &(%{"text" => &1.text})),
         "descriptions" => Enum.map(feature.descriptions, &(%{"body" => &1.body})),
-        "features" => Enum.map(feature.features, &(%{"name" => List.first(&1.names).text}))
+        "features" => Enum.map(feature.features, &(%{
+          "id" => &1.id,
+          "name" => List.first(&1.names).text
+        }))
       }
     }
   end
@@ -53,8 +60,19 @@ defmodule Mudverse.Commands.CommandProcessor do
       "data" => %{
         "names" => Enum.map(exit.names, &(%{"text" => &1.text})),
         "descriptions" => Enum.map(exit.descriptions, &(%{"body" => &1.body})),
-        #"features" => Enum.map(exit.features, &(%{"name" => List.first(&1.names).text}))
+        "features" => Enum.map(exit.features, &(%{
+          "id" => &1.id,
+          "name" => List.first(&1.names).text
+        }))
       }
+    }
+  end
+
+  def prepare_response({:say, message}) do
+    %{
+      "type" => "say",
+      "prefix" => "You say:",
+      "message" => message
     }
   end
 
@@ -69,6 +87,13 @@ defmodule Mudverse.Commands.CommandProcessor do
     %{
       "type" => "error",
       "message" => Atom.to_string(reason)
+    }
+  end
+
+  def prepare_response({:error, reason}) do
+    %{
+      "type" => "error",
+      "message" => reason
     }
   end
 end

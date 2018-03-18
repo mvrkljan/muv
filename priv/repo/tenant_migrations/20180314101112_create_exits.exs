@@ -5,8 +5,8 @@ defmodule Mudverse.Repo.Migrations.CreateExits do
     create table(:exits) do
       add :reference, :string
       add :index, :integer
-      add :room_id, references(:rooms, on_delete: :nothing)
-      add :exit_id, references(:exits, on_delete: :nothing)
+      add :room_id, references(:rooms, on_delete: :delete_all)
+      add :exit_id, references(:exits, on_delete: :nilify_all)
 
       timestamps()
     end

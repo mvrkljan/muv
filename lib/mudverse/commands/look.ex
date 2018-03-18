@@ -50,24 +50,14 @@ defmodule Mudverse.Commands.Look do
 
   defp find_by_name(structs, input) do
     # TODO Take contains? into consideration
-    IO.inspect structs
-    IO.inspect input
-    struct =
-      structs
-        |> Enum.map(fn struct ->
-          jaro = Enum.map(struct.names, &(String.jaro_distance(&1.text, input)))
-          |> Enum.sort(&>=/2)
-          |> List.first()
-          {struct, jaro}
-        end)
-        |> Enum.sort(fn {_, d1}, {_, d2} -> d1 >= d2 end)
-        |> List.first()
-
-    case struct do
-      nil -> nil
-      {_struct, 0.0} -> nil
-      {struct, jaro} when jaro >= 0.5 -> struct
-      _struct -> {:error, :jaro}
-    end
+    structs
+    |> Enum.find(fn struct ->
+        #IO.inspect List.first(struct.names).text
+        #IO.inspect String.contains?(List.first(struct.names).text, input)
+        case Enum.find(struct.names, &(String.contains?(&1.text, input))) do
+          nil -> false
+          _name -> true
+        end
+      end)
   end
 end

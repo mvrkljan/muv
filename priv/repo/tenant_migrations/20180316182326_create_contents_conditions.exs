@@ -3,8 +3,8 @@ defmodule Mudverse.Repo.Migrations.CreateContentsConditions do
 
   def change do
     create table(:contents_conditions) do
-      add :content_id, references(:contents, on_delete: :nothing)
-      add :condition_id, references(:conditions, on_delete: :nothing)
+      add :content_id, references(:contents, on_delete: :delete_all)
+      add :condition_id, references(:conditions, on_delete: :delete_all)
 
       timestamps()
     end

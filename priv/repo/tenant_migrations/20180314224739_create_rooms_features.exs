@@ -3,8 +3,8 @@ defmodule Mudverse.Repo.Migrations.CreateRoomsFeatures do
 
   def change do
     create table(:rooms_features) do
-      add :room_id, references(:rooms, on_delete: :nothing)
-      add :feature_id, references(:features, on_delete: :nothing)
+      add :room_id, references(:rooms, on_delete: :delete_all)
+      add :feature_id, references(:features, on_delete: :delete_all)
 
       timestamps(updated_at: false)
     end

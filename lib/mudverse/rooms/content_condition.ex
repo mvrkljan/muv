@@ -8,7 +8,7 @@ defmodule Mudverse.Rooms.ContentCondition do
     belongs_to :content, Content
     belongs_to :condition, Condition
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

@@ -1302,4 +1302,598 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_exit_feature(exit_feature)
     end
   end
+
+  describe "states_allowed_states" do
+    alias Mudverse.Rooms.StateAllowedState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def state_allowed_state_fixture(attrs \\ %{}) do
+      {:ok, state_allowed_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state_allowed_state()
+
+      state_allowed_state
+    end
+
+    test "list_states_allowed_states/0 returns all states_allowed_states" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert Rooms.list_states_allowed_states() == [state_allowed_state]
+    end
+
+    test "get_state_allowed_state!/1 returns the state_allowed_state with given id" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert Rooms.get_state_allowed_state!(state_allowed_state.id) == state_allowed_state
+    end
+
+    test "create_state_allowed_state/1 with valid data creates a state_allowed_state" do
+      assert {:ok, %StateAllowedState{} = state_allowed_state} = Rooms.create_state_allowed_state(@valid_attrs)
+    end
+
+    test "create_state_allowed_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state_allowed_state(@invalid_attrs)
+    end
+
+    test "update_state_allowed_state/2 with valid data updates the state_allowed_state" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert {:ok, state_allowed_state} = Rooms.update_state_allowed_state(state_allowed_state, @update_attrs)
+      assert %StateAllowedState{} = state_allowed_state
+    end
+
+    test "update_state_allowed_state/2 with invalid data returns error changeset" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state_allowed_state(state_allowed_state, @invalid_attrs)
+      assert state_allowed_state == Rooms.get_state_allowed_state!(state_allowed_state.id)
+    end
+
+    test "delete_state_allowed_state/1 deletes the state_allowed_state" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert {:ok, %StateAllowedState{}} = Rooms.delete_state_allowed_state(state_allowed_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state_allowed_state!(state_allowed_state.id) end
+    end
+
+    test "change_state_allowed_state/1 returns a state_allowed_state changeset" do
+      state_allowed_state = state_allowed_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state_allowed_state(state_allowed_state)
+    end
+  end
+
+  describe "states_prerequisite_states" do
+    alias Mudverse.Rooms.StatePrerequisiteState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def state_prerequisite_state_fixture(attrs \\ %{}) do
+      {:ok, state_prerequisite_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state_prerequisite_state()
+
+      state_prerequisite_state
+    end
+
+    test "list_states_prerequisite_states/0 returns all states_prerequisite_states" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert Rooms.list_states_prerequisite_states() == [state_prerequisite_state]
+    end
+
+    test "get_state_prerequisite_state!/1 returns the state_prerequisite_state with given id" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert Rooms.get_state_prerequisite_state!(state_prerequisite_state.id) == state_prerequisite_state
+    end
+
+    test "create_state_prerequisite_state/1 with valid data creates a state_prerequisite_state" do
+      assert {:ok, %StatePrerequisiteState{} = state_prerequisite_state} = Rooms.create_state_prerequisite_state(@valid_attrs)
+    end
+
+    test "create_state_prerequisite_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state_prerequisite_state(@invalid_attrs)
+    end
+
+    test "update_state_prerequisite_state/2 with valid data updates the state_prerequisite_state" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert {:ok, state_prerequisite_state} = Rooms.update_state_prerequisite_state(state_prerequisite_state, @update_attrs)
+      assert %StatePrerequisiteState{} = state_prerequisite_state
+    end
+
+    test "update_state_prerequisite_state/2 with invalid data returns error changeset" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state_prerequisite_state(state_prerequisite_state, @invalid_attrs)
+      assert state_prerequisite_state == Rooms.get_state_prerequisite_state!(state_prerequisite_state.id)
+    end
+
+    test "delete_state_prerequisite_state/1 deletes the state_prerequisite_state" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert {:ok, %StatePrerequisiteState{}} = Rooms.delete_state_prerequisite_state(state_prerequisite_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state_prerequisite_state!(state_prerequisite_state.id) end
+    end
+
+    test "change_state_prerequisite_state/1 returns a state_prerequisite_state changeset" do
+      state_prerequisite_state = state_prerequisite_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state_prerequisite_state(state_prerequisite_state)
+    end
+  end
+
+  describe "state_triggers" do
+    alias Mudverse.Rooms.StateTrigger
+
+    @valid_attrs %{index: 42, reference: "some reference"}
+    @update_attrs %{index: 43, reference: "some updated reference"}
+    @invalid_attrs %{index: nil, reference: nil}
+
+    def state_trigger_fixture(attrs \\ %{}) do
+      {:ok, state_trigger} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state_trigger()
+
+      state_trigger
+    end
+
+    test "list_state_triggers/0 returns all state_triggers" do
+      state_trigger = state_trigger_fixture()
+      assert Rooms.list_state_triggers() == [state_trigger]
+    end
+
+    test "get_state_trigger!/1 returns the state_trigger with given id" do
+      state_trigger = state_trigger_fixture()
+      assert Rooms.get_state_trigger!(state_trigger.id) == state_trigger
+    end
+
+    test "create_state_trigger/1 with valid data creates a state_trigger" do
+      assert {:ok, %StateTrigger{} = state_trigger} = Rooms.create_state_trigger(@valid_attrs)
+      assert state_trigger.index == 42
+      assert state_trigger.reference == "some reference"
+    end
+
+    test "create_state_trigger/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state_trigger(@invalid_attrs)
+    end
+
+    test "update_state_trigger/2 with valid data updates the state_trigger" do
+      state_trigger = state_trigger_fixture()
+      assert {:ok, state_trigger} = Rooms.update_state_trigger(state_trigger, @update_attrs)
+      assert %StateTrigger{} = state_trigger
+      assert state_trigger.index == 43
+      assert state_trigger.reference == "some updated reference"
+    end
+
+    test "update_state_trigger/2 with invalid data returns error changeset" do
+      state_trigger = state_trigger_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state_trigger(state_trigger, @invalid_attrs)
+      assert state_trigger == Rooms.get_state_trigger!(state_trigger.id)
+    end
+
+    test "delete_state_trigger/1 deletes the state_trigger" do
+      state_trigger = state_trigger_fixture()
+      assert {:ok, %StateTrigger{}} = Rooms.delete_state_trigger(state_trigger)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state_trigger!(state_trigger.id) end
+    end
+
+    test "change_state_trigger/1 returns a state_trigger changeset" do
+      state_trigger = state_trigger_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state_trigger(state_trigger)
+    end
+  end
+
+  describe "command_state_triggers" do
+    alias Mudverse.Rooms.CommandStateTrigger
+
+    @valid_attrs %{command: "some command", options: %{}}
+    @update_attrs %{command: "some updated command", options: %{}}
+    @invalid_attrs %{command: nil, options: nil}
+
+    def command_state_trigger_fixture(attrs \\ %{}) do
+      {:ok, command_state_trigger} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_command_state_trigger()
+
+      command_state_trigger
+    end
+
+    test "list_command_state_triggers/0 returns all command_state_triggers" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert Rooms.list_command_state_triggers() == [command_state_trigger]
+    end
+
+    test "get_command_state_trigger!/1 returns the command_state_trigger with given id" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert Rooms.get_command_state_trigger!(command_state_trigger.id) == command_state_trigger
+    end
+
+    test "create_command_state_trigger/1 with valid data creates a command_state_trigger" do
+      assert {:ok, %CommandStateTrigger{} = command_state_trigger} = Rooms.create_command_state_trigger(@valid_attrs)
+      assert command_state_trigger.command == "some command"
+      assert command_state_trigger.options == %{}
+    end
+
+    test "create_command_state_trigger/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_command_state_trigger(@invalid_attrs)
+    end
+
+    test "update_command_state_trigger/2 with valid data updates the command_state_trigger" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert {:ok, command_state_trigger} = Rooms.update_command_state_trigger(command_state_trigger, @update_attrs)
+      assert %CommandStateTrigger{} = command_state_trigger
+      assert command_state_trigger.command == "some updated command"
+      assert command_state_trigger.options == %{}
+    end
+
+    test "update_command_state_trigger/2 with invalid data returns error changeset" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_command_state_trigger(command_state_trigger, @invalid_attrs)
+      assert command_state_trigger == Rooms.get_command_state_trigger!(command_state_trigger.id)
+    end
+
+    test "delete_command_state_trigger/1 deletes the command_state_trigger" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert {:ok, %CommandStateTrigger{}} = Rooms.delete_command_state_trigger(command_state_trigger)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_command_state_trigger!(command_state_trigger.id) end
+    end
+
+    test "change_command_state_trigger/1 returns a command_state_trigger changeset" do
+      command_state_trigger = command_state_trigger_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_command_state_trigger(command_state_trigger)
+    end
+  end
+
+  describe "state_state_triggers" do
+    alias Mudverse.Rooms.StateStateTrigger
+
+    @valid_attrs %{active: true, options: %{}}
+    @update_attrs %{active: false, options: %{}}
+    @invalid_attrs %{active: nil, options: nil}
+
+    def state_state_trigger_fixture(attrs \\ %{}) do
+      {:ok, state_state_trigger} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state_state_trigger()
+
+      state_state_trigger
+    end
+
+    test "list_state_state_triggers/0 returns all state_state_triggers" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert Rooms.list_state_state_triggers() == [state_state_trigger]
+    end
+
+    test "get_state_state_trigger!/1 returns the state_state_trigger with given id" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert Rooms.get_state_state_trigger!(state_state_trigger.id) == state_state_trigger
+    end
+
+    test "create_state_state_trigger/1 with valid data creates a state_state_trigger" do
+      assert {:ok, %StateStateTrigger{} = state_state_trigger} = Rooms.create_state_state_trigger(@valid_attrs)
+      assert state_state_trigger.active == true
+      assert state_state_trigger.options == %{}
+    end
+
+    test "create_state_state_trigger/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state_state_trigger(@invalid_attrs)
+    end
+
+    test "update_state_state_trigger/2 with valid data updates the state_state_trigger" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert {:ok, state_state_trigger} = Rooms.update_state_state_trigger(state_state_trigger, @update_attrs)
+      assert %StateStateTrigger{} = state_state_trigger
+      assert state_state_trigger.active == false
+      assert state_state_trigger.options == %{}
+    end
+
+    test "update_state_state_trigger/2 with invalid data returns error changeset" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state_state_trigger(state_state_trigger, @invalid_attrs)
+      assert state_state_trigger == Rooms.get_state_state_trigger!(state_state_trigger.id)
+    end
+
+    test "delete_state_state_trigger/1 deletes the state_state_trigger" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert {:ok, %StateStateTrigger{}} = Rooms.delete_state_state_trigger(state_state_trigger)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state_state_trigger!(state_state_trigger.id) end
+    end
+
+    test "change_state_state_trigger/1 returns a state_state_trigger changeset" do
+      state_state_trigger = state_state_trigger_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state_state_trigger(state_state_trigger)
+    end
+  end
+
+  describe "exits_states" do
+    alias Mudverse.Rooms.ExitState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def exit_state_fixture(attrs \\ %{}) do
+      {:ok, exit_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_exit_state()
+
+      exit_state
+    end
+
+    test "list_exits_states/0 returns all exits_states" do
+      exit_state = exit_state_fixture()
+      assert Rooms.list_exits_states() == [exit_state]
+    end
+
+    test "get_exit_state!/1 returns the exit_state with given id" do
+      exit_state = exit_state_fixture()
+      assert Rooms.get_exit_state!(exit_state.id) == exit_state
+    end
+
+    test "create_exit_state/1 with valid data creates a exit_state" do
+      assert {:ok, %ExitState{} = exit_state} = Rooms.create_exit_state(@valid_attrs)
+    end
+
+    test "create_exit_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_exit_state(@invalid_attrs)
+    end
+
+    test "update_exit_state/2 with valid data updates the exit_state" do
+      exit_state = exit_state_fixture()
+      assert {:ok, exit_state} = Rooms.update_exit_state(exit_state, @update_attrs)
+      assert %ExitState{} = exit_state
+    end
+
+    test "update_exit_state/2 with invalid data returns error changeset" do
+      exit_state = exit_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_exit_state(exit_state, @invalid_attrs)
+      assert exit_state == Rooms.get_exit_state!(exit_state.id)
+    end
+
+    test "delete_exit_state/1 deletes the exit_state" do
+      exit_state = exit_state_fixture()
+      assert {:ok, %ExitState{}} = Rooms.delete_exit_state(exit_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_exit_state!(exit_state.id) end
+    end
+
+    test "change_exit_state/1 returns a exit_state changeset" do
+      exit_state = exit_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_exit_state(exit_state)
+    end
+  end
+
+  describe "rooms_active_states" do
+    alias Mudverse.Rooms.RoomActiveState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def room_active_state_fixture(attrs \\ %{}) do
+      {:ok, room_active_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_room_active_state()
+
+      room_active_state
+    end
+
+    test "list_rooms_active_states/0 returns all rooms_active_states" do
+      room_active_state = room_active_state_fixture()
+      assert Rooms.list_rooms_active_states() == [room_active_state]
+    end
+
+    test "get_room_active_state!/1 returns the room_active_state with given id" do
+      room_active_state = room_active_state_fixture()
+      assert Rooms.get_room_active_state!(room_active_state.id) == room_active_state
+    end
+
+    test "create_room_active_state/1 with valid data creates a room_active_state" do
+      assert {:ok, %RoomActiveState{} = room_active_state} = Rooms.create_room_active_state(@valid_attrs)
+    end
+
+    test "create_room_active_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_room_active_state(@invalid_attrs)
+    end
+
+    test "update_room_active_state/2 with valid data updates the room_active_state" do
+      room_active_state = room_active_state_fixture()
+      assert {:ok, room_active_state} = Rooms.update_room_active_state(room_active_state, @update_attrs)
+      assert %RoomActiveState{} = room_active_state
+    end
+
+    test "update_room_active_state/2 with invalid data returns error changeset" do
+      room_active_state = room_active_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_room_active_state(room_active_state, @invalid_attrs)
+      assert room_active_state == Rooms.get_room_active_state!(room_active_state.id)
+    end
+
+    test "delete_room_active_state/1 deletes the room_active_state" do
+      room_active_state = room_active_state_fixture()
+      assert {:ok, %RoomActiveState{}} = Rooms.delete_room_active_state(room_active_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_room_active_state!(room_active_state.id) end
+    end
+
+    test "change_room_active_state/1 returns a room_active_state changeset" do
+      room_active_state = room_active_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_room_active_state(room_active_state)
+    end
+  end
+
+  describe "features_active_states" do
+    alias Mudverse.Rooms.FeatureActiveState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def feature_active_state_fixture(attrs \\ %{}) do
+      {:ok, feature_active_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_feature_active_state()
+
+      feature_active_state
+    end
+
+    test "list_features_active_states/0 returns all features_active_states" do
+      feature_active_state = feature_active_state_fixture()
+      assert Rooms.list_features_active_states() == [feature_active_state]
+    end
+
+    test "get_feature_active_state!/1 returns the feature_active_state with given id" do
+      feature_active_state = feature_active_state_fixture()
+      assert Rooms.get_feature_active_state!(feature_active_state.id) == feature_active_state
+    end
+
+    test "create_feature_active_state/1 with valid data creates a feature_active_state" do
+      assert {:ok, %FeatureActiveState{} = feature_active_state} = Rooms.create_feature_active_state(@valid_attrs)
+    end
+
+    test "create_feature_active_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_feature_active_state(@invalid_attrs)
+    end
+
+    test "update_feature_active_state/2 with valid data updates the feature_active_state" do
+      feature_active_state = feature_active_state_fixture()
+      assert {:ok, feature_active_state} = Rooms.update_feature_active_state(feature_active_state, @update_attrs)
+      assert %FeatureActiveState{} = feature_active_state
+    end
+
+    test "update_feature_active_state/2 with invalid data returns error changeset" do
+      feature_active_state = feature_active_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_feature_active_state(feature_active_state, @invalid_attrs)
+      assert feature_active_state == Rooms.get_feature_active_state!(feature_active_state.id)
+    end
+
+    test "delete_feature_active_state/1 deletes the feature_active_state" do
+      feature_active_state = feature_active_state_fixture()
+      assert {:ok, %FeatureActiveState{}} = Rooms.delete_feature_active_state(feature_active_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_feature_active_state!(feature_active_state.id) end
+    end
+
+    test "change_feature_active_state/1 returns a feature_active_state changeset" do
+      feature_active_state = feature_active_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_feature_active_state(feature_active_state)
+    end
+  end
+
+  describe "exits_active_states" do
+    alias Mudverse.Rooms.ExitActiveState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def exit_active_state_fixture(attrs \\ %{}) do
+      {:ok, exit_active_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_exit_active_state()
+
+      exit_active_state
+    end
+
+    test "list_exits_active_states/0 returns all exits_active_states" do
+      exit_active_state = exit_active_state_fixture()
+      assert Rooms.list_exits_active_states() == [exit_active_state]
+    end
+
+    test "get_exit_active_state!/1 returns the exit_active_state with given id" do
+      exit_active_state = exit_active_state_fixture()
+      assert Rooms.get_exit_active_state!(exit_active_state.id) == exit_active_state
+    end
+
+    test "create_exit_active_state/1 with valid data creates a exit_active_state" do
+      assert {:ok, %ExitActiveState{} = exit_active_state} = Rooms.create_exit_active_state(@valid_attrs)
+    end
+
+    test "create_exit_active_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_exit_active_state(@invalid_attrs)
+    end
+
+    test "update_exit_active_state/2 with valid data updates the exit_active_state" do
+      exit_active_state = exit_active_state_fixture()
+      assert {:ok, exit_active_state} = Rooms.update_exit_active_state(exit_active_state, @update_attrs)
+      assert %ExitActiveState{} = exit_active_state
+    end
+
+    test "update_exit_active_state/2 with invalid data returns error changeset" do
+      exit_active_state = exit_active_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_exit_active_state(exit_active_state, @invalid_attrs)
+      assert exit_active_state == Rooms.get_exit_active_state!(exit_active_state.id)
+    end
+
+    test "delete_exit_active_state/1 deletes the exit_active_state" do
+      exit_active_state = exit_active_state_fixture()
+      assert {:ok, %ExitActiveState{}} = Rooms.delete_exit_active_state(exit_active_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_exit_active_state!(exit_active_state.id) end
+    end
+
+    test "change_exit_active_state/1 returns a exit_active_state changeset" do
+      exit_active_state = exit_active_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_exit_active_state(exit_active_state)
+    end
+  end
+
+  describe "state_types" do
+    alias Mudverse.Rooms.StateType
+
+    @valid_attrs %{name: "some name"}
+    @update_attrs %{name: "some updated name"}
+    @invalid_attrs %{name: nil}
+
+    def state_type_fixture(attrs \\ %{}) do
+      {:ok, state_type} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_state_type()
+
+      state_type
+    end
+
+    test "list_state_types/0 returns all state_types" do
+      state_type = state_type_fixture()
+      assert Rooms.list_state_types() == [state_type]
+    end
+
+    test "get_state_type!/1 returns the state_type with given id" do
+      state_type = state_type_fixture()
+      assert Rooms.get_state_type!(state_type.id) == state_type
+    end
+
+    test "create_state_type/1 with valid data creates a state_type" do
+      assert {:ok, %StateType{} = state_type} = Rooms.create_state_type(@valid_attrs)
+      assert state_type.name == "some name"
+    end
+
+    test "create_state_type/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_state_type(@invalid_attrs)
+    end
+
+    test "update_state_type/2 with valid data updates the state_type" do
+      state_type = state_type_fixture()
+      assert {:ok, state_type} = Rooms.update_state_type(state_type, @update_attrs)
+      assert %StateType{} = state_type
+      assert state_type.name == "some updated name"
+    end
+
+    test "update_state_type/2 with invalid data returns error changeset" do
+      state_type = state_type_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_state_type(state_type, @invalid_attrs)
+      assert state_type == Rooms.get_state_type!(state_type.id)
+    end
+
+    test "delete_state_type/1 deletes the state_type" do
+      state_type = state_type_fixture()
+      assert {:ok, %StateType{}} = Rooms.delete_state_type(state_type)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_state_type!(state_type.id) end
+    end
+
+    test "change_state_type/1 returns a state_type changeset" do
+      state_type = state_type_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_state_type(state_type)
+    end
+  end
 end

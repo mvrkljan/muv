@@ -1952,4 +1952,965 @@ defmodule Mudverse.Rooms do
   def change_exit_feature(%ExitFeature{} = exit_feature) do
     ExitFeature.changeset(exit_feature, %{})
   end
+
+  alias Mudverse.Rooms.StateAllowedState
+
+  @doc """
+  Returns the list of states_allowed_states.
+
+  ## Examples
+
+      iex> list_states_allowed_states()
+      [%StateAllowedState{}, ...]
+
+  """
+  def list_states_allowed_states do
+    Repo.all(StateAllowedState)
+  end
+
+  @doc """
+  Gets a single state_allowed_state.
+
+  Raises `Ecto.NoResultsError` if the State allowed state does not exist.
+
+  ## Examples
+
+      iex> get_state_allowed_state!(123)
+      %StateAllowedState{}
+
+      iex> get_state_allowed_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state_allowed_state!(id), do: Repo.get!(StateAllowedState, id)
+
+  @doc """
+  Creates a state_allowed_state.
+
+  ## Examples
+
+      iex> create_state_allowed_state(%{field: value})
+      {:ok, %StateAllowedState{}}
+
+      iex> create_state_allowed_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state_allowed_state(attrs \\ %{}) do
+    %StateAllowedState{}
+    |> StateAllowedState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a state_allowed_state.
+
+  ## Examples
+
+      iex> update_state_allowed_state(state_allowed_state, %{field: new_value})
+      {:ok, %StateAllowedState{}}
+
+      iex> update_state_allowed_state(state_allowed_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state_allowed_state(%StateAllowedState{} = state_allowed_state, attrs) do
+    state_allowed_state
+    |> StateAllowedState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a StateAllowedState.
+
+  ## Examples
+
+      iex> delete_state_allowed_state(state_allowed_state)
+      {:ok, %StateAllowedState{}}
+
+      iex> delete_state_allowed_state(state_allowed_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state_allowed_state(%StateAllowedState{} = state_allowed_state) do
+    Repo.delete(state_allowed_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state_allowed_state changes.
+
+  ## Examples
+
+      iex> change_state_allowed_state(state_allowed_state)
+      %Ecto.Changeset{source: %StateAllowedState{}}
+
+  """
+  def change_state_allowed_state(%StateAllowedState{} = state_allowed_state) do
+    StateAllowedState.changeset(state_allowed_state, %{})
+  end
+
+  alias Mudverse.Rooms.StatePrerequisiteState
+
+  @doc """
+  Returns the list of states_prerequisite_states.
+
+  ## Examples
+
+      iex> list_states_prerequisite_states()
+      [%StatePrerequisiteState{}, ...]
+
+  """
+  def list_states_prerequisite_states do
+    Repo.all(StatePrerequisiteState)
+  end
+
+  @doc """
+  Gets a single state_prerequisite_state.
+
+  Raises `Ecto.NoResultsError` if the State prerequisite state does not exist.
+
+  ## Examples
+
+      iex> get_state_prerequisite_state!(123)
+      %StatePrerequisiteState{}
+
+      iex> get_state_prerequisite_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state_prerequisite_state!(id), do: Repo.get!(StatePrerequisiteState, id)
+
+  @doc """
+  Creates a state_prerequisite_state.
+
+  ## Examples
+
+      iex> create_state_prerequisite_state(%{field: value})
+      {:ok, %StatePrerequisiteState{}}
+
+      iex> create_state_prerequisite_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state_prerequisite_state(attrs \\ %{}) do
+    %StatePrerequisiteState{}
+    |> StatePrerequisiteState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a state_prerequisite_state.
+
+  ## Examples
+
+      iex> update_state_prerequisite_state(state_prerequisite_state, %{field: new_value})
+      {:ok, %StatePrerequisiteState{}}
+
+      iex> update_state_prerequisite_state(state_prerequisite_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state, attrs) do
+    state_prerequisite_state
+    |> StatePrerequisiteState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a StatePrerequisiteState.
+
+  ## Examples
+
+      iex> delete_state_prerequisite_state(state_prerequisite_state)
+      {:ok, %StatePrerequisiteState{}}
+
+      iex> delete_state_prerequisite_state(state_prerequisite_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state) do
+    Repo.delete(state_prerequisite_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state_prerequisite_state changes.
+
+  ## Examples
+
+      iex> change_state_prerequisite_state(state_prerequisite_state)
+      %Ecto.Changeset{source: %StatePrerequisiteState{}}
+
+  """
+  def change_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state) do
+    StatePrerequisiteState.changeset(state_prerequisite_state, %{})
+  end
+
+  alias Mudverse.Rooms.StateTrigger
+
+  @doc """
+  Returns the list of state_triggers.
+
+  ## Examples
+
+      iex> list_state_triggers()
+      [%StateTrigger{}, ...]
+
+  """
+  def list_state_triggers do
+    Repo.all(StateTrigger)
+  end
+
+  @doc """
+  Gets a single state_trigger.
+
+  Raises `Ecto.NoResultsError` if the State trigger does not exist.
+
+  ## Examples
+
+      iex> get_state_trigger!(123)
+      %StateTrigger{}
+
+      iex> get_state_trigger!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state_trigger!(id), do: Repo.get!(StateTrigger, id)
+
+  @doc """
+  Creates a state_trigger.
+
+  ## Examples
+
+      iex> create_state_trigger(%{field: value})
+      {:ok, %StateTrigger{}}
+
+      iex> create_state_trigger(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state_trigger(attrs \\ %{}) do
+    %StateTrigger{}
+    |> StateTrigger.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a state_trigger.
+
+  ## Examples
+
+      iex> update_state_trigger(state_trigger, %{field: new_value})
+      {:ok, %StateTrigger{}}
+
+      iex> update_state_trigger(state_trigger, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state_trigger(%StateTrigger{} = state_trigger, attrs) do
+    state_trigger
+    |> StateTrigger.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a StateTrigger.
+
+  ## Examples
+
+      iex> delete_state_trigger(state_trigger)
+      {:ok, %StateTrigger{}}
+
+      iex> delete_state_trigger(state_trigger)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state_trigger(%StateTrigger{} = state_trigger) do
+    Repo.delete(state_trigger)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state_trigger changes.
+
+  ## Examples
+
+      iex> change_state_trigger(state_trigger)
+      %Ecto.Changeset{source: %StateTrigger{}}
+
+  """
+  def change_state_trigger(%StateTrigger{} = state_trigger) do
+    StateTrigger.changeset(state_trigger, %{})
+  end
+
+  alias Mudverse.Rooms.CommandStateTrigger
+
+  @doc """
+  Returns the list of command_state_triggers.
+
+  ## Examples
+
+      iex> list_command_state_triggers()
+      [%CommandStateTrigger{}, ...]
+
+  """
+  def list_command_state_triggers do
+    Repo.all(CommandStateTrigger)
+  end
+
+  @doc """
+  Gets a single command_state_trigger.
+
+  Raises `Ecto.NoResultsError` if the Command state trigger does not exist.
+
+  ## Examples
+
+      iex> get_command_state_trigger!(123)
+      %CommandStateTrigger{}
+
+      iex> get_command_state_trigger!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_command_state_trigger!(id), do: Repo.get!(CommandStateTrigger, id)
+
+  @doc """
+  Creates a command_state_trigger.
+
+  ## Examples
+
+      iex> create_command_state_trigger(%{field: value})
+      {:ok, %CommandStateTrigger{}}
+
+      iex> create_command_state_trigger(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_command_state_trigger(attrs \\ %{}) do
+    %CommandStateTrigger{}
+    |> CommandStateTrigger.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a command_state_trigger.
+
+  ## Examples
+
+      iex> update_command_state_trigger(command_state_trigger, %{field: new_value})
+      {:ok, %CommandStateTrigger{}}
+
+      iex> update_command_state_trigger(command_state_trigger, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_command_state_trigger(%CommandStateTrigger{} = command_state_trigger, attrs) do
+    command_state_trigger
+    |> CommandStateTrigger.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a CommandStateTrigger.
+
+  ## Examples
+
+      iex> delete_command_state_trigger(command_state_trigger)
+      {:ok, %CommandStateTrigger{}}
+
+      iex> delete_command_state_trigger(command_state_trigger)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_command_state_trigger(%CommandStateTrigger{} = command_state_trigger) do
+    Repo.delete(command_state_trigger)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking command_state_trigger changes.
+
+  ## Examples
+
+      iex> change_command_state_trigger(command_state_trigger)
+      %Ecto.Changeset{source: %CommandStateTrigger{}}
+
+  """
+  def change_command_state_trigger(%CommandStateTrigger{} = command_state_trigger) do
+    CommandStateTrigger.changeset(command_state_trigger, %{})
+  end
+
+  alias Mudverse.Rooms.StateStateTrigger
+
+  @doc """
+  Returns the list of state_state_triggers.
+
+  ## Examples
+
+      iex> list_state_state_triggers()
+      [%StateStateTrigger{}, ...]
+
+  """
+  def list_state_state_triggers do
+    Repo.all(StateStateTrigger)
+  end
+
+  @doc """
+  Gets a single state_state_trigger.
+
+  Raises `Ecto.NoResultsError` if the State state trigger does not exist.
+
+  ## Examples
+
+      iex> get_state_state_trigger!(123)
+      %StateStateTrigger{}
+
+      iex> get_state_state_trigger!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state_state_trigger!(id), do: Repo.get!(StateStateTrigger, id)
+
+  @doc """
+  Creates a state_state_trigger.
+
+  ## Examples
+
+      iex> create_state_state_trigger(%{field: value})
+      {:ok, %StateStateTrigger{}}
+
+      iex> create_state_state_trigger(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state_state_trigger(attrs \\ %{}) do
+    %StateStateTrigger{}
+    |> StateStateTrigger.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a state_state_trigger.
+
+  ## Examples
+
+      iex> update_state_state_trigger(state_state_trigger, %{field: new_value})
+      {:ok, %StateStateTrigger{}}
+
+      iex> update_state_state_trigger(state_state_trigger, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state_state_trigger(%StateStateTrigger{} = state_state_trigger, attrs) do
+    state_state_trigger
+    |> StateStateTrigger.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a StateStateTrigger.
+
+  ## Examples
+
+      iex> delete_state_state_trigger(state_state_trigger)
+      {:ok, %StateStateTrigger{}}
+
+      iex> delete_state_state_trigger(state_state_trigger)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state_state_trigger(%StateStateTrigger{} = state_state_trigger) do
+    Repo.delete(state_state_trigger)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state_state_trigger changes.
+
+  ## Examples
+
+      iex> change_state_state_trigger(state_state_trigger)
+      %Ecto.Changeset{source: %StateStateTrigger{}}
+
+  """
+  def change_state_state_trigger(%StateStateTrigger{} = state_state_trigger) do
+    StateStateTrigger.changeset(state_state_trigger, %{})
+  end
+
+  alias Mudverse.Rooms.ExitState
+
+  @doc """
+  Returns the list of exits_states.
+
+  ## Examples
+
+      iex> list_exits_states()
+      [%ExitState{}, ...]
+
+  """
+  def list_exits_states do
+    Repo.all(ExitState)
+  end
+
+  @doc """
+  Gets a single exit_state.
+
+  Raises `Ecto.NoResultsError` if the Exit state does not exist.
+
+  ## Examples
+
+      iex> get_exit_state!(123)
+      %ExitState{}
+
+      iex> get_exit_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_exit_state!(id), do: Repo.get!(ExitState, id)
+
+  @doc """
+  Creates a exit_state.
+
+  ## Examples
+
+      iex> create_exit_state(%{field: value})
+      {:ok, %ExitState{}}
+
+      iex> create_exit_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_exit_state(attrs \\ %{}) do
+    %ExitState{}
+    |> ExitState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a exit_state.
+
+  ## Examples
+
+      iex> update_exit_state(exit_state, %{field: new_value})
+      {:ok, %ExitState{}}
+
+      iex> update_exit_state(exit_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_exit_state(%ExitState{} = exit_state, attrs) do
+    exit_state
+    |> ExitState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a ExitState.
+
+  ## Examples
+
+      iex> delete_exit_state(exit_state)
+      {:ok, %ExitState{}}
+
+      iex> delete_exit_state(exit_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_exit_state(%ExitState{} = exit_state) do
+    Repo.delete(exit_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking exit_state changes.
+
+  ## Examples
+
+      iex> change_exit_state(exit_state)
+      %Ecto.Changeset{source: %ExitState{}}
+
+  """
+  def change_exit_state(%ExitState{} = exit_state) do
+    ExitState.changeset(exit_state, %{})
+  end
+
+  alias Mudverse.Rooms.RoomActiveState
+
+  @doc """
+  Returns the list of rooms_active_states.
+
+  ## Examples
+
+      iex> list_rooms_active_states()
+      [%RoomActiveState{}, ...]
+
+  """
+  def list_rooms_active_states do
+    Repo.all(RoomActiveState)
+  end
+
+  @doc """
+  Gets a single room_active_state.
+
+  Raises `Ecto.NoResultsError` if the Room active state does not exist.
+
+  ## Examples
+
+      iex> get_room_active_state!(123)
+      %RoomActiveState{}
+
+      iex> get_room_active_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_room_active_state!(id), do: Repo.get!(RoomActiveState, id)
+
+  @doc """
+  Creates a room_active_state.
+
+  ## Examples
+
+      iex> create_room_active_state(%{field: value})
+      {:ok, %RoomActiveState{}}
+
+      iex> create_room_active_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_room_active_state(attrs \\ %{}) do
+    %RoomActiveState{}
+    |> RoomActiveState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a room_active_state.
+
+  ## Examples
+
+      iex> update_room_active_state(room_active_state, %{field: new_value})
+      {:ok, %RoomActiveState{}}
+
+      iex> update_room_active_state(room_active_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_room_active_state(%RoomActiveState{} = room_active_state, attrs) do
+    room_active_state
+    |> RoomActiveState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a RoomActiveState.
+
+  ## Examples
+
+      iex> delete_room_active_state(room_active_state)
+      {:ok, %RoomActiveState{}}
+
+      iex> delete_room_active_state(room_active_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_room_active_state(%RoomActiveState{} = room_active_state) do
+    Repo.delete(room_active_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking room_active_state changes.
+
+  ## Examples
+
+      iex> change_room_active_state(room_active_state)
+      %Ecto.Changeset{source: %RoomActiveState{}}
+
+  """
+  def change_room_active_state(%RoomActiveState{} = room_active_state) do
+    RoomActiveState.changeset(room_active_state, %{})
+  end
+
+  alias Mudverse.Rooms.FeatureActiveState
+
+  @doc """
+  Returns the list of features_active_states.
+
+  ## Examples
+
+      iex> list_features_active_states()
+      [%FeatureActiveState{}, ...]
+
+  """
+  def list_features_active_states do
+    Repo.all(FeatureActiveState)
+  end
+
+  @doc """
+  Gets a single feature_active_state.
+
+  Raises `Ecto.NoResultsError` if the Feature active state does not exist.
+
+  ## Examples
+
+      iex> get_feature_active_state!(123)
+      %FeatureActiveState{}
+
+      iex> get_feature_active_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_feature_active_state!(id), do: Repo.get!(FeatureActiveState, id)
+
+  @doc """
+  Creates a feature_active_state.
+
+  ## Examples
+
+      iex> create_feature_active_state(%{field: value})
+      {:ok, %FeatureActiveState{}}
+
+      iex> create_feature_active_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_feature_active_state(attrs \\ %{}) do
+    %FeatureActiveState{}
+    |> FeatureActiveState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a feature_active_state.
+
+  ## Examples
+
+      iex> update_feature_active_state(feature_active_state, %{field: new_value})
+      {:ok, %FeatureActiveState{}}
+
+      iex> update_feature_active_state(feature_active_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_feature_active_state(%FeatureActiveState{} = feature_active_state, attrs) do
+    feature_active_state
+    |> FeatureActiveState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a FeatureActiveState.
+
+  ## Examples
+
+      iex> delete_feature_active_state(feature_active_state)
+      {:ok, %FeatureActiveState{}}
+
+      iex> delete_feature_active_state(feature_active_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_feature_active_state(%FeatureActiveState{} = feature_active_state) do
+    Repo.delete(feature_active_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking feature_active_state changes.
+
+  ## Examples
+
+      iex> change_feature_active_state(feature_active_state)
+      %Ecto.Changeset{source: %FeatureActiveState{}}
+
+  """
+  def change_feature_active_state(%FeatureActiveState{} = feature_active_state) do
+    FeatureActiveState.changeset(feature_active_state, %{})
+  end
+
+  alias Mudverse.Rooms.ExitActiveState
+
+  @doc """
+  Returns the list of exits_active_states.
+
+  ## Examples
+
+      iex> list_exits_active_states()
+      [%ExitActiveState{}, ...]
+
+  """
+  def list_exits_active_states do
+    Repo.all(ExitActiveState)
+  end
+
+  @doc """
+  Gets a single exit_active_state.
+
+  Raises `Ecto.NoResultsError` if the Exit active state does not exist.
+
+  ## Examples
+
+      iex> get_exit_active_state!(123)
+      %ExitActiveState{}
+
+      iex> get_exit_active_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_exit_active_state!(id), do: Repo.get!(ExitActiveState, id)
+
+  @doc """
+  Creates a exit_active_state.
+
+  ## Examples
+
+      iex> create_exit_active_state(%{field: value})
+      {:ok, %ExitActiveState{}}
+
+      iex> create_exit_active_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_exit_active_state(attrs \\ %{}) do
+    %ExitActiveState{}
+    |> ExitActiveState.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a exit_active_state.
+
+  ## Examples
+
+      iex> update_exit_active_state(exit_active_state, %{field: new_value})
+      {:ok, %ExitActiveState{}}
+
+      iex> update_exit_active_state(exit_active_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_exit_active_state(%ExitActiveState{} = exit_active_state, attrs) do
+    exit_active_state
+    |> ExitActiveState.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a ExitActiveState.
+
+  ## Examples
+
+      iex> delete_exit_active_state(exit_active_state)
+      {:ok, %ExitActiveState{}}
+
+      iex> delete_exit_active_state(exit_active_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_exit_active_state(%ExitActiveState{} = exit_active_state) do
+    Repo.delete(exit_active_state)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking exit_active_state changes.
+
+  ## Examples
+
+      iex> change_exit_active_state(exit_active_state)
+      %Ecto.Changeset{source: %ExitActiveState{}}
+
+  """
+  def change_exit_active_state(%ExitActiveState{} = exit_active_state) do
+    ExitActiveState.changeset(exit_active_state, %{})
+  end
+
+  alias Mudverse.Rooms.StateType
+
+  @doc """
+  Returns the list of state_types.
+
+  ## Examples
+
+      iex> list_state_types()
+      [%StateType{}, ...]
+
+  """
+  def list_state_types(tenant) do
+    Repo.all(StateType, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Gets a single state_type.
+
+  Raises `Ecto.NoResultsError` if the State type does not exist.
+
+  ## Examples
+
+      iex> get_state_type!(123)
+      %StateType{}
+
+      iex> get_state_type!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state_type!(id, tenant),
+    do: Repo.get!(StateType, id, prefix: Triplex.to_prefix(tenant))
+
+  @doc """
+  Creates a state_type.
+
+  ## Examples
+
+      iex> create_state_type(%{field: value})
+      {:ok, %StateType{}}
+
+      iex> create_state_type(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state_type(attrs, tenant) do
+    %StateType{}
+    |> StateType.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a state_type.
+
+  ## Examples
+
+      iex> update_state_type(state_type, %{field: new_value})
+      {:ok, %StateType{}}
+
+      iex> update_state_type(state_type, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state_type(%StateType{} = state_type, attrs, tenant) do
+    state_type
+    |> StateType.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a StateType.
+
+  ## Examples
+
+      iex> delete_state_type(state_type)
+      {:ok, %StateType{}}
+
+      iex> delete_state_type(state_type)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state_type(%StateType{} = state_type, tenant) do
+    Repo.delete(state_type, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state_type changes.
+
+  ## Examples
+
+      iex> change_state_type(state_type)
+      %Ecto.Changeset{source: %StateType{}}
+
+  """
+  def change_state_type(%StateType{} = state_type) do
+    StateType.changeset(state_type, %{})
+  end
 end

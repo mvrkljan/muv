@@ -3,8 +3,8 @@ defmodule Mudverse.Repo.Migrations.CreateExitsFeatures do
 
   def change do
     create table(:exits_features) do
-      add :exit_id, references(:exits, on_delete: :nothing)
-      add :feature_id, references(:features, on_delete: :nothing)
+      add :exit_id, references(:exits, on_delete: :delete_all)
+      add :feature_id, references(:features, on_delete: :delete_all)
 
       timestamps(updated_at: false)
     end
