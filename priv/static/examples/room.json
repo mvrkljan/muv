@@ -1,0 +1,39 @@
+{
+    "type": "room",
+    "data": {
+        "name": "Entrance to a Cave",
+        "descriptions": [
+            {
+                // Holds any references to noticeable features
+                "body": "mobiledoc"
+            }, 
+            {
+                "body": "mobiledoc",
+                "conditions": [
+                    {
+                        "type": "skill",
+                        "body": "mobiledoc" // "Successful Perception check"
+                    }
+                ]
+            }
+        ],
+        // Filtered exit information for initial display
+        "exits": [
+            {
+                "name": "cave"
+            },
+            {
+                "name": "down the road"
+            }
+        ],
+        // Filtered exit information for auto-complete suggestions
+        "features": [
+            {
+                "name": "a rune"
+            },
+            {
+                "name": "an unusual drawing"
+            }
+        ]
+    }
+}

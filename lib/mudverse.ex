@@ -3,114 +3,18 @@ defmodule Mudverse do
   Documentation for Mudverse.
   """
 
-  alias Mudverse.{Character, Room, Rooms}
-
-  @commands [
-    {:look, ["look", "l"]},
-    {:go, ["go", "g"]},
-    {:say, ["say", "s"]},
-    {:emote, ["emote", "e"]},
-    {:touch, ["touch", "t"]}
-  ]
+  alias Mudverse.Character
+  alias Mudverse.Room.RoomServer
+  alias Mudverse.Rooms.DB
 
   def start_game() do
     Character.start_link(1)
-    Room.start_link(Rooms.room(1))
+    RoomServer.start_link(Mudverse.Rooms.get_room!(1, "tp"))
   end
 
   def cmd(command) when is_binary(command) do
-    [command, params] =
-      case String.match?(command, ~r/\s/) do
-        true -> String.split(command, ~r/\s/, parts: 2, trim: true)
-        false -> [command, nil]
-      end
-
-    # Refactor, must be more flexible and not fail on unknown command
-    command =
-      @commands
-      |> Enum.find(fn {command_name, aliases} ->
-        IO.inspect(command_name)
-        IO.inspect(aliases)
-
-        Enum.find(aliases, fn al ->
-          IO.inspect(al)
-          al == command
-        end)
-      end)
-      |> elem(0)
-
-    case params do
-      nil -> cmd(command)
-      params -> cmd(command, params)
-    end
-  end
-
-  def cmd(:look) do
-    room = current_room()
-    description = Room.get(room, :description)
-    title = Room.get(room, :title)
-    exits = Room.get(room, :exits)
-
-    %{
-      title: title,
-      description: description,
-      exits: exits
-    }
-  end
-
-  def cmd(:look, name) do
-    case Room.get(current_room(), :points_of_interest)
-         |> Enum.find(fn poi -> poi.name == name end) do
-      nil ->
-        %{
-          type: "error",
-          message: "No such point of interest or nothing interesting about it."
-        }
-
-      poi ->
-        %{
-          type: "poi",
-          message: poi.description
-        }
-    end
-  end
-
-  def cmd(:touch, name) do
-    with poi <-
-           Room.get(current_room(), :points_of_interest)
-           |> Enum.find(fn poi -> poi.name == name end),
-         {:touch, message} <- List.keyfind(poi.commands, :touch, 0) do
-      %{
-        type: "poi",
-        message: message
-      }
-    else
-      _error ->
-        %{
-          type: "error",
-          message: "No such point of interest or nothing happens."
-        }
-    end
-  end
-
-  def cmd(:go, name) do
-    case Room.get(current_room(), :exits)
-         |> Enum.find(fn exit -> exit.ref == name end) do
-      nil ->
-        IO.puts("There is no #{name} to go to.")
-
-      exit ->
-        case String.to_atom("room_#{exit.room}")
-             |> Process.whereis() do
-          nil -> Room.start_link(Rooms.room(exit.room))
-          pid -> pid
-        end
-
-        player = Process.whereis(:player)
-        Character.set(player, :location, exit.room)
-
-        cmd(:look)
-    end
+    room = RoomServer.get(current_room())
+    Mudverse.Commands.CommandProcessor.process(command, %{room: room})
   end
 
   defp current_room() do

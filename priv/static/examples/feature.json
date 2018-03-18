@@ -1,0 +1,27 @@
+{
+    "type": "feature",
+    "data": {
+        "name": "a rune",
+        "descriptions": [
+            {
+                // Holds any references to noticeable features
+                "body": "mobiledoc"
+            }, 
+            {
+                "body": "mobiledoc",
+                "conditions": [
+                    {
+                        "type": "skill",
+                        "body": "mobiledoc" // "Successful Perception check"
+                    }
+                ]
+            }
+        ],
+        // Filtered exit information for auto-complete suggestions
+        "features": [
+            {
+                "name": "scratches"
+            }
+        ]
+    }
+}

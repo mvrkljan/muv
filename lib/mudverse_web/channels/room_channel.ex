@@ -28,7 +28,7 @@ defmodule MudverseWeb.RoomChannel do
 
   def handle_in("command", %{"command" => command}, socket) do
     response = Mudverse.cmd(command)
-    {:reply, {:ok, %{response: response}}, socket}
+    {:reply, {:ok, response}, socket}
   end
 
   # Add authorization logic here as required.
