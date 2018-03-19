@@ -6,10 +6,10 @@ defmodule Mudverse.Repo.Migrations.CreateStatesPrerequisiteStates do
       add :parent_id, references(:states, on_delete: :delete_all)
       add :state_id, references(:states, on_delete: :delete_all)
 
-      timestamps(update_at: false)
+      timestamps(updated_at: false)
     end
 
     create index(:states_prerequisite_states, [:parent_id])
-    create index(:states_prerequisite_states, [:state_id], unique: true)
+    create index(:states_prerequisite_states, [:state_id]) #TODO unique?
   end
 end

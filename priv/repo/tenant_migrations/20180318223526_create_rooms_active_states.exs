@@ -2,7 +2,7 @@ defmodule Mudverse.Repo.Migrations.CreateRoomsActiveStates do
   use Ecto.Migration
 
   def change do
-    create table(:rooms_active_states) do
+    create table(:rooms_active_states, primary_key: false) do
       add :room_id, references(:rooms, on_delete: :delete_all)
       add :state_id, references(:states, on_delete: :delete_all)
 

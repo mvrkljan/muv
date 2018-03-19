@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.StatePrerequisiteState do
 
   alias Mudverse.Rooms.State
 
+  @primary_key false
   schema "states_prerequisite_states" do
     belongs_to :parent, State
     belongs_to :state, State

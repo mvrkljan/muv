@@ -2,12 +2,12 @@ defmodule Mudverse.Rooms.ExitActiveState do
   use Ecto.Schema
   import Ecto.Changeset
 
-
+  @primary_key false
   schema "exits_active_states" do
     field :exit_id, :id
     field :state_id, :id
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

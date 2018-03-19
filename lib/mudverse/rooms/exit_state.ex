@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.ExitState do
 
   alias Mudverse.Rooms.{Exit, State}
 
+  @primary_key false
   schema "exits_states" do
     belongs_to :exit, Exit
     belongs_to :state, State

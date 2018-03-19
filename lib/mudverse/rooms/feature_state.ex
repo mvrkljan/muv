@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.FeatureState do
 
   alias Mudverse.Rooms.{Feature, State}
 
+  @primary_key false
   schema "features_states" do
     belongs_to :feature, Feature
     belongs_to :state, State

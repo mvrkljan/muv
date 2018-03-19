@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.RoomDescription do
 
   alias Mudverse.Rooms.{Content, Room}
 
+  @primary_key false
   schema "rooms_descriptions" do
     belongs_to :room, Room
     belongs_to :description, Content

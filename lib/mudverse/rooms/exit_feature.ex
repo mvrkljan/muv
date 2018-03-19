@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.ExitFeature do
 
   alias Mudverse.Rooms.{Exit, Feature}
 
+  @primary_key false
   schema "exits_features" do
     belongs_to :exit, Exit
     belongs_to :feature, Feature

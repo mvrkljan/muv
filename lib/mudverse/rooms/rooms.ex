@@ -41,6 +41,8 @@ defmodule Mudverse.Rooms do
         {:exits, [:names, :descriptions, {:features, [:names, :descriptions, {:features, [:names, :descriptions]}]}]},
         {:features, [:names, :descriptions, {:features, [:names, :descriptions, {:features, [:names, :descriptions, :features]}]}]},
         :descriptions,
+        :states,
+        :active_states,
         :titles
       ])
   end
@@ -1964,8 +1966,8 @@ defmodule Mudverse.Rooms do
       [%StateAllowedState{}, ...]
 
   """
-  def list_states_allowed_states do
-    Repo.all(StateAllowedState)
+  def list_states_allowed_states(tenant) do
+    Repo.all(StateAllowedState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -1982,7 +1984,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_state_allowed_state!(id), do: Repo.get!(StateAllowedState, id)
+  def get_state_allowed_state!(id, tenant),
+    do: Repo.get!(StateAllowedState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a state_allowed_state.
@@ -1996,10 +1999,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_state_allowed_state(attrs \\ %{}) do
+  def create_state_allowed_state(attrs, tenant) do
     %StateAllowedState{}
     |> StateAllowedState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2014,10 +2017,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_state_allowed_state(%StateAllowedState{} = state_allowed_state, attrs) do
+  def update_state_allowed_state(%StateAllowedState{} = state_allowed_state, attrs, tenant) do
     state_allowed_state
     |> StateAllowedState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2032,8 +2035,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_state_allowed_state(%StateAllowedState{} = state_allowed_state) do
-    Repo.delete(state_allowed_state)
+  def delete_state_allowed_state(%StateAllowedState{} = state_allowed_state, tenant) do
+    Repo.delete(state_allowed_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2060,8 +2063,8 @@ defmodule Mudverse.Rooms do
       [%StatePrerequisiteState{}, ...]
 
   """
-  def list_states_prerequisite_states do
-    Repo.all(StatePrerequisiteState)
+  def list_states_prerequisite_states(tenant) do
+    Repo.all(StatePrerequisiteState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2078,7 +2081,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_state_prerequisite_state!(id), do: Repo.get!(StatePrerequisiteState, id)
+  def get_state_prerequisite_state!(id, tenant),
+    do: Repo.get!(StatePrerequisiteState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a state_prerequisite_state.
@@ -2092,10 +2096,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_state_prerequisite_state(attrs \\ %{}) do
+  def create_state_prerequisite_state(attrs, tenant) do
     %StatePrerequisiteState{}
     |> StatePrerequisiteState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2110,10 +2114,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state, attrs) do
+  def update_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state, attrs, tenant) do
     state_prerequisite_state
     |> StatePrerequisiteState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2128,8 +2132,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state) do
-    Repo.delete(state_prerequisite_state)
+  def delete_state_prerequisite_state(%StatePrerequisiteState{} = state_prerequisite_state, tenant) do
+    Repo.delete(state_prerequisite_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2156,8 +2160,8 @@ defmodule Mudverse.Rooms do
       [%StateTrigger{}, ...]
 
   """
-  def list_state_triggers do
-    Repo.all(StateTrigger)
+  def list_state_triggers(tenant) do
+    Repo.all(StateTrigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2174,7 +2178,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_state_trigger!(id), do: Repo.get!(StateTrigger, id)
+  def get_state_trigger!(id, tenant),
+    do: Repo.get!(StateTrigger, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a state_trigger.
@@ -2188,10 +2193,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_state_trigger(attrs \\ %{}) do
+  def create_state_trigger(attrs, tenant) do
     %StateTrigger{}
     |> StateTrigger.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2206,10 +2211,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_state_trigger(%StateTrigger{} = state_trigger, attrs) do
+  def update_state_trigger(%StateTrigger{} = state_trigger, attrs, tenant) do
     state_trigger
     |> StateTrigger.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2224,8 +2229,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_state_trigger(%StateTrigger{} = state_trigger) do
-    Repo.delete(state_trigger)
+  def delete_state_trigger(%StateTrigger{} = state_trigger, tenant) do
+    Repo.delete(state_trigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2252,8 +2257,8 @@ defmodule Mudverse.Rooms do
       [%CommandStateTrigger{}, ...]
 
   """
-  def list_command_state_triggers do
-    Repo.all(CommandStateTrigger)
+  def list_command_state_triggers(tenant) do
+    Repo.all(CommandStateTrigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2270,7 +2275,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_command_state_trigger!(id), do: Repo.get!(CommandStateTrigger, id)
+  def get_command_state_trigger!(id, tenant),
+    do: Repo.get!(CommandStateTrigger, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a command_state_trigger.
@@ -2284,10 +2290,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_command_state_trigger(attrs \\ %{}) do
+  def create_command_state_trigger(attrs, tenant) do
     %CommandStateTrigger{}
     |> CommandStateTrigger.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2302,10 +2308,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_command_state_trigger(%CommandStateTrigger{} = command_state_trigger, attrs) do
+  def update_command_state_trigger(%CommandStateTrigger{} = command_state_trigger, attrs, tenant) do
     command_state_trigger
     |> CommandStateTrigger.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2320,8 +2326,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_command_state_trigger(%CommandStateTrigger{} = command_state_trigger) do
-    Repo.delete(command_state_trigger)
+  def delete_command_state_trigger(%CommandStateTrigger{} = command_state_trigger, tenant) do
+    Repo.delete(command_state_trigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2348,8 +2354,8 @@ defmodule Mudverse.Rooms do
       [%StateStateTrigger{}, ...]
 
   """
-  def list_state_state_triggers do
-    Repo.all(StateStateTrigger)
+  def list_state_state_triggers(tenant) do
+    Repo.all(StateStateTrigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2366,7 +2372,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_state_state_trigger!(id), do: Repo.get!(StateStateTrigger, id)
+  def get_state_state_trigger!(id, tenant),
+    do: Repo.get!(StateStateTrigger, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a state_state_trigger.
@@ -2380,10 +2387,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_state_state_trigger(attrs \\ %{}) do
+  def create_state_state_trigger(attrs, tenant) do
     %StateStateTrigger{}
     |> StateStateTrigger.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2398,10 +2405,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_state_state_trigger(%StateStateTrigger{} = state_state_trigger, attrs) do
+  def update_state_state_trigger(%StateStateTrigger{} = state_state_trigger, attrs, tenant) do
     state_state_trigger
     |> StateStateTrigger.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2416,8 +2423,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_state_state_trigger(%StateStateTrigger{} = state_state_trigger) do
-    Repo.delete(state_state_trigger)
+  def delete_state_state_trigger(%StateStateTrigger{} = state_state_trigger, tenant) do
+    Repo.delete(state_state_trigger, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2444,8 +2451,8 @@ defmodule Mudverse.Rooms do
       [%ExitState{}, ...]
 
   """
-  def list_exits_states do
-    Repo.all(ExitState)
+  def list_exits_states(tenant) do
+    Repo.all(ExitState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2462,7 +2469,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_exit_state!(id), do: Repo.get!(ExitState, id)
+  def get_exit_state!(id, tenant),
+    do: Repo.get!(ExitState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a exit_state.
@@ -2476,10 +2484,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_exit_state(attrs \\ %{}) do
+  def create_exit_state(attrs, tenant) do
     %ExitState{}
     |> ExitState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2494,10 +2502,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_exit_state(%ExitState{} = exit_state, attrs) do
+  def update_exit_state(%ExitState{} = exit_state, attrs, tenant) do
     exit_state
     |> ExitState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2512,8 +2520,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_exit_state(%ExitState{} = exit_state) do
-    Repo.delete(exit_state)
+  def delete_exit_state(%ExitState{} = exit_state, tenant) do
+    Repo.delete(exit_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2540,8 +2548,8 @@ defmodule Mudverse.Rooms do
       [%RoomActiveState{}, ...]
 
   """
-  def list_rooms_active_states do
-    Repo.all(RoomActiveState)
+  def list_rooms_active_states(tenant) do
+    Repo.all(RoomActiveState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2558,7 +2566,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_room_active_state!(id), do: Repo.get!(RoomActiveState, id)
+  def get_room_active_state!(id, tenant),
+    do: Repo.get!(RoomActiveState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a room_active_state.
@@ -2572,10 +2581,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_room_active_state(attrs \\ %{}) do
+  def create_room_active_state(attrs, tenant) do
     %RoomActiveState{}
     |> RoomActiveState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2590,10 +2599,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_room_active_state(%RoomActiveState{} = room_active_state, attrs) do
+  def update_room_active_state(%RoomActiveState{} = room_active_state, attrs, tenant) do
     room_active_state
     |> RoomActiveState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2608,8 +2617,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_room_active_state(%RoomActiveState{} = room_active_state) do
-    Repo.delete(room_active_state)
+  def delete_room_active_state(%RoomActiveState{} = room_active_state, tenant) do
+    Repo.delete(room_active_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2636,8 +2645,8 @@ defmodule Mudverse.Rooms do
       [%FeatureActiveState{}, ...]
 
   """
-  def list_features_active_states do
-    Repo.all(FeatureActiveState)
+  def list_features_active_states(tenant) do
+    Repo.all(FeatureActiveState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2654,7 +2663,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_feature_active_state!(id), do: Repo.get!(FeatureActiveState, id)
+  def get_feature_active_state!(id, tenant),
+    do: Repo.get!(FeatureActiveState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a feature_active_state.
@@ -2668,10 +2678,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_feature_active_state(attrs \\ %{}) do
+  def create_feature_active_state(attrs, tenant) do
     %FeatureActiveState{}
     |> FeatureActiveState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2686,10 +2696,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_feature_active_state(%FeatureActiveState{} = feature_active_state, attrs) do
+  def update_feature_active_state(%FeatureActiveState{} = feature_active_state, attrs, tenant) do
     feature_active_state
     |> FeatureActiveState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2704,8 +2714,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_feature_active_state(%FeatureActiveState{} = feature_active_state) do
-    Repo.delete(feature_active_state)
+  def delete_feature_active_state(%FeatureActiveState{} = feature_active_state, tenant) do
+    Repo.delete(feature_active_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2732,8 +2742,8 @@ defmodule Mudverse.Rooms do
       [%ExitActiveState{}, ...]
 
   """
-  def list_exits_active_states do
-    Repo.all(ExitActiveState)
+  def list_exits_active_states(tenant) do
+    Repo.all(ExitActiveState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2750,7 +2760,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_exit_active_state!(id), do: Repo.get!(ExitActiveState, id)
+  def get_exit_active_state!(id, tenant),
+    do: Repo.get!(ExitActiveState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a exit_active_state.
@@ -2764,10 +2775,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_exit_active_state(attrs \\ %{}) do
+  def create_exit_active_state(attrs, tenant) do
     %ExitActiveState{}
     |> ExitActiveState.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2782,10 +2793,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_exit_active_state(%ExitActiveState{} = exit_active_state, attrs) do
+  def update_exit_active_state(%ExitActiveState{} = exit_active_state, attrs, tenant) do
     exit_active_state
     |> ExitActiveState.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -2800,8 +2811,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_exit_active_state(%ExitActiveState{} = exit_active_state) do
-    Repo.delete(exit_active_state)
+  def delete_exit_active_state(%ExitActiveState{} = exit_active_state, tenant) do
+    Repo.delete(exit_active_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """

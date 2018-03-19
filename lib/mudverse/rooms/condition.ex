@@ -2,7 +2,6 @@ defmodule Mudverse.Rooms.Condition do
   use Ecto.Schema
   import Ecto.Changeset
 
-
   schema "conditions" do
     field :reference, :string
 

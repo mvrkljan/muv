@@ -2,12 +2,12 @@ defmodule Mudverse.Rooms.FeatureActiveState do
   use Ecto.Schema
   import Ecto.Changeset
 
-
+  @primary_key false
   schema "features_active_states" do
     field :feature_id, :id
     field :state_id, :id
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

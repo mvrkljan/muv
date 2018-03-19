@@ -2,7 +2,7 @@ defmodule Mudverse.Repo.Migrations.CreateRoomsFeatures do
   use Ecto.Migration
 
   def change do
-    create table(:rooms_features) do
+    create table(:rooms_features, primary_key: false) do
       add :room_id, references(:rooms, on_delete: :delete_all)
       add :feature_id, references(:features, on_delete: :delete_all)
 

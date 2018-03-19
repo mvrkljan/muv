@@ -2,7 +2,6 @@ defmodule Mudverse.Rooms.CommandStateTrigger do
   use Ecto.Schema
   import Ecto.Changeset
 
-
   schema "command_state_triggers" do
     field :command, :string
     field :options, :map

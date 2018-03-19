@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.NameCondition do
 
   alias Mudverse.Rooms.{Name, Condition}
 
+  @primary_key false
   schema "names_conditions" do
     belongs_to :name, Name
     belongs_to :condition, Condition

@@ -2,11 +2,11 @@ defmodule Mudverse.Repo.Migrations.CreateFeaturesStates do
   use Ecto.Migration
 
   def change do
-    create table(:features_states) do
+    create table(:features_states, primary_key: false) do
       add :feature_id, references(:features, on_delete: :delete_all)
       add :state_id, references(:states, on_delete: :delete_all)
 
-      timestamps()
+      timestamps(updated_at: false)
     end
 
     create index(:features_states, [:feature_id])

@@ -30,17 +30,17 @@ tenant = "tp"
   name: "exit"
 }, tenant);
 
-{:ok, default_state} = Rooms.create_state(%{
+{:ok, default_state_1} = Rooms.create_state(%{
   name: "default",
   state_type: global_state_type
 }, tenant);
 
-{:ok, exit_closed_state} = Rooms.create_state(%{
+{:ok, exit_closed_state_1} = Rooms.create_state(%{
   name: "closed",
   state_type: exit_state_type
 }, tenant);
 
-{:ok, exit_open_state} = Rooms.create_state(%{
+{:ok, exit_open_state_1} = Rooms.create_state(%{
   name: "open",
   state_type: exit_state_type
 }, tenant);
@@ -63,7 +63,7 @@ tenant = "tp"
 
 Rooms.create_room_state(%{
   room: room,
-  state: default_state
+  state: default_state_1
 }, tenant)
 
 Rooms.create_room_state(%{
@@ -75,6 +75,43 @@ Rooms.create_room_state(%{
   room: room,
   state: flooded_state
 }, tenant)
+
+Rooms.create_state_allowed_state(%{
+  parent: default_state_1,
+  state: flooding_state
+}, tenant)
+
+Rooms.create_state_allowed_state(%{
+  parent: flooding_state,
+  state: flooded_state
+}, tenant)
+
+Rooms.create_state_allowed_state(%{
+  parent: flooded_state,
+  state: default_state_1
+}, tenant)
+
+Rooms.create_state_prerequisite_state(%{
+  parent: flooding_state,
+  state: default_state_1
+}, tenant)
+
+Rooms.create_state_prerequisite_state(%{
+  parent: flooded_state,
+  state: flooding_state
+}, tenant)
+
+Rooms.create_state_prerequisite_state(%{
+  parent: default_state_1,
+  state: flooding_state
+}, tenant)
+
+Rooms.create_room_active_state(%{
+  room: room,
+  state: default_state_1
+}, tenant)
+
+# Room Content
 
 {:ok, title} = Rooms.create_content(%{
   body: %{

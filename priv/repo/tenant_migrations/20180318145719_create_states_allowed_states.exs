@@ -10,6 +10,6 @@ defmodule Mudverse.Repo.Migrations.CreateStatesAllowedStates do
     end
 
     create index(:states_allowed_states, [:parent_id])
-    create index(:states_allowed_states, [:state_id], unique: true)
+    create index(:states_allowed_states, [:state_id])
   end
 end

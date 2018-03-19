@@ -4,6 +4,7 @@ defmodule Mudverse.Rooms.FeatureFeature do
 
   alias Mudverse.Rooms.Feature
 
+  @primary_key false
   schema "features_features" do
     belongs_to :parent, Feature
     belongs_to :feature, Feature
