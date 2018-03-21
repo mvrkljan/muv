@@ -1,8 +1,8 @@
-defmodule Mudverse.Rooms.Content do
+defmodule Mudverse.Rooms.Description do
   use Ecto.Schema
   import Ecto.Changeset
 
-  schema "contents" do
+  schema "descriptions" do
     field :body, :map
 
     timestamps()

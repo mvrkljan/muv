@@ -1896,4 +1896,178 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_state_type(state_type)
     end
   end
+
+  describe "describables" do
+    alias Mudverse.Rooms.Describable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def describable_fixture(attrs \\ %{}) do
+      {:ok, describable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_describable()
+
+      describable
+    end
+
+    test "list_describables/0 returns all describables" do
+      describable = describable_fixture()
+      assert Rooms.list_describables() == [describable]
+    end
+
+    test "get_describable!/1 returns the describable with given id" do
+      describable = describable_fixture()
+      assert Rooms.get_describable!(describable.id) == describable
+    end
+
+    test "create_describable/1 with valid data creates a describable" do
+      assert {:ok, %Describable{} = describable} = Rooms.create_describable(@valid_attrs)
+    end
+
+    test "create_describable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_describable(@invalid_attrs)
+    end
+
+    test "update_describable/2 with valid data updates the describable" do
+      describable = describable_fixture()
+      assert {:ok, describable} = Rooms.update_describable(describable, @update_attrs)
+      assert %Describable{} = describable
+    end
+
+    test "update_describable/2 with invalid data returns error changeset" do
+      describable = describable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_describable(describable, @invalid_attrs)
+      assert describable == Rooms.get_describable!(describable.id)
+    end
+
+    test "delete_describable/1 deletes the describable" do
+      describable = describable_fixture()
+      assert {:ok, %Describable{}} = Rooms.delete_describable(describable)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_describable!(describable.id) end
+    end
+
+    test "change_describable/1 returns a describable changeset" do
+      describable = describable_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_describable(describable)
+    end
+  end
+
+  describe "nameables" do
+    alias Mudverse.Rooms.Nameable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def nameable_fixture(attrs \\ %{}) do
+      {:ok, nameable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_nameable()
+
+      nameable
+    end
+
+    test "list_nameables/0 returns all nameables" do
+      nameable = nameable_fixture()
+      assert Rooms.list_nameables() == [nameable]
+    end
+
+    test "get_nameable!/1 returns the nameable with given id" do
+      nameable = nameable_fixture()
+      assert Rooms.get_nameable!(nameable.id) == nameable
+    end
+
+    test "create_nameable/1 with valid data creates a nameable" do
+      assert {:ok, %Nameable{} = nameable} = Rooms.create_nameable(@valid_attrs)
+    end
+
+    test "create_nameable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_nameable(@invalid_attrs)
+    end
+
+    test "update_nameable/2 with valid data updates the nameable" do
+      nameable = nameable_fixture()
+      assert {:ok, nameable} = Rooms.update_nameable(nameable, @update_attrs)
+      assert %Nameable{} = nameable
+    end
+
+    test "update_nameable/2 with invalid data returns error changeset" do
+      nameable = nameable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_nameable(nameable, @invalid_attrs)
+      assert nameable == Rooms.get_nameable!(nameable.id)
+    end
+
+    test "delete_nameable/1 deletes the nameable" do
+      nameable = nameable_fixture()
+      assert {:ok, %Nameable{}} = Rooms.delete_nameable(nameable)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_nameable!(nameable.id) end
+    end
+
+    test "change_nameable/1 returns a nameable changeset" do
+      nameable = nameable_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_nameable(nameable)
+    end
+  end
+
+  describe "featurables" do
+    alias Mudverse.Rooms.Featurable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def featurable_fixture(attrs \\ %{}) do
+      {:ok, featurable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_featurable()
+
+      featurable
+    end
+
+    test "list_featurables/0 returns all featurables" do
+      featurable = featurable_fixture()
+      assert Rooms.list_featurables() == [featurable]
+    end
+
+    test "get_featurable!/1 returns the featurable with given id" do
+      featurable = featurable_fixture()
+      assert Rooms.get_featurable!(featurable.id) == featurable
+    end
+
+    test "create_featurable/1 with valid data creates a featurable" do
+      assert {:ok, %Featurable{} = featurable} = Rooms.create_featurable(@valid_attrs)
+    end
+
+    test "create_featurable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_featurable(@invalid_attrs)
+    end
+
+    test "update_featurable/2 with valid data updates the featurable" do
+      featurable = featurable_fixture()
+      assert {:ok, featurable} = Rooms.update_featurable(featurable, @update_attrs)
+      assert %Featurable{} = featurable
+    end
+
+    test "update_featurable/2 with invalid data returns error changeset" do
+      featurable = featurable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_featurable(featurable, @invalid_attrs)
+      assert featurable == Rooms.get_featurable!(featurable.id)
+    end
+
+    test "delete_featurable/1 deletes the featurable" do
+      featurable = featurable_fixture()
+      assert {:ok, %Featurable{}} = Rooms.delete_featurable(featurable)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_featurable!(featurable.id) end
+    end
+
+    test "change_featurable/1 returns a featurable changeset" do
+      featurable = featurable_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_featurable(featurable)
+    end
+  end
 end

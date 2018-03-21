@@ -112,101 +112,101 @@ defmodule Mudverse.Rooms do
     Room.changeset(room, %{})
   end
 
-  alias Mudverse.Rooms.Content
+  alias Mudverse.Rooms.Description
 
   @doc """
-  Returns the list of contents.
+  Returns the list of descriptions.
 
   ## Examples
 
-      iex> list_contents()
-      [%content{}, ...]
+      iex> list_descriptions()
+      [%description{}, ...]
 
   """
-  def list_contents(tenant) do
-    Repo.all(Content, prefix: Triplex.to_prefix(tenant))
+  def list_descriptions(tenant) do
+    Repo.all(Description, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Gets a single content.
+  Gets a single description.
 
-  Raises `Ecto.NoResultsError` if the Content does not exist.
+  Raises `Ecto.NoResultsError` if the Description does not exist.
 
   ## Examples
 
-      iex> get_content!(123)
-      %Content{}
+      iex> get_description!(123)
+      %Description{}
 
-      iex> get_content!(456)
+      iex> get_description!(456)
       ** (Ecto.NoResultsError)
 
   """
-  def get_content!(id, tenant),
-    do: Repo.get!(Content, id, prefix: Triplex.to_prefix(tenant))
+  def get_description!(id, tenant),
+    do: Repo.get!(Description, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
-  Creates a content.
+  Creates a description.
 
   ## Examples
 
-      iex> create_content(%{field: value})
-      {:ok, %Content{}}
+      iex> create_description(%{field: value})
+      {:ok, %Description{}}
 
-      iex> create_content(%{field: bad_value})
+      iex> create_description(%{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_content(attrs, tenant) do
-    %Content{}
-    |> Content.changeset(attrs)
+  def create_description(attrs, tenant) do
+    %Description{}
+    |> Description.changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Updates a content.
+  Updates a description.
 
   ## Examples
 
-      iex> update_content(content, %{field: new_value})
-      {:ok, %Content{}}
+      iex> update_description(description, %{field: new_value})
+      {:ok, %Description{}}
 
-      iex> update_content(content, %{field: bad_value})
+      iex> update_description(description, %{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_content(%Content{} = content, attrs, tenant) do
-    content
-    |> Content.changeset(attrs)
+  def update_description(%Description{} = description, attrs, tenant) do
+    description
+    |> Description.changeset(attrs)
     |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Deletes a Content.
+  Deletes a Description.
 
   ## Examples
 
-      iex> delete_content(content)
-      {:ok, %Content{}}
+      iex> delete_description(description)
+      {:ok, %Description{}}
 
-      iex> delete_content(content)
+      iex> delete_description(description)
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_content(%Content{} = content, tenant) do
-    Repo.delete(content, prefix: Triplex.to_prefix(tenant))
+  def delete_description(%Description{} = description, tenant) do
+    Repo.delete(description, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Returns an `%Ecto.Changeset{}` for tracking content changes.
+  Returns an `%Ecto.Changeset{}` for tracking description changes.
 
   ## Examples
 
-      iex> change_content(content)
-      %Ecto.Changeset{source: %Content{}}
+      iex> change_description(description)
+      %Ecto.Changeset{source: %Description{}}
 
   """
-  def change_content(%Content{} = content) do
-    Content.changeset(content, %{})
+  def change_description(%Description{} = description) do
+    Description.changeset(description, %{})
   end
 
   alias Mudverse.Rooms.Feature
@@ -1664,101 +1664,101 @@ defmodule Mudverse.Rooms do
     Condition.changeset(condition, %{})
   end
 
-  alias Mudverse.Rooms.ContentCondition
+  alias Mudverse.Rooms.DescriptionCondition
 
   @doc """
-  Returns the list of contents_conditions.
+  Returns the list of descriptions_conditions.
 
   ## Examples
 
-      iex> list_contents_conditions()
-      [%ContentCondition{}, ...]
+      iex> list_descriptions_conditions()
+      [%DescriptionCondition{}, ...]
 
   """
-  def list_contents_conditions(tenant) do
-    Repo.all(ContentCondition, prefix: Triplex.to_prefix(tenant))
+  def list_descriptions_conditions(tenant) do
+    Repo.all(DescriptionCondition, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Gets a single content_condition.
+  Gets a single description_condition.
 
   Raises `Ecto.NoResultsError` if the Description condition does not exist.
 
   ## Examples
 
-      iex> get_content_condition!(123)
-      %ContentCondition{}
+      iex> get_description_condition!(123)
+      %DescriptionCondition{}
 
-      iex> get_content_condition!(456)
+      iex> get_description_condition!(456)
       ** (Ecto.NoResultsError)
 
   """
-  def get_content_condition!(id, tenant),
-    do: Repo.get!(ContentCondition, id, prefix: Triplex.to_prefix(tenant))
+  def get_description_condition!(id, tenant),
+    do: Repo.get!(DescriptionCondition, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
-  Creates a content_condition.
+  Creates a description_condition.
 
   ## Examples
 
-      iex> create_content_condition(%{field: value})
-      {:ok, %ContentCondition{}}
+      iex> create_description_condition(%{field: value})
+      {:ok, %DescriptionCondition{}}
 
-      iex> create_content_condition(%{field: bad_value})
+      iex> create_description_condition(%{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_content_condition(attrs, tenant) do
-    %ContentCondition{}
-    |> ContentCondition.changeset(attrs)
+  def create_description_condition(attrs, tenant) do
+    %DescriptionCondition{}
+    |> DescriptionCondition.changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Updates a content_condition.
+  Updates a description_condition.
 
   ## Examples
 
-      iex> update_content_condition(content_condition, %{field: new_value})
-      {:ok, %ContentCondition{}}
+      iex> update_description_condition(description_condition, %{field: new_value})
+      {:ok, %DescriptionCondition{}}
 
-      iex> update_content_condition(content_condition, %{field: bad_value})
+      iex> update_description_condition(description_condition, %{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_content_condition(%ContentCondition{} = content_condition, attrs, tenant) do
-    content_condition
-    |> ContentCondition.changeset(attrs)
+  def update_description_condition(%DescriptionCondition{} = description_condition, attrs, tenant) do
+    description_condition
+    |> DescriptionCondition.changeset(attrs)
     |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Deletes a ContentCondition.
+  Deletes a DescriptionCondition.
 
   ## Examples
 
-      iex> delete_content_condition(content_condition)
-      {:ok, %ContentCondition{}}
+      iex> delete_description_condition(description_condition)
+      {:ok, %DescriptionCondition{}}
 
-      iex> delete_content_condition(content_condition)
+      iex> delete_description_condition(description_condition)
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_content_condition(%ContentCondition{} = content_condition, tenant) do
-    Repo.delete(content_condition, prefix: Triplex.to_prefix(tenant))
+  def delete_description_condition(%DescriptionCondition{} = description_condition, tenant) do
+    Repo.delete(description_condition, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Returns an `%Ecto.Changeset{}` for tracking content_condition changes.
+  Returns an `%Ecto.Changeset{}` for tracking description_condition changes.
 
   ## Examples
 
-      iex> change_content_condition(content_condition)
-      %Ecto.Changeset{source: %ContentCondition{}}
+      iex> change_description_condition(description_condition)
+      %Ecto.Changeset{source: %DescriptionCondition{}}
 
   """
-  def change_content_condition(%ContentCondition{} = content_condition) do
-    ContentCondition.changeset(content_condition, %{})
+  def change_description_condition(%DescriptionCondition{} = description_condition) do
+    DescriptionCondition.changeset(description_condition, %{})
   end
 
   alias Mudverse.Rooms.NameCondition
@@ -2923,5 +2923,293 @@ defmodule Mudverse.Rooms do
   """
   def change_state_type(%StateType{} = state_type) do
     StateType.changeset(state_type, %{})
+  end
+
+  alias Mudverse.Rooms.Describable
+
+  @doc """
+  Returns the list of describables.
+
+  ## Examples
+
+      iex> list_describables()
+      [%Describable{}, ...]
+
+  """
+  def list_describables do
+    Repo.all(Describable)
+  end
+
+  @doc """
+  Gets a single describable.
+
+  Raises `Ecto.NoResultsError` if the Describable does not exist.
+
+  ## Examples
+
+      iex> get_describable!(123)
+      %Describable{}
+
+      iex> get_describable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_describable!(id), do: Repo.get!(Describable, id)
+
+  @doc """
+  Creates a describable.
+
+  ## Examples
+
+      iex> create_describable(%{field: value})
+      {:ok, %Describable{}}
+
+      iex> create_describable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_describable(attrs \\ %{}) do
+    %Describable{}
+    |> Describable.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a describable.
+
+  ## Examples
+
+      iex> update_describable(describable, %{field: new_value})
+      {:ok, %Describable{}}
+
+      iex> update_describable(describable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_describable(%Describable{} = describable, attrs) do
+    describable
+    |> Describable.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Describable.
+
+  ## Examples
+
+      iex> delete_describable(describable)
+      {:ok, %Describable{}}
+
+      iex> delete_describable(describable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_describable(%Describable{} = describable) do
+    Repo.delete(describable)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking describable changes.
+
+  ## Examples
+
+      iex> change_describable(describable)
+      %Ecto.Changeset{source: %Describable{}}
+
+  """
+  def change_describable(%Describable{} = describable) do
+    Describable.changeset(describable, %{})
+  end
+
+  alias Mudverse.Rooms.Nameable
+
+  @doc """
+  Returns the list of nameables.
+
+  ## Examples
+
+      iex> list_nameables()
+      [%Nameable{}, ...]
+
+  """
+  def list_nameables do
+    Repo.all(Nameable)
+  end
+
+  @doc """
+  Gets a single nameable.
+
+  Raises `Ecto.NoResultsError` if the Nameable does not exist.
+
+  ## Examples
+
+      iex> get_nameable!(123)
+      %Nameable{}
+
+      iex> get_nameable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_nameable!(id), do: Repo.get!(Nameable, id)
+
+  @doc """
+  Creates a nameable.
+
+  ## Examples
+
+      iex> create_nameable(%{field: value})
+      {:ok, %Nameable{}}
+
+      iex> create_nameable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_nameable(attrs \\ %{}) do
+    %Nameable{}
+    |> Nameable.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a nameable.
+
+  ## Examples
+
+      iex> update_nameable(nameable, %{field: new_value})
+      {:ok, %Nameable{}}
+
+      iex> update_nameable(nameable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_nameable(%Nameable{} = nameable, attrs) do
+    nameable
+    |> Nameable.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Nameable.
+
+  ## Examples
+
+      iex> delete_nameable(nameable)
+      {:ok, %Nameable{}}
+
+      iex> delete_nameable(nameable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_nameable(%Nameable{} = nameable) do
+    Repo.delete(nameable)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking nameable changes.
+
+  ## Examples
+
+      iex> change_nameable(nameable)
+      %Ecto.Changeset{source: %Nameable{}}
+
+  """
+  def change_nameable(%Nameable{} = nameable) do
+    Nameable.changeset(nameable, %{})
+  end
+
+  alias Mudverse.Rooms.Featurable
+
+  @doc """
+  Returns the list of featurables.
+
+  ## Examples
+
+      iex> list_featurables()
+      [%Featurable{}, ...]
+
+  """
+  def list_featurables do
+    Repo.all(Featurable)
+  end
+
+  @doc """
+  Gets a single featurable.
+
+  Raises `Ecto.NoResultsError` if the Featurable does not exist.
+
+  ## Examples
+
+      iex> get_featurable!(123)
+      %Featurable{}
+
+      iex> get_featurable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_featurable!(id), do: Repo.get!(Featurable, id)
+
+  @doc """
+  Creates a featurable.
+
+  ## Examples
+
+      iex> create_featurable(%{field: value})
+      {:ok, %Featurable{}}
+
+      iex> create_featurable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_featurable(attrs \\ %{}) do
+    %Featurable{}
+    |> Featurable.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a featurable.
+
+  ## Examples
+
+      iex> update_featurable(featurable, %{field: new_value})
+      {:ok, %Featurable{}}
+
+      iex> update_featurable(featurable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_featurable(%Featurable{} = featurable, attrs) do
+    featurable
+    |> Featurable.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Featurable.
+
+  ## Examples
+
+      iex> delete_featurable(featurable)
+      {:ok, %Featurable{}}
+
+      iex> delete_featurable(featurable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_featurable(%Featurable{} = featurable) do
+    Repo.delete(featurable)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking featurable changes.
+
+  ## Examples
+
+      iex> change_featurable(featurable)
+      %Ecto.Changeset{source: %Featurable{}}
+
+  """
+  def change_featurable(%Featurable{} = featurable) do
+    Featurable.changeset(featurable, %{})
   end
 end

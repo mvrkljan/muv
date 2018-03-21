@@ -2,12 +2,12 @@ defmodule Mudverse.Rooms.FeatureDescription do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Content, Feature}
+  alias Mudverse.Rooms.{Description, Feature}
 
   @primary_key false
   schema "features_descriptions" do
     belongs_to :feature, Feature
-    belongs_to :description, Content
+    belongs_to :description, Description
 
     timestamps(updated_at: false)
   end

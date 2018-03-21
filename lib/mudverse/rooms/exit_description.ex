@@ -2,12 +2,12 @@ defmodule Mudverse.Rooms.ExitDescription do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Content, Exit}
+  alias Mudverse.Rooms.{Description, Exit}
 
   @primary_key false
   schema "exits_descriptions" do
     belongs_to :exit, Exit
-    belongs_to :description, Content
+    belongs_to :description, Description
 
     timestamps(updated_at: false)
   end
