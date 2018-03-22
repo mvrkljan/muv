@@ -2,10 +2,12 @@ defmodule Mudverse.Rooms.Nameable do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias Mudverse.Rooms.Name
 
   schema "nameables" do
+    has_many :names, Name
 
-    timestamps()
+    timestamps(updated_at: false)
   end
 
   @doc false

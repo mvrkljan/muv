@@ -2,17 +2,18 @@ defmodule Mudverse.Rooms.Feature do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{FeatureDescription, FeatureFeature, FeatureName}
+  alias Mudverse.Rooms.{Describable, Featurable, Nameable}
 
   schema "features" do
     field :reference, :string
 
-    has_many :features_features, FeatureFeature
-    has_many :features, through: [:features_features, :feature]
-    has_many :features_descriptions, FeatureDescription
-    has_many :descriptions, through: [:features_descriptions, :description]
-    has_many :features_names, FeatureName
-    has_many :names, through: [:features_names, :name]
+    belongs_to :featurable, Featurable
+    has_many :features, through: [:featurable, :features]
+    belongs_to :parent_featurable, Featurable, foreign_key: :parent_featurable_id
+    belongs_to :describable, Describable
+    has_many :descriptions, through: [:describable, :descriptions]
+    belongs_to :nameable, Nameable
+    has_many :names, through: [:nameable, :names]
 
     timestamps()
   end
@@ -22,5 +23,9 @@ defmodule Mudverse.Rooms.Feature do
     feature
     |> cast(attrs, [:reference])
     |> validate_required([])
+    |> put_assoc(:describable, attrs[:describable], required: true)
+    |> put_assoc(:featurable, attrs[:featurable], required: true)
+    |> put_assoc(:nameable, attrs[:nameable], required: true)
+    |> put_assoc(:parent_featurable, attrs[:parent_featurable], required: true)
   end
 end

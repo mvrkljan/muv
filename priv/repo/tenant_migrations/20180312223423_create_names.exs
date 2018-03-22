@@ -4,6 +4,8 @@ defmodule Mudverse.Repo.Migrations.CreateNames do
   def change do
     create table(:names) do
       add :text, :string
+      add :conditionable_id, references(:conditionables, on_delete: :delete_all)
+      add :nameable_id, references(:nameables, on_delete: :delete_all)
 
       timestamps()
     end

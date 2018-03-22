@@ -7,15 +7,15 @@ defmodule Mudverse.Rooms.State do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{StateAllowedState, StatePrerequisiteState, StateType}
+  alias Mudverse.Rooms.{State, Stateable, StateType}
 
   schema "states" do
     field :name, :string
+
     belongs_to :state_type, StateType
-    has_many :states_allowed_states, StateAllowedState
-    has_many :allowed_states, through: [:states_allowed_states, :state]
-    has_many :states_prerequisite_states, StatePrerequisiteState
-    has_many :prerequisite_states, through: [:states_prerequisite_states, :state]
+    belongs_to :stateable, Stateable
+    many_to_many :allowed_states, State, join_through: "states_allowed_states", join_keys: [parent_id: :id, state_id: :id]
+    many_to_many :prerequisite_states, State, join_through: "states_prerequisite_states", join_keys: [parent_id: :id, state_id: :id]
 
     timestamps()
   end
@@ -26,5 +26,6 @@ defmodule Mudverse.Rooms.State do
     |> cast(attrs, [:name])
     |> validate_required([:name])
     |> put_assoc(:state_type, attrs[:state_type], required: true)
+    |> put_assoc(:stateable, attrs[:stateable], required: true)
   end
 end

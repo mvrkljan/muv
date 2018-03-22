@@ -29,7 +29,7 @@ defmodule Mudverse.Commands.CommandProcessor do
     %{
       "type" => "room",
       "data" => %{
-        "titles" => Enum.map(room.titles, &(%{"body" => &1.body})),
+        "names" => Enum.map(room.names, &(%{"text" => &1.text})),
         "descriptions" => Enum.map(room.descriptions, &(%{"body" => &1.body})),
         "exits" => Enum.map(room.exits, &(%{"name" => List.first(&1.names).text})),
         "features" => Enum.map(room.features, &(%{

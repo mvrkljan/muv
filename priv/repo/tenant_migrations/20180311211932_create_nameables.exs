@@ -4,7 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateNameables do
   def change do
     create table(:nameables) do
 
-      timestamps()
+      timestamps(updated_at: false)
     end
 
   end

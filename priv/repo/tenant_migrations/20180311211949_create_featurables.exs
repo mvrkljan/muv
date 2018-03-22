@@ -4,7 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateFeaturables do
   def change do
     create table(:featurables) do
 
-      timestamps()
+      timestamps(updated_at: false)
     end
 
   end

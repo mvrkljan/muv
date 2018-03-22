@@ -2070,4 +2070,120 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_featurable(featurable)
     end
   end
+
+  describe "stateable" do
+    alias Mudverse.Rooms.Stateable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def stateable_fixture(attrs \\ %{}) do
+      {:ok, stateable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_stateable()
+
+      stateable
+    end
+
+    test "list_stateable/0 returns all stateable" do
+      stateable = stateable_fixture()
+      assert Rooms.list_stateable() == [stateable]
+    end
+
+    test "get_stateable!/1 returns the stateable with given id" do
+      stateable = stateable_fixture()
+      assert Rooms.get_stateable!(stateable.id) == stateable
+    end
+
+    test "create_stateable/1 with valid data creates a stateable" do
+      assert {:ok, %Stateable{} = stateable} = Rooms.create_stateable(@valid_attrs)
+    end
+
+    test "create_stateable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_stateable(@invalid_attrs)
+    end
+
+    test "update_stateable/2 with valid data updates the stateable" do
+      stateable = stateable_fixture()
+      assert {:ok, stateable} = Rooms.update_stateable(stateable, @update_attrs)
+      assert %Stateable{} = stateable
+    end
+
+    test "update_stateable/2 with invalid data returns error changeset" do
+      stateable = stateable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_stateable(stateable, @invalid_attrs)
+      assert stateable == Rooms.get_stateable!(stateable.id)
+    end
+
+    test "delete_stateable/1 deletes the stateable" do
+      stateable = stateable_fixture()
+      assert {:ok, %Stateable{}} = Rooms.delete_stateable(stateable)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_stateable!(stateable.id) end
+    end
+
+    test "change_stateable/1 returns a stateable changeset" do
+      stateable = stateable_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_stateable(stateable)
+    end
+  end
+
+  describe "conditionable" do
+    alias Mudverse.Rooms.Conditionable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def conditionable_fixture(attrs \\ %{}) do
+      {:ok, conditionable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_conditionable()
+
+      conditionable
+    end
+
+    test "list_conditionable/0 returns all conditionable" do
+      conditionable = conditionable_fixture()
+      assert Rooms.list_conditionable() == [conditionable]
+    end
+
+    test "get_conditionable!/1 returns the conditionable with given id" do
+      conditionable = conditionable_fixture()
+      assert Rooms.get_conditionable!(conditionable.id) == conditionable
+    end
+
+    test "create_conditionable/1 with valid data creates a conditionable" do
+      assert {:ok, %Conditionable{} = conditionable} = Rooms.create_conditionable(@valid_attrs)
+    end
+
+    test "create_conditionable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_conditionable(@invalid_attrs)
+    end
+
+    test "update_conditionable/2 with valid data updates the conditionable" do
+      conditionable = conditionable_fixture()
+      assert {:ok, conditionable} = Rooms.update_conditionable(conditionable, @update_attrs)
+      assert %Conditionable{} = conditionable
+    end
+
+    test "update_conditionable/2 with invalid data returns error changeset" do
+      conditionable = conditionable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_conditionable(conditionable, @invalid_attrs)
+      assert conditionable == Rooms.get_conditionable!(conditionable.id)
+    end
+
+    test "delete_conditionable/1 deletes the conditionable" do
+      conditionable = conditionable_fixture()
+      assert {:ok, %Conditionable{}} = Rooms.delete_conditionable(conditionable)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_conditionable!(conditionable.id) end
+    end
+
+    test "change_conditionable/1 returns a conditionable changeset" do
+      conditionable = conditionable_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_conditionable(conditionable)
+    end
+  end
 end

@@ -2,8 +2,13 @@ defmodule Mudverse.Rooms.Description do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias Mudverse.Rooms.{Conditionable, Describable}
+
   schema "descriptions" do
     field :body, :map
+
+    belongs_to :conditionable, Conditionable
+    belongs_to :describable, Describable
 
     timestamps()
   end
@@ -13,5 +18,7 @@ defmodule Mudverse.Rooms.Description do
     description
     |> cast(attrs, [:body])
     |> validate_required([:body])
+    |> put_assoc(:conditionable, attrs[:conditionable], required: true)
+    |> put_assoc(:describable, attrs[:describable], required: true)
   end
 end

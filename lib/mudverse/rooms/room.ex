@@ -2,22 +2,20 @@ defmodule Mudverse.Rooms.Room do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Exit, RoomActiveState, RoomDescription, RoomFeature, RoomTitle, RoomState}
+  alias Mudverse.Rooms.{Describable, Exit, Featurable, Nameable, Stateable}
 
   schema "rooms" do
     field :reference, :string
 
     has_many :exits, Exit
-    has_many :rooms_descriptions, RoomDescription
-    has_many :descriptions, through: [:rooms_descriptions, :description]
-    has_many :rooms_features, RoomFeature
-    has_many :features, through: [:rooms_features, :feature]
-    has_many :rooms_titles, RoomTitle
-    has_many :titles, through: [:rooms_titles, :title]
-    has_many :rooms_states, RoomState
-    has_many :states, through: [:rooms_states, :state]
-    has_many :rooms_active_states, RoomActiveState
-    has_many :active_states, through: [:rooms_active_states, :state]
+    belongs_to :describable, Describable
+    has_many :descriptions, through: [:describable, :descriptions]
+    belongs_to :featurable, Featurable
+    has_many :features, through: [:featurable, :features]
+    belongs_to :nameable, Nameable
+    has_many :names, through: [:nameable, :names]
+    belongs_to :stateable, Stateable
+    has_many :states, through: [:stateable, :states]
 
     timestamps()
   end
@@ -27,5 +25,8 @@ defmodule Mudverse.Rooms.Room do
     room
     |> cast(attrs, [:reference])
     |> validate_required([:reference])
+    |> put_assoc(:describable, attrs[:describable], required: true)
+    |> put_assoc(:featurable, attrs[:featurable], required: true)
+    |> put_assoc(:nameable, attrs[:nameable], required: true)
   end
 end

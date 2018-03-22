@@ -4,7 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateDescribables do
   def change do
     create table(:describables) do
 
-      timestamps()
+      timestamps(updated_at: false)
     end
 
   end

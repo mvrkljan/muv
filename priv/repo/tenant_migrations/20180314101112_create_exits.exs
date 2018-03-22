@@ -7,6 +7,10 @@ defmodule Mudverse.Repo.Migrations.CreateExits do
       add :index, :integer
       add :room_id, references(:rooms, on_delete: :delete_all)
       add :exit_id, references(:exits, on_delete: :nilify_all)
+      add :describable_id, references(:describables, on_delete: :delete_all)
+      add :featurable_id, references(:featurables, on_delete: :delete_all)
+      add :nameable_id, references(:nameables, on_delete: :delete_all)
+      add :stateable_id, references(:stateables, on_delete: :delete_all)
 
       timestamps()
     end

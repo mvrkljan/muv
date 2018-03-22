@@ -2,8 +2,13 @@ defmodule Mudverse.Rooms.Name do
   use Ecto.Schema
   import Ecto.Changeset
 
+  alias Mudverse.Rooms.{Conditionable, Nameable}
+
   schema "names" do
     field :text, :string
+
+    belongs_to :conditionable, Conditionable
+    belongs_to :nameable, Nameable
 
     timestamps()
   end
@@ -13,5 +18,7 @@ defmodule Mudverse.Rooms.Name do
     name
     |> cast(attrs, [:text])
     |> validate_required([:text])
+    |> put_assoc(:conditionable, attrs[:conditionable], required: true)
+    |> put_assoc(:nameable, attrs[:nameable], required: true)
   end
 end
