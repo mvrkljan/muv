@@ -2,7 +2,7 @@ defmodule Mudverse.Rooms.Feature do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Describable, Featurable, Nameable}
+  alias Mudverse.Rooms.{Describable, Featurable, Nameable, Stateable}
 
   schema "features" do
     field :reference, :string
@@ -14,6 +14,8 @@ defmodule Mudverse.Rooms.Feature do
     has_many :descriptions, through: [:describable, :descriptions]
     belongs_to :nameable, Nameable
     has_many :names, through: [:nameable, :names]
+    belongs_to :stateable, Stateable
+    has_many :states, through: [:stateable, :states]
 
     timestamps()
   end
@@ -27,5 +29,6 @@ defmodule Mudverse.Rooms.Feature do
     |> put_assoc(:featurable, attrs[:featurable], required: true)
     |> put_assoc(:nameable, attrs[:nameable], required: true)
     |> put_assoc(:parent_featurable, attrs[:parent_featurable], required: true)
+    |> put_assoc(:stateable, attrs[:stateable], required: true)
   end
 end

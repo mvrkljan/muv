@@ -10,5 +10,7 @@ defmodule Mudverse.Repo.Migrations.CreateNames do
       timestamps()
     end
 
+    create index(:names, [:conditionable_id], unique: true)
+    create index(:names, [:nameable_id], unique: true)
   end
 end

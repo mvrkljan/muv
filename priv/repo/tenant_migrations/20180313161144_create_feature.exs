@@ -12,5 +12,10 @@ defmodule Mudverse.Repo.Migrations.CreateFeature do
 
       timestamps()
     end
+
+    create index(:features, [:describable_id], unique: true)
+    create index(:features, [:featurable_id], unique: true)
+    create index(:features, [:nameable_id], unique: true)
+    create index(:features, [:stateable_id], unique: true)
   end
 end

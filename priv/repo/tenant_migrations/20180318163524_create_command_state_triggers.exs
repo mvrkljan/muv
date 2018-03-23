@@ -5,6 +5,8 @@ defmodule Mudverse.Repo.Migrations.CreateCommandStateTriggers do
     create table(:command_state_triggers) do
       add :command, :string
       add :options, :map
+      add :triggered?, :boolean
+      add :duration, :integer
       add :state_trigger_id, references(:state_triggers, on_delete: :delete_all)
 
       timestamps()

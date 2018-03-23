@@ -7,14 +7,21 @@ defmodule Mudverse.Rooms.State do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{State, Stateable, StateType}
+  alias Mudverse.Rooms.{Conditionable, Describable, State, Stateable}
 
   schema "states" do
-    field :name, :string
+    field :active?, :boolean
+    field :duration, :integer
+    field :reference, :string
+    field :state_type, Mudverse.Support.AtomType
 
-    belongs_to :state_type, StateType
+    belongs_to :conditionable, Conditionable
+    has_many :conditions, through: [:conditionable, :conditions]
+    belongs_to :describable, Describable
+    has_many :descriptions, through: [:describable, :descriptions]
     belongs_to :stateable, Stateable
     many_to_many :allowed_states, State, join_through: "states_allowed_states", join_keys: [parent_id: :id, state_id: :id]
+    many_to_many :following_states, State, join_through: "states_following_states", join_keys: [parent_id: :id, state_id: :id]
     many_to_many :prerequisite_states, State, join_through: "states_prerequisite_states", join_keys: [parent_id: :id, state_id: :id]
 
     timestamps()
@@ -23,9 +30,10 @@ defmodule Mudverse.Rooms.State do
   @doc false
   def changeset(state, attrs) do
     state
-    |> cast(attrs, [:name])
-    |> validate_required([:name])
-    |> put_assoc(:state_type, attrs[:state_type], required: true)
+    |> cast(attrs, [:active?, :duration, :reference, :state_type])
+    |> validate_required([:state_type])
+    |> put_assoc(:conditionable, attrs[:conditionable], required: true)
+    |> put_assoc(:describable, attrs[:describable], required: true)
     |> put_assoc(:stateable, attrs[:stateable], required: true)
   end
 end

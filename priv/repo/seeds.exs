@@ -10,25 +10,9 @@
 # We recommend using the bang functions (`insert!`, `update!`
 # and so on) as they will fail if something goes wrong.
 
-
-alias Mudverse.Repo
 alias Mudverse.Rooms
 
 tenant = "tp"
-
-# States Types
-
-{:ok, common_state_type} = Rooms.create_state_type(%{
-  name: "common"
-}, tenant);
-
-{:ok, global_state_type} = Rooms.create_state_type(%{
-  name: "global"
-}, tenant);
-
-{:ok, exit_state_type} = Rooms.create_state_type(%{
-  name: "exit"
-}, tenant);
 
 # Rooms
 
@@ -145,3 +129,5 @@ room = Rooms.get_room! room.id, tenant
   ],
   tenant
 )
+
+

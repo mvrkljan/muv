@@ -3,11 +3,19 @@ defmodule Mudverse.Repo.Migrations.CreateStates do
 
   def change do
     create table(:states) do
-      add :name, :string
-      add :state_type_id, references(:state_types, on_delete: :restrict)
+      add :active?, :boolean, default: true, null: false
+      add :reference, :string
+      add :duration, :integer
+      add :state_type, :string, null: false
+      add :describable_id, references(:describables, on_delete: :delete_all)
+      add :conditionable_id, references(:conditionables, on_delete: :delete_all)
+      add :stateable_id, references(:stateables, on_delete: :delete_all)
 
       timestamps()
     end
 
+    create index(:states, [:describable_id], unique: true)
+    create index(:states, [:conditionable_id], unique: true)
+    create index(:states, [:stateable_id])
   end
 end

@@ -28,5 +28,6 @@ defmodule Mudverse.Rooms.Room do
     |> put_assoc(:describable, attrs[:describable], required: true)
     |> put_assoc(:featurable, attrs[:featurable], required: true)
     |> put_assoc(:nameable, attrs[:nameable], required: true)
+    |> put_assoc(:stateable, attrs[:stateable], required: true)
   end
 end

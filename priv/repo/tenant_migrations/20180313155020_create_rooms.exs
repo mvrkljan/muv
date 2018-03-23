@@ -12,5 +12,9 @@ defmodule Mudverse.Repo.Migrations.CreateRooms do
       timestamps()
     end
 
+    create index(:rooms, [:describable_id], unique: true)
+    create index(:rooms, [:featurable_id], unique: true)
+    create index(:rooms, [:nameable_id], unique: true)
+    create index(:rooms, [:stateable_id], unique: true)
   end
 end

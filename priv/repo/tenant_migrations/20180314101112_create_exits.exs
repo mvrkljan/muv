@@ -17,6 +17,10 @@ defmodule Mudverse.Repo.Migrations.CreateExits do
 
     create index(:exits, [:room_id])
     create index(:exits, [:exit_id])
-    create unique_index(:exits, [:index, :room_id])
+    create index(:exits, [:index, :room_id], unique: true)
+    create index(:exits, [:describable_id], unique: true)
+    create index(:exits, [:featurable_id], unique: true)
+    create index(:exits, [:nameable_id], unique: true)
+    create index(:exits, [:stateable_id], unique: true)
   end
 end

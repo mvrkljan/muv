@@ -38,11 +38,10 @@ defmodule Mudverse.Rooms do
   def get_room!(id, tenant) do
     Repo.get!(Room, id, prefix: Triplex.to_prefix(tenant))
     |> Repo.preload([
-        {:exits, [:names, :descriptions, {:features, [:names, :descriptions, {:features, [:names, :descriptions]}]}]},
-        {:features, [:names, :descriptions, {:features, [:names, :descriptions, {:features, [:names, :descriptions, :features]}]}]},
+        {:exits, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions]}]}]},
+        {:features, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions, :features]}]}]},
         :descriptions,
-        #:states,
-        #:active_states,
+        :states,
         :names
       ])
   end
@@ -64,6 +63,12 @@ defmodule Mudverse.Rooms do
     {:ok, describable} = create_describable(%{}, tenant)
     {:ok, featurable} = create_featurable(%{}, tenant)
     {:ok, stateable} = create_stateable(%{}, tenant)
+    create_state(%{
+      stateable: stateable,
+      state_type: :room_default,
+      reference: "default",
+      active?: true
+    }, [], tenant)
     Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
     Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
     attrs =
@@ -271,6 +276,12 @@ defmodule Mudverse.Rooms do
     {:ok, describable} = create_describable(%{}, tenant)
     {:ok, featurable} = create_featurable(%{}, tenant)
     {:ok, stateable} = create_stateable(%{}, tenant)
+    create_state(%{
+      stateable: stateable,
+      state_type: :feature_default,
+      reference: "default",
+      active?: true
+    }, [], tenant)
     Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
     Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
     attrs =
@@ -380,6 +391,17 @@ defmodule Mudverse.Rooms do
     {:ok, describable} = create_describable(%{}, tenant)
     {:ok, featurable} = create_featurable(%{}, tenant)
     {:ok, stateable} = create_stateable(%{}, tenant)
+    create_state(%{
+      stateable: stateable,
+      state_type: :exit_open,
+      reference: "open"
+    }, [], tenant)
+    create_state(%{
+      stateable: stateable,
+      state_type: :exit_closed,
+      reference: "closed",
+      active?: true
+    }, [], tenant)
     Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
     Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
     attrs =
@@ -581,7 +603,17 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_state(attrs, tenant) do
+  def create_state(attrs, descriptions, tenant) do
+    {:ok, conditionable} = create_conditionable(%{}, tenant)
+    {:ok, describable} = create_describable(%{}, tenant)
+    {:ok, featurable} = create_featurable(%{}, tenant)
+    Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
+    attrs =
+      attrs
+      |> Map.put(:conditionable, conditionable)
+      |> Map.put(:describable, describable)
+      |> Map.put(:featurable, featurable)
+
     %State{}
     |> State.changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
@@ -1020,103 +1052,6 @@ defmodule Mudverse.Rooms do
   """
   def change_state_state_trigger(%StateStateTrigger{} = state_state_trigger) do
     StateStateTrigger.changeset(state_state_trigger, %{})
-  end
-
-  alias Mudverse.Rooms.StateType
-
-  @doc """
-  Returns the list of state_types.
-
-  ## Examples
-
-      iex> list_state_types()
-      [%StateType{}, ...]
-
-  """
-  def list_state_types(tenant) do
-    Repo.all(StateType, prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Gets a single state_type.
-
-  Raises `Ecto.NoResultsError` if the State type does not exist.
-
-  ## Examples
-
-      iex> get_state_type!(123)
-      %StateType{}
-
-      iex> get_state_type!(456)
-      ** (Ecto.NoResultsError)
-
-  """
-  def get_state_type!(id, tenant),
-    do: Repo.get!(StateType, id, prefix: Triplex.to_prefix(tenant))
-
-  @doc """
-  Creates a state_type.
-
-  ## Examples
-
-      iex> create_state_type(%{field: value})
-      {:ok, %StateType{}}
-
-      iex> create_state_type(%{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def create_state_type(attrs, tenant) do
-    %StateType{}
-    |> StateType.changeset(attrs)
-    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Updates a state_type.
-
-  ## Examples
-
-      iex> update_state_type(state_type, %{field: new_value})
-      {:ok, %StateType{}}
-
-      iex> update_state_type(state_type, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def update_state_type(%StateType{} = state_type, attrs, tenant) do
-    state_type
-    |> StateType.changeset(attrs)
-    |> Repo.update(prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Deletes a StateType.
-
-  ## Examples
-
-      iex> delete_state_type(state_type)
-      {:ok, %StateType{}}
-
-      iex> delete_state_type(state_type)
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def delete_state_type(%StateType{} = state_type, tenant) do
-    Repo.delete(state_type, prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Returns an `%Ecto.Changeset{}` for tracking state_type changes.
-
-  ## Examples
-
-      iex> change_state_type(state_type)
-      %Ecto.Changeset{source: %StateType{}}
-
-  """
-  def change_state_type(%StateType{} = state_type) do
-    StateType.changeset(state_type, %{})
   end
 
   alias Mudverse.Rooms.Describable

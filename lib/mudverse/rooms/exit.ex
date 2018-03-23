@@ -2,7 +2,7 @@ defmodule Mudverse.Rooms.Exit do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Describable, Exit, Featurable, Nameable, Room}
+  alias Mudverse.Rooms.{Describable, Exit, Featurable, Nameable, Room, Stateable}
 
   schema "exits" do
     field :reference, :string
@@ -16,6 +16,8 @@ defmodule Mudverse.Rooms.Exit do
     has_many :features, through: [:featurable, :features]
     belongs_to :nameable, Nameable
     has_many :names, through: [:nameable, :names]
+    belongs_to :stateable, Stateable
+    has_many :states, through: [:stateable, :states]
 
     timestamps()
   end
@@ -27,9 +29,10 @@ defmodule Mudverse.Rooms.Exit do
     |> validate_required([:index])
     |> cast(attrs, [])
     |> put_assoc(:describable, attrs[:describable], required: true)
+    |> put_assoc(:exit, attrs[:exit])
     |> put_assoc(:featurable, attrs[:featurable], required: true)
     |> put_assoc(:nameable, attrs[:nameable], required: true)
     |> put_assoc(:room, attrs[:room], required: true)
-    |> put_assoc(:exit, attrs[:exit])
+    |> put_assoc(:stateable, attrs[:stateable], required: true)
   end
 end
