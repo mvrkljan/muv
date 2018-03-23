@@ -2186,4 +2186,62 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_conditionable(conditionable)
     end
   end
+
+  describe "regions" do
+    alias Mudverse.Rooms.Region
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def region_fixture(attrs \\ %{}) do
+      {:ok, region} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_region()
+
+      region
+    end
+
+    test "list_regions/0 returns all regions" do
+      region = region_fixture()
+      assert Rooms.list_regions() == [region]
+    end
+
+    test "get_region!/1 returns the region with given id" do
+      region = region_fixture()
+      assert Rooms.get_region!(region.id) == region
+    end
+
+    test "create_region/1 with valid data creates a region" do
+      assert {:ok, %Region{} = region} = Rooms.create_region(@valid_attrs)
+    end
+
+    test "create_region/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_region(@invalid_attrs)
+    end
+
+    test "update_region/2 with valid data updates the region" do
+      region = region_fixture()
+      assert {:ok, region} = Rooms.update_region(region, @update_attrs)
+      assert %Region{} = region
+    end
+
+    test "update_region/2 with invalid data returns error changeset" do
+      region = region_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_region(region, @invalid_attrs)
+      assert region == Rooms.get_region!(region.id)
+    end
+
+    test "delete_region/1 deletes the region" do
+      region = region_fixture()
+      assert {:ok, %Region{}} = Rooms.delete_region(region)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_region!(region.id) end
+    end
+
+    test "change_region/1 returns a region changeset" do
+      region = region_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_region(region)
+    end
+  end
 end
