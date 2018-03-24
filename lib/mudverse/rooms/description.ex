@@ -8,6 +8,7 @@ defmodule Mudverse.Rooms.Description do
     field :body, :map
 
     belongs_to :conditionable, Conditionable
+    has_many :conditions, through: [:conditionable, :conditions]
     belongs_to :describable, Describable
 
     timestamps()

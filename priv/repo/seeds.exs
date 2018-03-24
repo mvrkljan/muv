@@ -1,15 +1,3 @@
-# Script for populating the database. You can run it as:
-#
-#     mix run priv/repo/seeds.exs
-#
-# Inside the script, you can read and write to any of your
-# repositories directly:
-#
-#     Mudverse.Repo.insert!(%Mudverse.SomeSchema{})
-#
-# We recommend using the bang functions (`insert!`, `update!`
-# and so on) as they will fail if something goes wrong.
-
 alias Mudverse.Rooms
 
 tenant = "tp"
@@ -143,7 +131,8 @@ room = Rooms.get_room! room.id, tenant
     reference: "flooding",
     duration: 5,
     state_type: :standard,
-    stateable: room.stateable
+    stateable: room.stateable,
+    active?: true
   },
   [
     %{
@@ -207,6 +196,40 @@ flooding_state = flooding_state
 
 flooded_state = flooded_state
 |> Mudverse.Repo.preload([:allowed_states, :prerequisite_states, :following_states], prefix: Triplex.to_prefix(tenant))
+
+{:ok, flooding_room_description_conditionable} = Rooms.create_conditionable(%{}, tenant);
+{:ok, flooding_room_description} = Rooms.create_description(%{
+  conditionable: flooding_room_description_conditionable,
+  describable: room.describable,
+  body: %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "Room is flooding."
+          ]
+        ]
+      ]
+    ]
+  }
+}, tenant)
+{:ok, flooding_condition} = Rooms.create_condition(%{
+  conditionable: flooding_room_description_conditionable,
+  reference: "flooded room"
+}, tenant)
+{:ok, conditioning_state} = Rooms.create_conditioning_state(%{
+  condition: flooding_condition,
+  state: flooding_state
+}, tenant)
 
 default_room_state = List.first(room.states)
 |> Mudverse.Repo.preload([:allowed_states], prefix: Triplex.to_prefix(tenant))

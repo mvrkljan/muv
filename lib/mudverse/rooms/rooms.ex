@@ -40,7 +40,7 @@ defmodule Mudverse.Rooms do
     |> Repo.preload([
         {:exits, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions]}]}]},
         {:features, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions, :features]}]}]},
-        :descriptions,
+        {:descriptions, [{:conditions, [{:conditioning_state, [:state]}]}]},
         {:states, [:allowed_states, :prerequisite_states, :following_states]},
         :names
       ])

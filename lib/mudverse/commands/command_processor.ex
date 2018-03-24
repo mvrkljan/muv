@@ -30,7 +30,7 @@ defmodule Mudverse.Commands.CommandProcessor do
       "type" => "room",
       "data" => %{
         "names" => Enum.map(room.names, &(%{"text" => &1.text})),
-        "descriptions" => Enum.map(room.descriptions, &(%{"body" => &1.body})),
+        "descriptions" => prepare_room_descriptions(room),
         "exits" => Enum.map(room.exits, &(%{"name" => List.first(&1.names).text})),
         "features" => Enum.map(room.features, &(%{
           "id" => &1.id,
@@ -95,5 +95,26 @@ defmodule Mudverse.Commands.CommandProcessor do
       "type" => "error",
       "message" => reason
     }
+  end
+
+  defp prepare_room_descriptions(room) do
+    room.descriptions
+    |> Enum.filter(fn description ->
+        case description.conditions do
+          [] -> true
+
+          conditions ->
+            active_state_ids =
+              room.states
+              |> Enum.filter(&(&1.active?))
+              |> Enum.map(&(&1.id))
+            satisfied_count =
+              conditions
+              |> Enum.filter(&(Enum.member?(active_state_ids, &1.conditioning_state.state_id)))
+              |> Enum.count()
+            Enum.count(conditions) == satisfied_count
+        end
+      end)
+      |> Enum.map(&(%{"body" => &1.body}))
   end
 end
