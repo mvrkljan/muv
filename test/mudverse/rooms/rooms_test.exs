@@ -2244,4 +2244,62 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_region(region)
     end
   end
+
+  describe "conditioning_states" do
+    alias Mudverse.Rooms.ConditioningState
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def conditioning_state_fixture(attrs \\ %{}) do
+      {:ok, conditioning_state} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_conditioning_state()
+
+      conditioning_state
+    end
+
+    test "list_conditioning_states/0 returns all conditioning_states" do
+      conditioning_state = conditioning_state_fixture()
+      assert Rooms.list_conditioning_states() == [conditioning_state]
+    end
+
+    test "get_conditioning_state!/1 returns the conditioning_state with given id" do
+      conditioning_state = conditioning_state_fixture()
+      assert Rooms.get_conditioning_state!(conditioning_state.id) == conditioning_state
+    end
+
+    test "create_conditioning_state/1 with valid data creates a conditioning_state" do
+      assert {:ok, %ConditioningState{} = conditioning_state} = Rooms.create_conditioning_state(@valid_attrs)
+    end
+
+    test "create_conditioning_state/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_conditioning_state(@invalid_attrs)
+    end
+
+    test "update_conditioning_state/2 with valid data updates the conditioning_state" do
+      conditioning_state = conditioning_state_fixture()
+      assert {:ok, conditioning_state} = Rooms.update_conditioning_state(conditioning_state, @update_attrs)
+      assert %ConditioningState{} = conditioning_state
+    end
+
+    test "update_conditioning_state/2 with invalid data returns error changeset" do
+      conditioning_state = conditioning_state_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_conditioning_state(conditioning_state, @invalid_attrs)
+      assert conditioning_state == Rooms.get_conditioning_state!(conditioning_state.id)
+    end
+
+    test "delete_conditioning_state/1 deletes the conditioning_state" do
+      conditioning_state = conditioning_state_fixture()
+      assert {:ok, %ConditioningState{}} = Rooms.delete_conditioning_state(conditioning_state)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_conditioning_state!(conditioning_state.id) end
+    end
+
+    test "change_conditioning_state/1 returns a conditioning_state changeset" do
+      conditioning_state = conditioning_state_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_conditioning_state(conditioning_state)
+    end
+  end
 end

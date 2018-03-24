@@ -10,7 +10,7 @@ defmodule Mudverse.Rooms.State do
   alias Mudverse.Rooms.{Conditionable, Describable, State, Stateable}
 
   schema "states" do
-    field :active?, :boolean
+    field :active?, :boolean, default: false
     field :duration, :integer
     field :reference, :string
     field :state_type, Mudverse.Support.AtomType
@@ -20,9 +20,9 @@ defmodule Mudverse.Rooms.State do
     belongs_to :describable, Describable
     has_many :descriptions, through: [:describable, :descriptions]
     belongs_to :stateable, Stateable
-    many_to_many :allowed_states, State, join_through: "states_allowed_states", join_keys: [parent_id: :id, state_id: :id]
-    many_to_many :following_states, State, join_through: "states_following_states", join_keys: [parent_id: :id, state_id: :id]
-    many_to_many :prerequisite_states, State, join_through: "states_prerequisite_states", join_keys: [parent_id: :id, state_id: :id]
+    many_to_many :allowed_states, State, join_through: Mudverse.Rooms.Support.StateAllowedState, join_keys: [parent_id: :id, state_id: :id]
+    many_to_many :following_states, State, join_through: Mudverse.Rooms.Support.StateFollowingState, join_keys: [parent_id: :id, state_id: :id]
+    many_to_many :prerequisite_states, State, join_through: Mudverse.Rooms.Support.StatePrerequisiteState, join_keys: [parent_id: :id, state_id: :id]
 
     timestamps()
   end

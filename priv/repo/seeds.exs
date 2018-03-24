@@ -138,11 +138,89 @@ room = Rooms.get_room! room.id, tenant
   tenant
 )
 
-{:ok, state} = Rooms.create_state(
+{:ok, flooding_state} = Rooms.create_state(
   %{
     reference: "flooding",
     duration: 5,
-    state_type: :standard
+    state_type: :standard,
+    stateable: room.stateable
   },
+  [
+    %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "The room begins to flood slowly."
+          ]
+        ]
+      ]
+    ]
+  }
+  ],
   tenant
 )
+
+flooding_state = flooding_state
+|> Mudverse.Repo.preload([:allowed_states, :prerequisite_states, :following_states], prefix: Triplex.to_prefix(tenant))
+
+{:ok, flooded_state} = Rooms.create_state(
+  %{
+    reference: "flooded",
+    duration: 5,
+    state_type: :standard,
+    stateable: room.stateable
+  },
+  [
+    %{
+    "version": "0.3.1",
+    "atoms": [],
+    "cards": [],
+    "markups": [],
+    "sections": [
+      [
+        1,
+        "p",
+        [
+          [
+            0,
+            [],
+            0,
+            "The room flooded completely."
+          ]
+        ]
+      ]
+    ]
+  }
+  ],
+  tenant
+)
+
+flooded_state = flooded_state
+|> Mudverse.Repo.preload([:allowed_states, :prerequisite_states, :following_states], prefix: Triplex.to_prefix(tenant))
+
+default_room_state = List.first(room.states)
+|> Mudverse.Repo.preload([:allowed_states], prefix: Triplex.to_prefix(tenant))
+
+Ecto.Changeset.change(default_room_state)
+|> Ecto.Changeset.put_assoc(:allowed_states, [flooding_state])
+|> Mudverse.Repo.update!(prefix: Triplex.to_prefix(tenant))
+
+Ecto.Changeset.change(flooding_state)
+|> Ecto.Changeset.put_assoc(:prerequisite_states, [default_room_state])
+|> Ecto.Changeset.put_assoc(:allowed_states, [flooded_state])
+|> Ecto.Changeset.put_assoc(:following_states, [flooded_state])
+|> Mudverse.Repo.update!(prefix: Triplex.to_prefix(tenant))
+
+Ecto.Changeset.change(flooded_state)
+|> Ecto.Changeset.put_assoc(:prerequisite_states, [flooding_state])
+|> Mudverse.Repo.update!(prefix: Triplex.to_prefix(tenant))
