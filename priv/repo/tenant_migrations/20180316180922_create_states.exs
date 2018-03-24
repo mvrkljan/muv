@@ -7,8 +7,8 @@ defmodule Mudverse.Repo.Migrations.CreateStates do
       add :reference, :string
       add :duration, :integer
       add :state_type, :string, null: false
-      add :describable_id, references(:describables, on_delete: :delete_all)
-      add :conditionable_id, references(:conditionables, on_delete: :delete_all)
+      add :describable_id, references(:describables, on_delete: :restrict)
+      add :conditionable_id, references(:conditionables, on_delete: :restrict)
       add :stateable_id, references(:stateables, on_delete: :delete_all)
 
       timestamps()

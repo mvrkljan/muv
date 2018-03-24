@@ -4,7 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateDescriptions do
   def change do
     create table(:descriptions) do
       add :body, :map
-      add :conditionable_id, references(:conditionables, on_delete: :delete_all)
+      add :conditionable_id, references(:conditionables, on_delete: :restrict)
       add :describable_id, references(:describables, on_delete: :delete_all)
 
       timestamps()

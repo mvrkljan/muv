@@ -1550,8 +1550,8 @@ defmodule Mudverse.Rooms do
       [%Region{}, ...]
 
   """
-  def list_regions do
-    Repo.all(Region)
+  def list_regions(tenant) do
+    Repo.all(Region, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -1568,7 +1568,8 @@ defmodule Mudverse.Rooms do
       ** (Ecto.NoResultsError)
 
   """
-  def get_region!(id), do: Repo.get!(Region, id)
+  def get_region!(id, tenant),
+    do: Repo.get!(Region, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
   Creates a region.
@@ -1582,10 +1583,18 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_region(attrs \\ %{}) do
+  def create_region(attrs, tenant) do
+    {:ok, nameable} = create_nameable(%{}, tenant)
+    {:ok, describable} = create_describable(%{}, tenant)
+    {:ok, stateable} = create_stateable(%{}, tenant)
+    attrs =
+      attrs
+      |> Map.put(:nameable, nameable)
+      |> Map.put(:describable, describable)
+      |> Map.put(:stateable, stateable)
     %Region{}
     |> Region.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -1600,10 +1609,10 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_region(%Region{} = region, attrs) do
+  def update_region(%Region{} = region, attrs, tenant) do
     region
     |> Region.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -1618,8 +1627,8 @@ defmodule Mudverse.Rooms do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_region(%Region{} = region) do
-    Repo.delete(region)
+  def delete_region(%Region{} = region, tenant) do
+    Repo.delete(region, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -1631,7 +1640,7 @@ defmodule Mudverse.Rooms do
       %Ecto.Changeset{source: %Region{}}
 
   """
-  def change_region(%Region{} = region) do
-    Region.changeset(region, %{})
+  def change_region(%Region{} = region, tenant) do
+    Region.changeset(region, %{}, prefix: Triplex.to_prefix(tenant))
   end
 end

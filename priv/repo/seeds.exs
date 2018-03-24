@@ -16,8 +16,16 @@ tenant = "tp"
 
 # Rooms
 
+{:ok, region} = Rooms.create_region(
+  %{reference: "world"},
+  tenant
+)
+
 {:ok, room} = Rooms.create_room(
-  %{reference: "trap room"},
+  %{
+    reference: "trap room",
+    region: region
+  },
   ["\"The Turning Point\" Tavern Courtyard"],
   [
     %{
@@ -130,4 +138,11 @@ room = Rooms.get_room! room.id, tenant
   tenant
 )
 
-
+{:ok, state} = Rooms.create_state(
+  %{
+    reference: "flooding",
+    duration: 5,
+    state_type: :standard
+  },
+  tenant
+)
