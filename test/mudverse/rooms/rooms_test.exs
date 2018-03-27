@@ -2302,4 +2302,64 @@ defmodule Mudverse.RoomsTest do
       assert %Ecto.Changeset{} = Rooms.change_conditioning_state(conditioning_state)
     end
   end
+
+  describe "condition_sets" do
+    alias Mudverse.Rooms.ConditionSet
+
+    @valid_attrs %{operator: "some operator"}
+    @update_attrs %{operator: "some updated operator"}
+    @invalid_attrs %{operator: nil}
+
+    def condition_set_fixture(attrs \\ %{}) do
+      {:ok, condition_set} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Rooms.create_condition_set()
+
+      condition_set
+    end
+
+    test "list_condition_sets/0 returns all condition_sets" do
+      condition_set = condition_set_fixture()
+      assert Rooms.list_condition_sets() == [condition_set]
+    end
+
+    test "get_condition_set!/1 returns the condition_set with given id" do
+      condition_set = condition_set_fixture()
+      assert Rooms.get_condition_set!(condition_set.id) == condition_set
+    end
+
+    test "create_condition_set/1 with valid data creates a condition_set" do
+      assert {:ok, %ConditionSet{} = condition_set} = Rooms.create_condition_set(@valid_attrs)
+      assert condition_set.operator == "some operator"
+    end
+
+    test "create_condition_set/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Rooms.create_condition_set(@invalid_attrs)
+    end
+
+    test "update_condition_set/2 with valid data updates the condition_set" do
+      condition_set = condition_set_fixture()
+      assert {:ok, condition_set} = Rooms.update_condition_set(condition_set, @update_attrs)
+      assert %ConditionSet{} = condition_set
+      assert condition_set.operator == "some updated operator"
+    end
+
+    test "update_condition_set/2 with invalid data returns error changeset" do
+      condition_set = condition_set_fixture()
+      assert {:error, %Ecto.Changeset{}} = Rooms.update_condition_set(condition_set, @invalid_attrs)
+      assert condition_set == Rooms.get_condition_set!(condition_set.id)
+    end
+
+    test "delete_condition_set/1 deletes the condition_set" do
+      condition_set = condition_set_fixture()
+      assert {:ok, %ConditionSet{}} = Rooms.delete_condition_set(condition_set)
+      assert_raise Ecto.NoResultsError, fn -> Rooms.get_condition_set!(condition_set.id) end
+    end
+
+    test "change_condition_set/1 returns a condition_set changeset" do
+      condition_set = condition_set_fixture()
+      assert %Ecto.Changeset{} = Rooms.change_condition_set(condition_set)
+    end
+  end
 end

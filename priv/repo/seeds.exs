@@ -222,13 +222,13 @@ flooded_state = flooded_state
     ]
   }
 }, tenant)
-{:ok, flooding_condition} = Rooms.create_condition(%{
-  conditionable: flooding_room_description_conditionable,
-  reference: "flooded room"
+{:ok, flooding_condition_set} = Rooms.create_condition_set(%{
+  conditionable: flooding_room_description_conditionable
 }, tenant)
-{:ok, conditioning_state} = Rooms.create_conditioning_state(%{
-  condition: flooding_condition,
-  state: flooding_state
+{:ok, condition_state} = Rooms.create_condition_state(%{
+  condition_set: flooding_condition_set,
+  state: flooding_state,
+  active?: true
 }, tenant)
 
 default_room_state = List.first(room.states)

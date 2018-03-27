@@ -2,10 +2,10 @@ defmodule Mudverse.Rooms.Conditionable do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.Condition
+  alias Mudverse.Rooms.ConditionSet
 
   schema "conditionables" do
-    has_many :conditions, Condition
+    has_many :condition_sets, ConditionSet
 
     timestamps(updated_at: false)
   end

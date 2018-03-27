@@ -7,15 +7,10 @@ defmodule Mudverse.Commands.CommandProcessor do
     Mudverse.Commands.Say
   ]
 
-  def process(command, states) do
-      command = String.trim(command)
-      @command_modules
-      |> Enum.find(fn command_module -> command_module.match?(command) end)
-      |> process(command, states)
-  end
-
-  def process(nil, command, _states) do
-    prepare_response({:error, "Unknown command #{command}"})
+  def process(conn = %Mudverse.Conn{command_module: nil}) do
+      conn
+      |> set_command_module()
+      |> process()
   end
 
   def process(command_module, command, states) do
@@ -23,6 +18,13 @@ defmodule Mudverse.Commands.CommandProcessor do
     |> command_module.parse()
     |> command_module.process(states)
     |> prepare_response()
+  end
+
+  def set_command_module(conn = %Mudverse.Conn{}) do
+    Mudverse.Conn.set_command_module(
+      conn,
+      Enum.find(@command_modules, &(&1.match?(conn.command)))
+    )
   end
 
   def prepare_response(%Room{} = room) do

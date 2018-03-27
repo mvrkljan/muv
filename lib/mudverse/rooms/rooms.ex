@@ -40,7 +40,7 @@ defmodule Mudverse.Rooms do
     |> Repo.preload([
         {:exits, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions]}]}]},
         {:features, [:names, :descriptions, :states, {:features, [:names, :descriptions, {:features, [:names, :descriptions, :features]}]}]},
-        {:descriptions, [{:conditions, [{:conditioning_state, [:state]}]}]},
+        {:descriptions, [{:condition_sets, [{:condition_states, [:state]}]}]},
         {:states, [:allowed_states, :prerequisite_states, :following_states]},
         :names
       ])
@@ -665,103 +665,6 @@ defmodule Mudverse.Rooms do
   """
   def change_state(%State{} = state) do
     State.changeset(state, %{})
-  end
-
-  alias Mudverse.Rooms.Condition
-
-  @doc """
-  Returns the list of conditions.
-
-  ## Examples
-
-      iex> list_conditions()
-      [%Condition{}, ...]
-
-  """
-  def list_conditions(tenant) do
-    Repo.all(Condition, prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Gets a single condition.
-
-  Raises `Ecto.NoResultsError` if the Condition does not exist.
-
-  ## Examples
-
-      iex> get_condition!(123)
-      %Condition{}
-
-      iex> get_condition!(456)
-      ** (Ecto.NoResultsError)
-
-  """
-  def get_condition!(id, tenant),
-    do: Repo.get!(Condition, id, prefix: Triplex.to_prefix(tenant))
-
-  @doc """
-  Creates a condition.
-
-  ## Examples
-
-      iex> create_condition(%{field: value})
-      {:ok, %Condition{}}
-
-      iex> create_condition(%{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def create_condition(attrs, tenant) do
-    %Condition{}
-    |> Condition.changeset(attrs)
-    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Updates a condition.
-
-  ## Examples
-
-      iex> update_condition(condition, %{field: new_value})
-      {:ok, %Condition{}}
-
-      iex> update_condition(condition, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def update_condition(%Condition{} = condition, attrs, tenant) do
-    condition
-    |> Condition.changeset(attrs)
-    |> Repo.update(prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Deletes a Condition.
-
-  ## Examples
-
-      iex> delete_condition(condition)
-      {:ok, %Condition{}}
-
-      iex> delete_condition(condition)
-      {:error, %Ecto.Changeset{}}
-
-  """
-  def delete_condition(%Condition{} = condition, tenant) do
-    Repo.delete(condition, prefix: Triplex.to_prefix(tenant))
-  end
-
-  @doc """
-  Returns an `%Ecto.Changeset{}` for tracking condition changes.
-
-  ## Examples
-
-      iex> change_condition(condition)
-      %Ecto.Changeset{source: %Condition{}}
-
-  """
-  def change_condition(%Condition{} = condition) do
-    Condition.changeset(condition, %{})
   end
 
   alias Mudverse.Rooms.StateTrigger
@@ -1645,100 +1548,197 @@ defmodule Mudverse.Rooms do
     Region.changeset(region, %{})
   end
 
-  alias Mudverse.Rooms.ConditioningState
+  alias Mudverse.Rooms.ConditionState
 
   @doc """
-  Returns the list of conditioning_states.
+  Returns the list of condition_states.
 
   ## Examples
 
-      iex> list_conditioning_states()
-      [%ConditioningState{}, ...]
+      iex> list_condition_states()
+      [%ConditionState{}, ...]
 
   """
-  def list_conditioning_states(tenant) do
-    Repo.all(ConditioningState, prefix: Triplex.to_prefix(tenant))
+  def list_condition_states(tenant) do
+    Repo.all(ConditionState, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Gets a single conditioning_state.
+  Gets a single condition_state.
 
-  Raises `Ecto.NoResultsError` if the Conditioning state does not exist.
+  Raises `Ecto.NoResultsError` if the Condition state does not exist.
 
   ## Examples
 
-      iex> get_conditioning_state!(123)
-      %ConditioningState{}
+      iex> get_condition_state!(123)
+      %ConditionState{}
 
-      iex> get_conditioning_state!(456)
+      iex> get_condition_state!(456)
       ** (Ecto.NoResultsError)
 
   """
-  def get_conditioning_state!(id, tenant),
-    do: Repo.get!(ConditioningState, id, prefix: Triplex.to_prefix(tenant))
+  def get_condition_state!(id, tenant),
+    do: Repo.get!(ConditionState, id, prefix: Triplex.to_prefix(tenant))
 
   @doc """
-  Creates a conditioning_state.
+  Creates a condition_state.
 
   ## Examples
 
-      iex> create_conditioning_state(%{field: value})
-      {:ok, %ConditioningState{}}
+      iex> create_condition_state(%{field: value})
+      {:ok, %ConditionState{}}
 
-      iex> create_conditioning_state(%{field: bad_value})
+      iex> create_condition_state(%{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_conditioning_state(attrs, tenant) do
-    %ConditioningState{}
-    |> ConditioningState.changeset(attrs)
+  def create_condition_state(attrs, tenant) do
+    %ConditionState{}
+    |> ConditionState.changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Updates a conditioning_state.
+  Updates a condition_state.
 
   ## Examples
 
-      iex> update_conditioning_state(conditioning_state, %{field: new_value})
-      {:ok, %ConditioningState{}}
+      iex> update_condition_state(condition_state, %{field: new_value})
+      {:ok, %ConditionState{}}
 
-      iex> update_conditioning_state(conditioning_state, %{field: bad_value})
+      iex> update_condition_state(condition_state, %{field: bad_value})
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_conditioning_state(%ConditioningState{} = conditioning_state, attrs, tenant) do
-    conditioning_state
-    |> ConditioningState.changeset(attrs)
+  def update_condition_state(%ConditionState{} = condition_state, attrs, tenant) do
+    condition_state
+    |> ConditionState.changeset(attrs)
     |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Deletes a ConditioningState.
+  Deletes a ConditionState.
 
   ## Examples
 
-      iex> delete_conditioning_state(conditioning_state)
-      {:ok, %ConditioningState{}}
+      iex> delete_condition_state(condition_state)
+      {:ok, %ConditionState{}}
 
-      iex> delete_conditioning_state(conditioning_state)
+      iex> delete_condition_state(condition_state)
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_conditioning_state(%ConditioningState{} = conditioning_state, tenant) do
-    Repo.delete(conditioning_state, prefix: Triplex.to_prefix(tenant))
+  def delete_condition_state(%ConditionState{} = condition_state, tenant) do
+    Repo.delete(condition_state, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
-  Returns an `%Ecto.Changeset{}` for tracking conditioning_state changes.
+  Returns an `%Ecto.Changeset{}` for tracking condition_state changes.
 
   ## Examples
 
-      iex> change_conditioning_state(conditioning_state)
-      %Ecto.Changeset{source: %ConditioningState{}}
+      iex> change_condition_state(condition_state)
+      %Ecto.Changeset{source: %ConditionState{}}
 
   """
-  def change_conditioning_state(%ConditioningState{} = conditioning_state) do
-    ConditioningState.changeset(conditioning_state, %{})
+  def change_condition_state(%ConditionState{} = condition_state) do
+    ConditionState.changeset(condition_state, %{})
+  end
+
+  alias Mudverse.Rooms.ConditionSet
+
+  @doc """
+  Returns the list of condition_sets.
+
+  ## Examples
+
+      iex> list_condition_sets()
+      [%ConditionSet{}, ...]
+
+  """
+  def list_condition_sets(tenant) do
+    Repo.all(ConditionSet, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Gets a single condition_set.
+
+  Raises `Ecto.NoResultsError` if the Condition set does not exist.
+
+  ## Examples
+
+      iex> get_condition_set!(123)
+      %ConditionSet{}
+
+      iex> get_condition_set!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_condition_set!(id, tenant),
+    do: Repo.get!(ConditionSet, id, prefix: Triplex.to_prefix(tenant))
+
+  @doc """
+  Creates a condition_set.
+
+  ## Examples
+
+      iex> create_condition_set(%{field: value})
+      {:ok, %ConditionSet{}}
+
+      iex> create_condition_set(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_condition_set(attrs, tenant) do
+    %ConditionSet{}
+    |> ConditionSet.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a condition_set.
+
+  ## Examples
+
+      iex> update_condition_set(condition_set, %{field: new_value})
+      {:ok, %ConditionSet{}}
+
+      iex> update_condition_set(condition_set, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_condition_set(%ConditionSet{} = condition_set, attrs, tenant) do
+    condition_set
+    |> ConditionSet.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a ConditionSet.
+
+  ## Examples
+
+      iex> delete_condition_set(condition_set)
+      {:ok, %ConditionSet{}}
+
+      iex> delete_condition_set(condition_set)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_condition_set(%ConditionSet{} = condition_set, tenant) do
+    Repo.delete(condition_set, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking condition_set changes.
+
+  ## Examples
+
+      iex> change_condition_set(condition_set)
+      %Ecto.Changeset{source: %ConditionSet{}}
+
+  """
+  def change_condition_set(%ConditionSet{} = condition_set) do
+    ConditionSet.changeset(condition_set, %{})
   end
 end
