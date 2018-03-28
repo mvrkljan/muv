@@ -42,7 +42,8 @@ defmodule Mudverse.Mixfile do
       {:gettext, "~> 0.11"},
       {:cowboy, "~> 1.0"},
       {:triplex, "~> 1.2"},
-      {:jason, "~> 1.0"}
+      {:jason, "~> 1.0"},
+      {:jsonapi, "~> 0.7.0"}
     ]
   end
 

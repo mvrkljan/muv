@@ -10,7 +10,10 @@ defmodule MudverseWeb.Router do
   end
 
   pipeline :api do
-    plug(:accepts, ["json"])
+    plug(:accepts, ["json-api"])
+    plug Triplex.ParamPlug, param: :tenant
+    #plug Triplex.SubdomainPlug, endpoint: MudverseWeb.Endpoint
+    plug Triplex.EnsurePlug
   end
 
   scope "/", MudverseWeb do
@@ -18,6 +21,13 @@ defmodule MudverseWeb.Router do
     pipe_through(:browser)
 
     get("/", PageController, :index)
+  end
+
+  scope "/api/admin", MudverseWeb.Admin.API, as: :admin do
+    pipe_through(:api)
+
+    resources "/descriptions", DescriptionController, except: [:new, :edit]
+    resources "/rooms", RoomController, except: [:new, :edit]
   end
 
   # Other scopes may use custom stacks.
