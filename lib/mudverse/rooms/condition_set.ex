@@ -2,14 +2,14 @@ defmodule Mudverse.Rooms.ConditionSet do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Conditionable, ConditionState}
+  alias Mudverse.Rooms.{Conditionable, ConditionSet, ConditionState}
 
   schema "condition_sets" do
-    field :operator, Mudverse.Support.AtomType, default: :add
+    field :operator, Mudverse.Support.AtomType, default: :and
     belongs_to :conditionable, Conditionable
     has_many :condition_sets, through: [:conditionable, :condition_sets]
     has_many :condition_states, ConditionState
-    belongs_to :parent_conditionable, Conditionable
+    belongs_to :condition_set, ConditionSet
 
     timestamps()
   end
@@ -19,6 +19,7 @@ defmodule Mudverse.Rooms.ConditionSet do
     condition_set
     |> cast(attrs, [:operator])
     |> validate_required([])
-    |> put_assoc(:conditionable, attrs[:conditionable], required: true)
+    |> put_assoc(:conditionable, attrs[:conditionable])
+    |> put_assoc(:condition_set, attrs[:condition_set])
   end
 end

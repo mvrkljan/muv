@@ -3,6 +3,7 @@ defmodule Mudverse.Repo.Migrations.CreateConditionables do
 
   def change do
     create table(:conditionables) do
+      add :operator, :string, default: "and"
 
       timestamps(updated_at: false)
     end

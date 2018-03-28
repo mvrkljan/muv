@@ -6,6 +6,7 @@ defmodule Mudverse.Rooms.ConditionState do
 
   schema "condition_states" do
     field :active?, :boolean, default: true
+    field :operator, Mudverse.Support.AtomType, default: :and
     belongs_to :condition_set, ConditionSet
     belongs_to :state, State
 
