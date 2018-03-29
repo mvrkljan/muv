@@ -26,7 +26,10 @@ defmodule MudverseWeb.Router do
   scope "/api/admin", MudverseWeb.Admin.API, as: :admin do
     pipe_through(:api)
 
+    resources "/describables", DescribableController, except: [:new, :edit]
     resources "/descriptions", DescriptionController, except: [:new, :edit]
+    resources "/names", NameController, except: [:new, :edit]
+    resources "/nameables", NameableController, except: [:new, :edit]
     resources "/rooms", RoomController, except: [:new, :edit]
   end
 

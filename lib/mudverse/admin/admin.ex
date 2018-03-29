@@ -17,8 +17,9 @@ defmodule Mudverse.Admin do
       [%Room{}, ...]
 
   """
-  def list_rooms(tenant) do
+  def list_rooms(tenant, preload \\ []) do
     Repo.all(Room, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
   end
 
   @doc """
@@ -197,5 +198,293 @@ defmodule Mudverse.Admin do
   """
   def change_description(%Description{} = description) do
     Description.changeset(description, %{})
+  end
+
+  alias Mudverse.Admin.Describable
+
+  @doc """
+  Returns the list of describables.
+
+  ## Examples
+
+      iex> list_describables()
+      [%Describable{}, ...]
+
+  """
+  def list_describables do
+    Repo.all(Describable)
+  end
+
+  @doc """
+  Gets a single describable.
+
+  Raises `Ecto.NoResultsError` if the Describable does not exist.
+
+  ## Examples
+
+      iex> get_describable!(123)
+      %Describable{}
+
+      iex> get_describable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_describable!(id), do: Repo.get!(Describable, id)
+
+  @doc """
+  Creates a describable.
+
+  ## Examples
+
+      iex> create_describable(%{field: value})
+      {:ok, %Describable{}}
+
+      iex> create_describable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_describable(attrs \\ %{}) do
+    %Describable{}
+    |> Describable.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a describable.
+
+  ## Examples
+
+      iex> update_describable(describable, %{field: new_value})
+      {:ok, %Describable{}}
+
+      iex> update_describable(describable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_describable(%Describable{} = describable, attrs) do
+    describable
+    |> Describable.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Describable.
+
+  ## Examples
+
+      iex> delete_describable(describable)
+      {:ok, %Describable{}}
+
+      iex> delete_describable(describable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_describable(%Describable{} = describable) do
+    Repo.delete(describable)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking describable changes.
+
+  ## Examples
+
+      iex> change_describable(describable)
+      %Ecto.Changeset{source: %Describable{}}
+
+  """
+  def change_describable(%Describable{} = describable) do
+    Describable.changeset(describable, %{})
+  end
+
+  alias Mudverse.Admin.Nameable
+
+  @doc """
+  Returns the list of nameables.
+
+  ## Examples
+
+      iex> list_nameables()
+      [%Nameable{}, ...]
+
+  """
+  def list_nameables do
+    Repo.all(Nameable)
+  end
+
+  @doc """
+  Gets a single nameable.
+
+  Raises `Ecto.NoResultsError` if the Nameable does not exist.
+
+  ## Examples
+
+      iex> get_nameable!(123)
+      %Nameable{}
+
+      iex> get_nameable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_nameable!(id), do: Repo.get!(Nameable, id)
+
+  @doc """
+  Creates a nameable.
+
+  ## Examples
+
+      iex> create_nameable(%{field: value})
+      {:ok, %Nameable{}}
+
+      iex> create_nameable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_nameable(attrs \\ %{}) do
+    %Nameable{}
+    |> Nameable.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a nameable.
+
+  ## Examples
+
+      iex> update_nameable(nameable, %{field: new_value})
+      {:ok, %Nameable{}}
+
+      iex> update_nameable(nameable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_nameable(%Nameable{} = nameable, attrs) do
+    nameable
+    |> Nameable.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Nameable.
+
+  ## Examples
+
+      iex> delete_nameable(nameable)
+      {:ok, %Nameable{}}
+
+      iex> delete_nameable(nameable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_nameable(%Nameable{} = nameable) do
+    Repo.delete(nameable)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking nameable changes.
+
+  ## Examples
+
+      iex> change_nameable(nameable)
+      %Ecto.Changeset{source: %Nameable{}}
+
+  """
+  def change_nameable(%Nameable{} = nameable) do
+    Nameable.changeset(nameable, %{})
+  end
+
+  alias Mudverse.Admin.Name
+
+  @doc """
+  Returns the list of names.
+
+  ## Examples
+
+      iex> list_names()
+      [%Name{}, ...]
+
+  """
+  def list_names do
+    Repo.all(Name)
+  end
+
+  @doc """
+  Gets a single name.
+
+  Raises `Ecto.NoResultsError` if the Name does not exist.
+
+  ## Examples
+
+      iex> get_name!(123)
+      %Name{}
+
+      iex> get_name!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_name!(id), do: Repo.get!(Name, id)
+
+  @doc """
+  Creates a name.
+
+  ## Examples
+
+      iex> create_name(%{field: value})
+      {:ok, %Name{}}
+
+      iex> create_name(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_name(attrs \\ %{}) do
+    %Name{}
+    |> Name.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a name.
+
+  ## Examples
+
+      iex> update_name(name, %{field: new_value})
+      {:ok, %Name{}}
+
+      iex> update_name(name, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_name(%Name{} = name, attrs) do
+    name
+    |> Name.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a Name.
+
+  ## Examples
+
+      iex> delete_name(name)
+      {:ok, %Name{}}
+
+      iex> delete_name(name)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_name(%Name{} = name) do
+    Repo.delete(name)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking name changes.
+
+  ## Examples
+
+      iex> change_name(name)
+      %Ecto.Changeset{source: %Name{}}
+
+  """
+  def change_name(%Name{} = name) do
+    Name.changeset(name, %{})
   end
 end

@@ -122,4 +122,178 @@ defmodule Mudverse.AdminTest do
       assert %Ecto.Changeset{} = Admin.change_description(description)
     end
   end
+
+  describe "describables" do
+    alias Mudverse.Admin.Describable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def describable_fixture(attrs \\ %{}) do
+      {:ok, describable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Admin.create_describable()
+
+      describable
+    end
+
+    test "list_describables/0 returns all describables" do
+      describable = describable_fixture()
+      assert Admin.list_describables() == [describable]
+    end
+
+    test "get_describable!/1 returns the describable with given id" do
+      describable = describable_fixture()
+      assert Admin.get_describable!(describable.id) == describable
+    end
+
+    test "create_describable/1 with valid data creates a describable" do
+      assert {:ok, %Describable{} = describable} = Admin.create_describable(@valid_attrs)
+    end
+
+    test "create_describable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Admin.create_describable(@invalid_attrs)
+    end
+
+    test "update_describable/2 with valid data updates the describable" do
+      describable = describable_fixture()
+      assert {:ok, describable} = Admin.update_describable(describable, @update_attrs)
+      assert %Describable{} = describable
+    end
+
+    test "update_describable/2 with invalid data returns error changeset" do
+      describable = describable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Admin.update_describable(describable, @invalid_attrs)
+      assert describable == Admin.get_describable!(describable.id)
+    end
+
+    test "delete_describable/1 deletes the describable" do
+      describable = describable_fixture()
+      assert {:ok, %Describable{}} = Admin.delete_describable(describable)
+      assert_raise Ecto.NoResultsError, fn -> Admin.get_describable!(describable.id) end
+    end
+
+    test "change_describable/1 returns a describable changeset" do
+      describable = describable_fixture()
+      assert %Ecto.Changeset{} = Admin.change_describable(describable)
+    end
+  end
+
+  describe "nameables" do
+    alias Mudverse.Admin.Nameable
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def nameable_fixture(attrs \\ %{}) do
+      {:ok, nameable} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Admin.create_nameable()
+
+      nameable
+    end
+
+    test "list_nameables/0 returns all nameables" do
+      nameable = nameable_fixture()
+      assert Admin.list_nameables() == [nameable]
+    end
+
+    test "get_nameable!/1 returns the nameable with given id" do
+      nameable = nameable_fixture()
+      assert Admin.get_nameable!(nameable.id) == nameable
+    end
+
+    test "create_nameable/1 with valid data creates a nameable" do
+      assert {:ok, %Nameable{} = nameable} = Admin.create_nameable(@valid_attrs)
+    end
+
+    test "create_nameable/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Admin.create_nameable(@invalid_attrs)
+    end
+
+    test "update_nameable/2 with valid data updates the nameable" do
+      nameable = nameable_fixture()
+      assert {:ok, nameable} = Admin.update_nameable(nameable, @update_attrs)
+      assert %Nameable{} = nameable
+    end
+
+    test "update_nameable/2 with invalid data returns error changeset" do
+      nameable = nameable_fixture()
+      assert {:error, %Ecto.Changeset{}} = Admin.update_nameable(nameable, @invalid_attrs)
+      assert nameable == Admin.get_nameable!(nameable.id)
+    end
+
+    test "delete_nameable/1 deletes the nameable" do
+      nameable = nameable_fixture()
+      assert {:ok, %Nameable{}} = Admin.delete_nameable(nameable)
+      assert_raise Ecto.NoResultsError, fn -> Admin.get_nameable!(nameable.id) end
+    end
+
+    test "change_nameable/1 returns a nameable changeset" do
+      nameable = nameable_fixture()
+      assert %Ecto.Changeset{} = Admin.change_nameable(nameable)
+    end
+  end
+
+  describe "names" do
+    alias Mudverse.Admin.Name
+
+    @valid_attrs %{}
+    @update_attrs %{}
+    @invalid_attrs %{}
+
+    def name_fixture(attrs \\ %{}) do
+      {:ok, name} =
+        attrs
+        |> Enum.into(@valid_attrs)
+        |> Admin.create_name()
+
+      name
+    end
+
+    test "list_names/0 returns all names" do
+      name = name_fixture()
+      assert Admin.list_names() == [name]
+    end
+
+    test "get_name!/1 returns the name with given id" do
+      name = name_fixture()
+      assert Admin.get_name!(name.id) == name
+    end
+
+    test "create_name/1 with valid data creates a name" do
+      assert {:ok, %Name{} = name} = Admin.create_name(@valid_attrs)
+    end
+
+    test "create_name/1 with invalid data returns error changeset" do
+      assert {:error, %Ecto.Changeset{}} = Admin.create_name(@invalid_attrs)
+    end
+
+    test "update_name/2 with valid data updates the name" do
+      name = name_fixture()
+      assert {:ok, name} = Admin.update_name(name, @update_attrs)
+      assert %Name{} = name
+    end
+
+    test "update_name/2 with invalid data returns error changeset" do
+      name = name_fixture()
+      assert {:error, %Ecto.Changeset{}} = Admin.update_name(name, @invalid_attrs)
+      assert name == Admin.get_name!(name.id)
+    end
+
+    test "delete_name/1 deletes the name" do
+      name = name_fixture()
+      assert {:ok, %Name{}} = Admin.delete_name(name)
+      assert_raise Ecto.NoResultsError, fn -> Admin.get_name!(name.id) end
+    end
+
+    test "change_name/1 returns a name changeset" do
+      name = name_fixture()
+      assert %Ecto.Changeset{} = Admin.change_name(name)
+    end
+  end
 end
