@@ -43,7 +43,8 @@ defmodule Mudverse.Mixfile do
       {:cowboy, "~> 1.0"},
       {:triplex, "~> 1.2"},
       {:jason, "~> 1.0"},
-      {:jsonapi, "~> 0.7.0"}
+      {:jsonapi, path: "~/Projects/jeregrine/jsonapi"}
+      #{:jsonapi, "~> 0.7.0"}
     ]
   end
 

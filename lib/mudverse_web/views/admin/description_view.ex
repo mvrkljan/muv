@@ -1,10 +1,10 @@
 defmodule MudverseWeb.Admin.API.DescriptionView do
   use MudverseWeb, :view
-  use JSONAPI.View, type: "descriptions"
+  use JSONAPI.View, type: "description"
 
   alias MudverseWeb.Admin.API.{DescribableView}
 
   def fields(), do: [:body]
 
-  def relationships(), do: [describable: DescribableView]
+  def relationships(), do: []
 end

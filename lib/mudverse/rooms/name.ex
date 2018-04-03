@@ -18,7 +18,11 @@ defmodule Mudverse.Rooms.Name do
     name
     |> cast(attrs, [:text])
     |> validate_required([:text])
+  end
+
+  def insert_changeset(name, attrs) do
+    changeset(name, attrs)
     |> put_assoc(:conditionable, attrs[:conditionable], required: true)
-    |> put_assoc(:nameable, attrs[:nameable], required: true)
+    |> put_assoc(:nameable, attrs["nameable"], required: true)
   end
 end

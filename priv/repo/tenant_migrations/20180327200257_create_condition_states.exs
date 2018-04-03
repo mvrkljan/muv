@@ -6,6 +6,7 @@ defmodule Mudverse.Repo.Migrations.CreateConditionStates do
       add :condition_set_id, references(:condition_sets, on_delete: :delete_all)
       add :state_id, references(:states, on_delete: :nothing)
       add :active?, :boolean, default: true
+      add :operator, :string, default: "and"
 
       timestamps(updated_at: false)
     end

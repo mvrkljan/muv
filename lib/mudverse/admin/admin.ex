@@ -6,7 +6,7 @@ defmodule Mudverse.Admin do
   import Ecto.Query, warn: false
   alias Mudverse.Repo
 
-  alias Mudverse.Admin.Room
+  alias Mudverse.Rooms.Room
 
   @doc """
   Returns the list of rooms.
@@ -36,8 +36,10 @@ defmodule Mudverse.Admin do
       ** (Ecto.NoResultsError)
 
   """
-  def get_room!(id, tenant),
-    do: Repo.get!(Room, id, prefix: Triplex.to_prefix(tenant))
+  def get_room!(id, tenant, preload \\ []) do
+    Repo.get!(Room, id, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
 
   @doc """
   Creates a room.
@@ -104,7 +106,7 @@ defmodule Mudverse.Admin do
     Room.changeset(room, %{})
   end
 
-  alias Mudverse.Admin.Description
+  alias Mudverse.Rooms.Description
 
   @doc """
   Returns the list of descriptions.
@@ -115,8 +117,9 @@ defmodule Mudverse.Admin do
       [%Description{}, ...]
 
   """
-  def list_descriptions do
-    Repo.all(Description)
+  def list_descriptions(tenant, preload \\ []) do
+    Repo.all(Description, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
   end
 
   @doc """
@@ -133,7 +136,10 @@ defmodule Mudverse.Admin do
       ** (Ecto.NoResultsError)
 
   """
-  def get_description!(id), do: Repo.get!(Description, id)
+  def get_description!(id, tenant, preload \\ []) do
+    Repo.get!(Description, id, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
 
   @doc """
   Creates a description.
@@ -147,10 +153,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_description(attrs \\ %{}) do
+  def create_description(attrs, tenant) do
     %Description{}
-    |> Description.changeset(attrs)
-    |> Repo.insert()
+    |> Description.insert_changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -165,10 +171,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_description(%Description{} = description, attrs) do
+  def update_description(%Description{} = description, attrs, tenant) do
     description
     |> Description.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -183,8 +189,8 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_description(%Description{} = description) do
-    Repo.delete(description)
+  def delete_description(%Description{} = description, tenant) do
+    Repo.delete(description, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -200,7 +206,7 @@ defmodule Mudverse.Admin do
     Description.changeset(description, %{})
   end
 
-  alias Mudverse.Admin.Describable
+  alias Mudverse.Rooms.Describable
 
   @doc """
   Returns the list of describables.
@@ -211,8 +217,9 @@ defmodule Mudverse.Admin do
       [%Describable{}, ...]
 
   """
-  def list_describables do
-    Repo.all(Describable)
+  def list_describables(tenant, preload \\ []) do
+    Repo.all(Describable, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
   end
 
   @doc """
@@ -229,8 +236,10 @@ defmodule Mudverse.Admin do
       ** (Ecto.NoResultsError)
 
   """
-  def get_describable!(id), do: Repo.get!(Describable, id)
-
+  def get_describable!(id, tenant, preload \\ []) do
+    Repo.get!(Describable, id, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
   @doc """
   Creates a describable.
 
@@ -243,10 +252,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_describable(attrs \\ %{}) do
+  def create_describable(attrs, tenant) do
     %Describable{}
     |> Describable.changeset(attrs)
-    |> Repo.insert()
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -261,10 +270,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_describable(%Describable{} = describable, attrs) do
+  def update_describable(%Describable{} = describable, attrs, tenant) do
     describable
     |> Describable.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -279,8 +288,8 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_describable(%Describable{} = describable) do
-    Repo.delete(describable)
+  def delete_describable(%Describable{} = describable, tenant) do
+    Repo.delete(describable, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -296,7 +305,7 @@ defmodule Mudverse.Admin do
     Describable.changeset(describable, %{})
   end
 
-  alias Mudverse.Admin.Nameable
+  alias Mudverse.Rooms.Nameable
 
   @doc """
   Returns the list of nameables.
@@ -307,8 +316,9 @@ defmodule Mudverse.Admin do
       [%Nameable{}, ...]
 
   """
-  def list_nameables do
-    Repo.all(Nameable)
+  def list_nameables(tenant, preload \\ []) do
+    Repo.all(Nameable, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
   end
 
   @doc """
@@ -325,7 +335,10 @@ defmodule Mudverse.Admin do
       ** (Ecto.NoResultsError)
 
   """
-  def get_nameable!(id), do: Repo.get!(Nameable, id)
+  def get_nameable!(id, tenant, preload \\ []) do
+    Repo.get!(Nameable, id, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
 
   @doc """
   Creates a nameable.
@@ -339,10 +352,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_nameable(attrs \\ %{}) do
+  def create_nameable(attrs, tenant) do
     %Nameable{}
-    |> Nameable.changeset(attrs)
-    |> Repo.insert()
+    |> Nameable.insert_changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -357,10 +370,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_nameable(%Nameable{} = nameable, attrs) do
+  def update_nameable(%Nameable{} = nameable, attrs, tenant) do
     nameable
     |> Nameable.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -375,8 +388,8 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_nameable(%Nameable{} = nameable) do
-    Repo.delete(nameable)
+  def delete_nameable(%Nameable{} = nameable, tenant) do
+    Repo.delete(nameable, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -392,7 +405,7 @@ defmodule Mudverse.Admin do
     Nameable.changeset(nameable, %{})
   end
 
-  alias Mudverse.Admin.Name
+  alias Mudverse.Rooms.Name
 
   @doc """
   Returns the list of names.
@@ -403,8 +416,9 @@ defmodule Mudverse.Admin do
       [%Name{}, ...]
 
   """
-  def list_names do
-    Repo.all(Name)
+  def list_names(tenant, preload \\ []) do
+    Repo.all(Name, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
   end
 
   @doc """
@@ -421,7 +435,10 @@ defmodule Mudverse.Admin do
       ** (Ecto.NoResultsError)
 
   """
-  def get_name!(id), do: Repo.get!(Name, id)
+  def get_name!(id, tenant, preload \\ []) do
+    Repo.get!(Name, id, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
 
   @doc """
   Creates a name.
@@ -435,10 +452,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_name(attrs \\ %{}) do
+  def create_name(attrs, tenant) do
     %Name{}
-    |> Name.changeset(attrs)
-    |> Repo.insert()
+    |> Name.insert_changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -453,10 +470,10 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_name(%Name{} = name, attrs) do
+  def update_name(%Name{} = name, attrs, tenant) do
     name
     |> Name.changeset(attrs)
-    |> Repo.update()
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """
@@ -471,8 +488,8 @@ defmodule Mudverse.Admin do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_name(%Name{} = name) do
-    Repo.delete(name)
+  def delete_name(%Name{} = name, tenant) do
+    Repo.delete(name, prefix: Triplex.to_prefix(tenant))
   end
 
   @doc """

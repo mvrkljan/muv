@@ -19,7 +19,11 @@ defmodule Mudverse.Rooms.Description do
     description
     |> cast(attrs, [:body])
     |> validate_required([:body])
+  end
+
+  def insert_changeset(description, attrs) do
+    changeset(description, attrs)
     |> put_assoc(:conditionable, attrs[:conditionable], required: true)
-    |> put_assoc(:describable, attrs[:describable], required: true)
+    |> put_assoc(:describable, attrs["describable"], required: true)
   end
 end

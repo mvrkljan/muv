@@ -247,3 +247,66 @@ Ecto.Changeset.change(flooding_state)
 Ecto.Changeset.change(flooded_state)
 |> Ecto.Changeset.put_assoc(:prerequisite_states, [flooding_state])
 |> Mudverse.Repo.update!(prefix: Triplex.to_prefix(tenant))
+
+
+{:ok, room} = Rooms.create_room(
+  %{
+    reference: "room 2",
+    region: region
+  },
+  ["room 2"],
+  [
+    %{
+      "version": "0.3.1",
+      "atoms": [],
+      "cards": [],
+      "markups": [],
+      "sections": [
+        [
+          1,
+          "p",
+          [
+            [
+              0,
+              [],
+              0,
+              "A small and cosy courtyard, surrounded by a thick, wooden fence on three sides leads to a white-plastered building."
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  tenant
+)
+
+{:ok, room} = Rooms.create_room(
+  %{
+    reference: "room 3",
+    region: region
+  },
+  ["room 3"],
+  [
+    %{
+      "version": "0.3.1",
+      "atoms": [],
+      "cards": [],
+      "markups": [],
+      "sections": [
+        [
+          1,
+          "p",
+          [
+            [
+              0,
+              [],
+              0,
+              "A small and cosy courtyard, surrounded by a thick, wooden fence on three sides leads to a white-plastered building."
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  tenant
+)

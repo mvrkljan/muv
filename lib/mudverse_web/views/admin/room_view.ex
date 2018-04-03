@@ -1,6 +1,6 @@
 defmodule MudverseWeb.Admin.API.RoomView do
   use MudverseWeb, :view
-  use JSONAPI.View, type: "rooms"
+  use JSONAPI.View, type: "room"
 
   alias MudverseWeb.Admin.API.{DescribableView, NameableView}
 
