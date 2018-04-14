@@ -9,7 +9,7 @@ defmodule MudverseWeb.Admin.API.RoomController do
   plug JSONAPI.QueryParser,
     filter: ~w(name),
     sort: ~w(name title inserted_at),
-    include: ~w(nameable describable),
+    include: ~w(nameable describable stateable conditionable condition_sets condition_states),
     view: MudverseWeb.Admin.API.RoomView
 
   def index(conn, _params) do

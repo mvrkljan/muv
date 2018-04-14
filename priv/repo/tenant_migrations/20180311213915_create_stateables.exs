@@ -3,6 +3,7 @@ defmodule Mudverse.Repo.Migrations.CreateStateables do
 
   def change do
     create table(:stateables) do
+      add :type, :string, null: false
 
       timestamps(updated_at: false)
     end

@@ -5,6 +5,7 @@ defmodule Mudverse.Rooms.Description do
   alias Mudverse.Rooms.{Conditionable, Describable}
 
   schema "descriptions" do
+    field :index, :integer
     field :body, :map
 
     belongs_to :conditionable, Conditionable
@@ -17,13 +18,13 @@ defmodule Mudverse.Rooms.Description do
   @doc false
   def changeset(description, attrs) do
     description
-    |> cast(attrs, [:body])
-    |> validate_required([:body])
+    |> cast(attrs, [:index, :body])
+    |> validate_required([:index, :body])
   end
 
   def insert_changeset(description, attrs) do
     changeset(description, attrs)
     |> put_assoc(:conditionable, attrs[:conditionable], required: true)
-    |> put_assoc(:describable, attrs["describable"], required: true)
+    |> put_assoc(:describable, attrs[:describable], required: true)
   end
 end

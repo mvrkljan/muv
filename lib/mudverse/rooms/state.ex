@@ -13,7 +13,7 @@ defmodule Mudverse.Rooms.State do
     field :active?, :boolean, default: false
     field :duration, :integer
     field :reference, :string
-    field :state_type, Mudverse.Support.AtomType
+    field :state_type, Mudverse.Support.AtomType, default: :standard
 
     belongs_to :conditionable, Conditionable
     has_many :conditions, through: [:conditionable, :conditions]

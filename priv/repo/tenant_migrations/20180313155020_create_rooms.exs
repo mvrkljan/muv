@@ -3,7 +3,7 @@ defmodule Mudverse.Repo.Migrations.CreateRooms do
 
   def change do
     create table(:rooms) do
-      add :reference, :string
+      add :reference, :string, null: false
       add :describable_id, references(:describables, on_delete: :restrict)
       add :featurable_id, references(:featurables, on_delete: :restrict)
       add :nameable_id, references(:nameables, on_delete: :restrict)

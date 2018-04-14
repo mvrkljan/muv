@@ -5,6 +5,7 @@ defmodule Mudverse.Rooms.Name do
   alias Mudverse.Rooms.{Conditionable, Nameable}
 
   schema "names" do
+    field :index, :integer
     field :text, :string
 
     belongs_to :conditionable, Conditionable
@@ -16,13 +17,13 @@ defmodule Mudverse.Rooms.Name do
   @doc false
   def changeset(name, attrs) do
     name
-    |> cast(attrs, [:text])
-    |> validate_required([:text])
+    |> cast(attrs, [:index, :text])
+    |> validate_required([:index, :text])
   end
 
   def insert_changeset(name, attrs) do
     changeset(name, attrs)
     |> put_assoc(:conditionable, attrs[:conditionable], required: true)
-    |> put_assoc(:nameable, attrs["nameable"], required: true)
+    |> put_assoc(:nameable, attrs[:nameable], required: true)
   end
 end

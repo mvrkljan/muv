@@ -10,6 +10,8 @@ defmodule Mudverse.Rooms.Feature do
     belongs_to :featurable, Featurable
     has_many :features, through: [:featurable, :features]
     belongs_to :parent_featurable, Featurable, foreign_key: :parent_featurable_id
+    belongs_to :conditionable, Conditionable
+    has_many :condition_sets, through: [:conditionable, :condition_sets]
     belongs_to :describable, Describable
     has_many :descriptions, through: [:describable, :descriptions]
     belongs_to :nameable, Nameable

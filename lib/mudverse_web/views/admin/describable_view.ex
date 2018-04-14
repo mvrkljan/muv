@@ -1,6 +1,6 @@
 defmodule MudverseWeb.Admin.API.DescribableView do
   use MudverseWeb, :view
-  use JSONAPI.View, type: "describable"
+  use JSONAPI.View, type: "describables"
 
   alias MudverseWeb.Admin.API.{DescriptionView}
 

@@ -13,7 +13,7 @@ defmodule MudverseWeb.Admin.API.NameController do
 
   def create(conn, %{"data" => %{"attributes" => name_params, "relationships" => relation_params}}) do
     nameable = Admin.get_nameable!( relation_params["nameable"]["data"]["id"], conn.assigns.current_tenant)
-    name_params = Map.put(name_params, "nameable", nameable)
+    name_params = Map.put(name_params, :nameable, nameable)
     with {:ok, %Name{} = name} <- Admin.create_name(name_params, conn.assigns.current_tenant) do
       conn
       |> put_status(:created)

@@ -2,7 +2,7 @@ defmodule Mudverse.Rooms.Exit do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias Mudverse.Rooms.{Describable, Exit, Featurable, Nameable, Room, Stateable}
+  alias Mudverse.Rooms.{Conditionable, Describable, Exit, Featurable, Nameable, Room, Stateable}
 
   schema "exits" do
     field :reference, :string
@@ -10,6 +10,8 @@ defmodule Mudverse.Rooms.Exit do
 
     belongs_to :room, Room
     belongs_to :exit, Exit
+    belongs_to :conditionable, Conditionable
+    has_many :condition_sets, through: [:conditionable, :condition_sets]
     belongs_to :describable, Describable
     has_many :descriptions, through: [:describable, :descriptions]
     belongs_to :featurable, Featurable
@@ -25,8 +27,8 @@ defmodule Mudverse.Rooms.Exit do
   @doc false
   def changeset(exit, attrs) do
     exit
-    |> cast(attrs, [:reference, :index])
-    |> validate_required([:index])
+    |> cast(attrs, [:index, :reference])
+    |> validate_required([:index, :reference])
     |> cast(attrs, [])
     |> put_assoc(:describable, attrs[:describable], required: true)
     |> put_assoc(:exit, attrs[:exit])

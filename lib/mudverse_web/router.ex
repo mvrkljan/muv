@@ -26,11 +26,19 @@ defmodule MudverseWeb.Router do
   scope "/api/admin", MudverseWeb.Admin.API, as: :admin do
     pipe_through(:api)
 
+    resources "/conditionables", ConditionableController, except: [:new, :edit]
+    resources "/condition-sets", ConditionSetController, except: [:new, :edit]
+    resources "/condition-state", ConditionStateController, except: [:new, :edit]
     resources "/describables", DescribableController, except: [:new, :edit]
     resources "/descriptions", DescriptionController, except: [:new, :edit]
+    resources "/exits", ExitController, except: [:new, :edit]
+    resources "/featurables", FeaturableController, except: [:new, :edit]
+    resources "/features", FeatureController, except: [:new, :edit]
     resources "/names", NameController, except: [:new, :edit]
     resources "/nameables", NameableController, except: [:new, :edit]
     resources "/rooms", RoomController, except: [:new, :edit]
+    resources "/stateables", StateableController, except: [:new, :edit]
+    resources "/states", StateController, except: [:new, :edit]
   end
 
   # Other scopes may use custom stacks.

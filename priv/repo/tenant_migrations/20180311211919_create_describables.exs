@@ -3,6 +3,7 @@ defmodule Mudverse.Repo.Migrations.CreateDescribables do
 
   def change do
     create table(:describables) do
+      add :type, :string, null: false
 
       timestamps(updated_at: false)
     end

@@ -4,7 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateStates do
   def change do
     create table(:states) do
       add :active?, :boolean, default: false, null: false
-      add :reference, :string
+      add :reference, :string, null: false
       add :duration, :integer
       add :state_type, :string, null: false
       add :describable_id, references(:describables, on_delete: :restrict)

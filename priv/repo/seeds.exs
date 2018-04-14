@@ -197,10 +197,9 @@ flooding_state = flooding_state
 flooded_state = flooded_state
 |> Mudverse.Repo.preload([:allowed_states, :prerequisite_states, :following_states], prefix: Triplex.to_prefix(tenant))
 
-{:ok, flooding_room_description_conditionable} = Rooms.create_conditionable(%{}, tenant);
 {:ok, flooding_room_description} = Rooms.create_description(%{
-  conditionable: flooding_room_description_conditionable,
   describable: room.describable,
+  index: 1,
   body: %{
     "version": "0.3.1",
     "atoms": [],
@@ -223,7 +222,7 @@ flooded_state = flooded_state
   }
 }, tenant)
 {:ok, flooding_condition_set} = Rooms.create_condition_set(%{
-  conditionable: flooding_room_description_conditionable
+  conditionable: flooding_room_description.conditionable
 }, tenant)
 {:ok, condition_state} = Rooms.create_condition_state(%{
   condition_set: flooding_condition_set,

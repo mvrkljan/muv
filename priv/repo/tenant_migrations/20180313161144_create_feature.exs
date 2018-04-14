@@ -4,6 +4,7 @@ defmodule Mudverse.Repo.Migrations.CreateFeature do
   def change do
     create table(:features) do
       add :reference, :string
+      add :conditionable_id, references(:conditionables, on_delete: :restrict)
       add :describable_id, references(:describables, on_delete: :restrict)
       add :featurable_id, references(:featurables, on_delete: :restrict)
       add :nameable_id, references(:nameables, on_delete: :restrict)

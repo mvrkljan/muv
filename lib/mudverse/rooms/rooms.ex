@@ -59,18 +59,22 @@ defmodule Mudverse.Rooms do
 
   """
   def create_room(attrs, names, descriptions, tenant) do
-    {:ok, nameable} = create_nameable(%{}, tenant)
-    {:ok, describable} = create_describable(%{}, tenant)
-    {:ok, featurable} = create_featurable(%{}, tenant)
-    {:ok, stateable} = create_stateable(%{}, tenant)
+    {:ok, nameable} = create_nameable(%{type: :room}, tenant)
+    {:ok, describable} = create_describable(%{type: :room}, tenant)
+    {:ok, featurable} = create_featurable(%{type: :room}, tenant)
+    {:ok, stateable} = create_stateable(%{type: :room}, tenant)
     create_state(%{
       stateable: stateable,
       state_type: :room_default,
       reference: "default",
       active?: true
     }, [], tenant)
-    Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
-    Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
+    names
+    |> Enum.with_index()
+    |> Enum.each(&(create_name(%{index: elem(&1, 1), text: elem(&1, 0), nameable: nameable}, tenant)))
+    descriptions
+    |> Enum.with_index()
+    |> Enum.each(&(create_description(%{index: elem(&1, 1), body: elem(&1, 0), describable: describable}, tenant)))
     attrs =
       attrs
       |> Map.put(:nameable, nameable)
@@ -79,7 +83,7 @@ defmodule Mudverse.Rooms do
       |> Map.put(:stateable, stateable)
 
     %Room{}
-    |> Room.changeset(attrs)
+    |> Room.insert_changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
@@ -175,8 +179,13 @@ defmodule Mudverse.Rooms do
 
   """
   def create_description(attrs, tenant) do
+    {:ok, conditionable} = create_conditionable(%{type: :description}, tenant)
+    attrs =
+      attrs
+      |> Map.put(:conditionable, conditionable)
+
     %Description{}
-    |> Description.changeset(attrs)
+    |> Description.insert_changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
@@ -272,18 +281,22 @@ defmodule Mudverse.Rooms do
 
   """
   def create_feature(attrs, names, descriptions, tenant) do
-    {:ok, nameable} = create_nameable(%{}, tenant)
-    {:ok, describable} = create_describable(%{}, tenant)
-    {:ok, featurable} = create_featurable(%{}, tenant)
-    {:ok, stateable} = create_stateable(%{}, tenant)
+    {:ok, nameable} = create_nameable(%{type: :feature}, tenant)
+    {:ok, describable} = create_describable(%{type: :feature}, tenant)
+    {:ok, featurable} = create_featurable(%{type: :feature}, tenant)
+    {:ok, stateable} = create_stateable(%{type: :feature}, tenant)
     create_state(%{
       stateable: stateable,
       state_type: :feature_default,
       reference: "default",
       active?: true
     }, [], tenant)
-    Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
-    Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
+    names
+    |> Enum.with_index()
+    |> Enum.each(&(create_name(%{index: elem(&1, 1), text: elem(&1, 0), nameable: nameable}, tenant)))
+    descriptions
+    |> Enum.with_index()
+    |> Enum.each(&(create_description(%{index: elem(&1, 1), body: elem(&1, 0), describable: describable}, tenant)))
     attrs =
       attrs
       |> Map.put(:nameable, nameable)
@@ -387,10 +400,10 @@ defmodule Mudverse.Rooms do
 
   """
   def create_exit(attrs, names, descriptions, tenant) do
-    {:ok, nameable} = create_nameable(%{}, tenant)
-    {:ok, describable} = create_describable(%{}, tenant)
-    {:ok, featurable} = create_featurable(%{}, tenant)
-    {:ok, stateable} = create_stateable(%{}, tenant)
+    {:ok, nameable} = create_nameable(%{type: :exit}, tenant)
+    {:ok, describable} = create_describable(%{type: :exit}, tenant)
+    {:ok, featurable} = create_featurable(%{type: :exit}, tenant)
+    {:ok, stateable} = create_stateable(%{type: :exit}, tenant)
     create_state(%{
       stateable: stateable,
       state_type: :exit_open,
@@ -402,8 +415,12 @@ defmodule Mudverse.Rooms do
       reference: "closed",
       active?: true
     }, [], tenant)
-    Enum.each(names, &(create_name(%{text: &1, nameable: nameable}, tenant)))
-    Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
+    names
+    |> Enum.with_index()
+    |> Enum.each(&(create_name(%{index: elem(&1, 1), text: elem(&1, 0), nameable: nameable}, tenant)))
+    descriptions
+    |> Enum.with_index()
+    |> Enum.each(&(create_description(%{index: elem(&1, 1), body: elem(&1, 0), describable: describable}, tenant)))
     attrs =
       attrs
       |> Map.put(:nameable, nameable)
@@ -508,7 +525,7 @@ defmodule Mudverse.Rooms do
   """
   def create_name(attrs, tenant) do
     %Name{}
-    |> Name.changeset(attrs)
+    |> Name.insert_changeset(attrs)
     |> Repo.insert(prefix: Triplex.to_prefix(tenant))
   end
 
@@ -605,15 +622,15 @@ defmodule Mudverse.Rooms do
   """
   def create_state(attrs, descriptions, tenant) do
     [:standard, :room_default]
-    {:ok, conditionable} = create_conditionable(%{}, tenant)
-    {:ok, describable} = create_describable(%{}, tenant)
-    {:ok, featurable} = create_featurable(%{}, tenant)
-    Enum.each(descriptions, &(create_description(%{body: &1, describable: describable}, tenant)))
+    {:ok, conditionable} = create_conditionable(%{type: :state}, tenant)
+    {:ok, describable} = create_describable(%{type: :state}, tenant)
+    descriptions
+    |> Enum.with_index()
+    |> Enum.each(&(create_description(%{index: elem(&1, 1), body: elem(&1, 0), describable: describable}, tenant)))
     attrs =
       attrs
       |> Map.put(:conditionable, conditionable)
       |> Map.put(:describable, describable)
-      |> Map.put(:featurable, featurable)
 
     %State{}
     |> State.changeset(attrs)
@@ -1488,9 +1505,9 @@ defmodule Mudverse.Rooms do
 
   """
   def create_region(attrs, tenant) do
-    {:ok, nameable} = create_nameable(%{}, tenant)
-    {:ok, describable} = create_describable(%{}, tenant)
-    {:ok, stateable} = create_stateable(%{}, tenant)
+    {:ok, nameable} = create_nameable(%{type: :region}, tenant)
+    {:ok, describable} = create_describable(%{type: :region}, tenant)
+    {:ok, stateable} = create_stateable(%{type: :region}, tenant)
     attrs =
       attrs
       |> Map.put(:nameable, nameable)

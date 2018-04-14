@@ -1,6 +1,6 @@
 defmodule MudverseWeb.Admin.API.NameableView do
   use MudverseWeb, :view
-  use JSONAPI.View, type: "nameable"
+  use JSONAPI.View, type: "nameables"
 
   alias MudverseWeb.Admin.API.{NameView}
 

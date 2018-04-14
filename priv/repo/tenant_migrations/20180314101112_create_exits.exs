@@ -3,10 +3,11 @@ defmodule Mudverse.Repo.Migrations.CreateExits do
 
   def change do
     create table(:exits) do
-      add :reference, :string
-      add :index, :integer
+      add :reference, :string, null: false
+      add :index, :integer, null: false
       add :room_id, references(:rooms, on_delete: :delete_all)
       add :exit_id, references(:exits, on_delete: :nilify_all)
+      add :conditionable_id, references(:conditionables, on_delete: :restrict)
       add :describable_id, references(:describables, on_delete: :restrict)
       add :featurable_id, references(:featurables, on_delete: :restrict)
       add :nameable_id, references(:nameables, on_delete: :restrict)

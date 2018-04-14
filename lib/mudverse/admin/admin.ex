@@ -504,4 +504,785 @@ defmodule Mudverse.Admin do
   def change_name(%Name{} = name) do
     Name.changeset(name, %{})
   end
+
+  alias Mudverse.Rooms.Stateable
+
+  @doc """
+  Returns the list of state.
+
+  ## Examples
+
+      iex> list_state()
+      [%Stateable{}, ...]
+
+  """
+  def list_state(tenant, preload) do
+    Repo.all(Stateable, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single stateable.
+
+  Raises `Ecto.NoResultsError` if the Stateable does not exist.
+
+  ## Examples
+
+      iex> get_stateable!(123)
+      %Stateable{}
+
+      iex> get_stateable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_stateable!(id, tenant, preload),
+    do: Repo.get!(Stateable, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a stateable.
+
+  ## Examples
+
+      iex> create_stateable(%{field: value})
+      {:ok, %Stateable{}}
+
+      iex> create_stateable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_stateable(attrs, tenant) do
+    %Stateable{}
+    |> Stateable.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a stateable.
+
+  ## Examples
+
+      iex> update_stateable(stateable, %{field: new_value})
+      {:ok, %Stateable{}}
+
+      iex> update_stateable(stateable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_stateable(%Stateable{} = stateable, attrs, tenant) do
+    stateable
+    |> Stateable.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a Stateable.
+
+  ## Examples
+
+      iex> delete_stateable(stateable)
+      {:ok, %Stateable{}}
+
+      iex> delete_stateable(stateable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_stateable(%Stateable{} = stateable, tenant) do
+    Repo.delete(stateable, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking stateable changes.
+
+  ## Examples
+
+      iex> change_stateable(stateable)
+      %Ecto.Changeset{source: %Stateable{}}
+
+  """
+  def change_stateable(%Stateable{} = stateable) do
+    Stateable.changeset(stateable, %{})
+  end
+
+  alias Mudverse.Rooms.State
+
+  @doc """
+  Returns the list of state.
+
+  ## Examples
+
+      iex> list_state()
+      [%State{}, ...]
+
+  """
+  def list_states(tenant, preload) do
+    Repo.all(State, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single state.
+
+  Raises `Ecto.NoResultsError` if the State does not exist.
+
+  ## Examples
+
+      iex> get_state!(123)
+      %State{}
+
+      iex> get_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_state!(id, tenant, preload),
+    do: Repo.get!(State, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a state.
+
+  ## Examples
+
+      iex> create_state(%{field: value})
+      {:ok, %State{}}
+
+      iex> create_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_state(attrs, tenant) do
+    %State{}
+    |> State.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a state.
+
+  ## Examples
+
+      iex> update_state(state, %{field: new_value})
+      {:ok, %State{}}
+
+      iex> update_state(state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_state(%State{} = state, attrs, tenant) do
+    state
+    |> State.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a State.
+
+  ## Examples
+
+      iex> delete_state(state)
+      {:ok, %State{}}
+
+      iex> delete_state(state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_state(%State{} = state, tenant) do
+    Repo.delete(state, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking state changes.
+
+  ## Examples
+
+      iex> change_state(state)
+      %Ecto.Changeset{source: %State{}}
+
+  """
+  def change_state(%State{} = state) do
+    State.changeset(state, %{})
+  end
+
+  alias Mudverse.Rooms.Conditionable
+
+  @doc """
+  Returns the list of conditionables.
+
+  ## Examples
+
+      iex> list_conditionables()
+      [%Conditionable{}, ...]
+
+  """
+  def list_conditionables(tenant, preload) do
+    Repo.all(Conditionable, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single conditionable.
+
+  Raises `Ecto.NoResultsError` if the Conditionable does not exist.
+
+  ## Examples
+
+      iex> get_conditionable!(123)
+      %Conditionable{}
+
+      iex> get_conditionable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_conditionable!(id, tenant, preload),
+    do: Repo.get!(Conditionable, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a conditionable.
+
+  ## Examples
+
+      iex> create_conditionable(%{field: value})
+      {:ok, %Conditionable{}}
+
+      iex> create_conditionable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_conditionable(attrs, tenant) do
+    %Conditionable{}
+    |> Conditionable.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a conditionable.
+
+  ## Examples
+
+      iex> update_conditionable(conditionable, %{field: new_value})
+      {:ok, %Conditionable{}}
+
+      iex> update_conditionable(conditionable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_conditionable(%Conditionable{} = conditionable, attrs, tenant) do
+    conditionable
+    |> Conditionable.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a Conditionable.
+
+  ## Examples
+
+      iex> delete_conditionable(conditionable)
+      {:ok, %Conditionable{}}
+
+      iex> delete_conditionable(conditionable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_conditionable(%Conditionable{} = conditionable, tenant) do
+    Repo.delete(conditionable, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking conditionable changes.
+
+  ## Examples
+
+      iex> change_conditionable(conditionable)
+      %Ecto.Changeset{source: %Conditionable{}}
+
+  """
+  def change_conditionable(%Conditionable{} = conditionable) do
+    Conditionable.changeset(conditionable, %{})
+  end
+
+  alias Mudverse.Rooms.ConditionSet
+
+  @doc """
+  Returns the list of condition_sets.
+
+  ## Examples
+
+      iex> list_condition_sets()
+      [%ConditionSet{}, ...]
+
+  """
+  def list_condition_sets(tenant, preload) do
+    Repo.all(ConditionSet, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single condition_set.
+
+  Raises `Ecto.NoResultsError` if the Condition set does not exist.
+
+  ## Examples
+
+      iex> get_condition_set!(123)
+      %ConditionSet{}
+
+      iex> get_condition_set!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_condition_set!(id, tenant, preload),
+    do: Repo.get!(ConditionSet, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a condition_set.
+
+  ## Examples
+
+      iex> create_condition_set(%{field: value})
+      {:ok, %ConditionSet{}}
+
+      iex> create_condition_set(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_condition_set(attrs, tenant) do
+    %ConditionSet{}
+    |> ConditionSet.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a condition_set.
+
+  ## Examples
+
+      iex> update_condition_set(condition_set, %{field: new_value})
+      {:ok, %ConditionSet{}}
+
+      iex> update_condition_set(condition_set, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_condition_set(%ConditionSet{} = condition_set, attrs, tenant) do
+    condition_set
+    |> ConditionSet.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a ConditionSet.
+
+  ## Examples
+
+      iex> delete_condition_set(condition_set)
+      {:ok, %ConditionSet{}}
+
+      iex> delete_condition_set(condition_set)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_condition_set(%ConditionSet{} = condition_set, tenant) do
+    Repo.delete(condition_set, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking condition_set changes.
+
+  ## Examples
+
+      iex> change_condition_set(condition_set)
+      %Ecto.Changeset{source: %ConditionSet{}}
+
+  """
+  def change_condition_set(%ConditionSet{} = condition_set) do
+    ConditionSet.changeset(condition_set, %{})
+  end
+
+  alias Mudverse.Rooms.ConditionState
+
+  @doc """
+  Returns the list of condition_state.
+
+  ## Examples
+
+      iex> list_condition_state()
+      [%ConditionState{}, ...]
+
+  """
+  def list_condition_state(tenant, preload) do
+    Repo.all(ConditionState, prefix: Triplex.to_prefix(tenant))
+    |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single condition_state.
+
+  Raises `Ecto.NoResultsError` if the Condition state does not exist.
+
+  ## Examples
+
+      iex> get_condition_state!(123)
+      %ConditionState{}
+
+      iex> get_condition_state!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_condition_state!(id, tenant, preload),
+    do: Repo.get!(ConditionState, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a condition_state.
+
+  ## Examples
+
+      iex> create_condition_state(%{field: value})
+      {:ok, %ConditionState{}}
+
+      iex> create_condition_state(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_condition_state(attrs, tenant) do
+    %ConditionState{}
+    |> ConditionState.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a condition_state.
+
+  ## Examples
+
+      iex> update_condition_state(condition_state, %{field: new_value})
+      {:ok, %ConditionState{}}
+
+      iex> update_condition_state(condition_state, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_condition_state(%ConditionState{} = condition_state, attrs, tenant) do
+    condition_state
+    |> ConditionState.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a ConditionState.
+
+  ## Examples
+
+      iex> delete_condition_state(condition_state)
+      {:ok, %ConditionState{}}
+
+      iex> delete_condition_state(condition_state)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_condition_state(%ConditionState{} = condition_state, tenant) do
+    Repo.delete(condition_state, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking condition_state changes.
+
+  ## Examples
+
+      iex> change_condition_state(condition_state)
+      %Ecto.Changeset{source: %ConditionState{}}
+
+  """
+  def change_condition_state(%ConditionState{} = condition_state) do
+    ConditionState.changeset(condition_state, %{})
+  end
+
+  alias Mudverse.Rooms.Feature
+
+  @doc """
+  Returns the list of features.
+
+  ## Examples
+
+      iex> list_features()
+      [%Feature{}, ...]
+
+  """
+  def list_features(tenant, preload) do
+    Repo.all(Feature, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single feature.
+
+  Raises `Ecto.NoResultsError` if the Feature does not exist.
+
+  ## Examples
+
+      iex> get_feature!(123)
+      %Feature{}
+
+      iex> get_feature!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_feature!(id, tenant, preload),
+    do: Repo.get!(Feature, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a feature.
+
+  ## Examples
+
+      iex> create_feature(%{field: value})
+      {:ok, %Feature{}}
+
+      iex> create_feature(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_feature(attrs, tenant) do
+    %Feature{}
+    |> Feature.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a feature.
+
+  ## Examples
+
+      iex> update_feature(feature, %{field: new_value})
+      {:ok, %Feature{}}
+
+      iex> update_feature(feature, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_feature(%Feature{} = feature, attrs, tenant) do
+    feature
+    |> Feature.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a Feature.
+
+  ## Examples
+
+      iex> delete_feature(feature)
+      {:ok, %Feature{}}
+
+      iex> delete_feature(feature)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_feature(%Feature{} = feature, tenant) do
+    Repo.delete(feature, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking feature changes.
+
+  ## Examples
+
+      iex> change_feature(feature)
+      %Ecto.Changeset{source: %Feature{}}
+
+  """
+  def change_feature(%Feature{} = feature) do
+    Feature.changeset(feature, %{})
+  end
+
+  alias Mudverse.Rooms.Exit
+
+  @doc """
+  Returns the list of exits.
+
+  ## Examples
+
+      iex> list_exits()
+      [%Exit{}, ...]
+
+  """
+  def list_exits(tenant, preload) do
+    Repo.all(Exit, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single exit.
+
+  Raises `Ecto.NoResultsError` if the Exit does not exist.
+
+  ## Examples
+
+      iex> get_exit!(123)
+      %Exit{}
+
+      iex> get_exit!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_exit!(id, tenant, preload),
+    do: Repo.get!(Exit, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a exit.
+
+  ## Examples
+
+      iex> create_exit(%{field: value})
+      {:ok, %Exit{}}
+
+      iex> create_exit(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_exit(attrs, tenant) do
+    %Exit{}
+    |> Exit.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a exit.
+
+  ## Examples
+
+      iex> update_exit(exit, %{field: new_value})
+      {:ok, %Exit{}}
+
+      iex> update_exit(exit, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_exit(%Exit{} = exit, attrs, tenant) do
+    exit
+    |> Exit.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a Exit.
+
+  ## Examples
+
+      iex> delete_exit(exit)
+      {:ok, %Exit{}}
+
+      iex> delete_exit(exit)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_exit(%Exit{} = exit, tenant) do
+    Repo.delete(exit, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking exit changes.
+
+  ## Examples
+
+      iex> change_exit(exit)
+      %Ecto.Changeset{source: %Exit{}}
+
+  """
+  def change_exit(%Exit{} = exit) do
+    Exit.changeset(exit, %{})
+  end
+
+  alias Mudverse.Rooms.Featurable
+
+  @doc """
+  Returns the list of featurables.
+
+  ## Examples
+
+      iex> list_featurables()
+      [%Featurable{}, ...]
+
+  """
+  def list_featurables(tenant, preload) do
+    Repo.all(Featurable, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+  end
+
+  @doc """
+  Gets a single featurable.
+
+  Raises `Ecto.NoResultsError` if the Featurable does not exist.
+
+  ## Examples
+
+      iex> get_featurable!(123)
+      %Featurable{}
+
+      iex> get_featurable!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_featurable!(id, tenant, preload),
+    do: Repo.get!(Featurable, id, prefix: Triplex.to_prefix(tenant)) |> Repo.preload(preload)
+
+  @doc """
+  Creates a featurable.
+
+  ## Examples
+
+      iex> create_featurable(%{field: value})
+      {:ok, %Featurable{}}
+
+      iex> create_featurable(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_featurable(attrs, tenant) do
+    %Featurable{}
+    |> Featurable.changeset(attrs)
+    |> Repo.insert(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Updates a featurable.
+
+  ## Examples
+
+      iex> update_featurable(featurable, %{field: new_value})
+      {:ok, %Featurable{}}
+
+      iex> update_featurable(featurable, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_featurable(%Featurable{} = featurable, attrs, tenant) do
+    featurable
+    |> Featurable.changeset(attrs)
+    |> Repo.update(prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Deletes a Featurable.
+
+  ## Examples
+
+      iex> delete_featurable(featurable)
+      {:ok, %Featurable{}}
+
+      iex> delete_featurable(featurable)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_featurable(%Featurable{} = featurable, tenant) do
+    Repo.delete(featurable, prefix: Triplex.to_prefix(tenant))
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking featurable changes.
+
+  ## Examples
+
+      iex> change_featurable(featurable)
+      %Ecto.Changeset{source: %Featurable{}}
+
+  """
+  def change_featurable(%Featurable{} = featurable) do
+    Featurable.changeset(featurable, %{})
+  end
 end
