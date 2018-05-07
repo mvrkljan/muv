@@ -2,9 +2,11 @@ defmodule MudverseWeb.Admin.API.StateableView do
   use MudverseWeb, :view
   use JSONAPI.View, type: "stateables"
 
-  alias MudverseWeb.Admin.API.{StateView}
+  alias MudverseWeb.Admin.API.{StateView, ExitView, RoomView, RegionView, FeatureView}
 
-  def fields(), do: []
+  def fields(), do: [
+    :type
+  ]
 
   def relationships(), do: [
     states: StateView,

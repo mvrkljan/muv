@@ -13,7 +13,7 @@ defmodule MudverseWeb.Admin.API.DescriptionController do
 
   def create(conn, %{"data" => %{"attributes" => description_params, "relationships" => relation_params}}) do
     describable = Admin.get_describable!(relation_params["describable"]["data"]["id"], conn.assigns.current_tenant)
-    description_params = Map.put(description_params, :describable, describable)
+    description_params = Map.put(description_params, "describable", describable)
     with {:ok, %Description{} = description} <- Admin.create_description(description_params, conn.assigns.current_tenant) do
       conn
       |> put_status(:created)
