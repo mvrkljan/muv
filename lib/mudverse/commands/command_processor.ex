@@ -7,16 +7,16 @@ defmodule Mudverse.Commands.CommandProcessor do
     Mudverse.Commands.Say
   ]
 
-  def process(conn = %Mudverse.Conn{command_module: nil}) do
+  def process(conn = %Mudverse.Conn{command_module: nil}, states) do
       conn
       |> set_command_module()
-      |> process()
+      |> process(states)
   end
 
-  def process(command_module, command, states) do
-    command
-    |> command_module.parse()
-    |> command_module.process(states)
+  def process(conn, states) do
+    conn.command
+    |> conn.command_module.parse()
+    |> conn.command_module.process(states)
     |> prepare_response()
   end
 
@@ -101,22 +101,22 @@ defmodule Mudverse.Commands.CommandProcessor do
 
   defp prepare_room_descriptions(room) do
     room.descriptions
-    |> Enum.filter(fn description ->
-        case description.conditions do
-          [] -> true
-
-          conditions ->
-            active_state_ids =
-              room.states
-              |> Enum.filter(&(&1.active?))
-              |> Enum.map(&(&1.id))
-            satisfied_count =
-              conditions
-              |> Enum.filter(&(Enum.member?(active_state_ids, &1.conditioning_state.state_id)))
-              |> Enum.count()
-            Enum.count(conditions) == satisfied_count
-        end
-      end)
+#    |> Enum.filter(fn description ->
+#        case description.condition_sets do
+#          [] -> true
+#
+#          condition_sets ->
+#            active_state_ids =
+#              room.states
+#              |> Enum.filter(&(&1.active?))
+#              |> Enum.map(&(&1.id))
+#            satisfied_count =
+#              conditions
+#              |> Enum.filter(&(Enum.member?(active_state_ids, &1.conditioning_state.state_id)))
+#              |> Enum.count()
+#            Enum.count(condition_set) == satisfied_count
+#        end
+#      end)
       |> Enum.map(&(%{"body" => &1.body}))
   end
 end

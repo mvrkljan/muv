@@ -14,8 +14,8 @@ defmodule Mudverse do
 
   def cmd(command) when is_binary(command) do
     conn = Mudverse.Conn.set_command(%Mudverse.Conn{}, command)
-    #room = RoomServer.get(current_room())
-    Mudverse.Commands.CommandProcessor.process(conn)
+    room = RoomServer.get(current_room())
+    Mudverse.Commands.CommandProcessor.process(conn, %{room: room})
   end
 
   defp current_room() do

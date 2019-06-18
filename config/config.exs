@@ -5,6 +5,8 @@
 # is restricted to this project.
 use Mix.Config
 
+config :phoenix, :json_library, Jason
+
 # General application configuration
 config :mudverse, ecto_repos: [Mudverse.Repo]
 
@@ -23,7 +25,7 @@ config :logger, :console,
   metadata: [:user_id]
 
 config :jsonapi,
-  underscore_to_dash: true
+  field_transformation: :dasherize
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

@@ -1,5 +1,7 @@
 defmodule Mudverse.Repo do
-  use Ecto.Repo, otp_app: :mudverse
+  use Ecto.Repo,
+      otp_app: :mudverse,
+      adapter: Ecto.Adapters.Postgres
 
   @doc """
   Dynamically loads the repository url from the
